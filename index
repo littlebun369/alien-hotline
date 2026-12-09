@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alien Hotline — A Little Corner</title>
+
+<style>
+:root {
+  --cream: #f5f0e7;
+  --brown: #786b5e;
+  --soft: #a19487;
+  --night: #4a5163;
+  --night2: #3b4252;
+  --rose: #c99a96;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--cream);
+  color: var(--brown);
+  font-family: Georgia, serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.top {
+  width: 100%;
+  max-width: 620px;
+  padding: 18px 16px 0;
+}
+
+.corner-link {
+  padding: 7px 15px;
+  border: 1px solid #d8cbbe;
+  border-radius: 20px;
+  color: var(--brown);
+  background: #f4eee5;
+  text-decoration: none;
+  font-size: 12px;
+}
+
+header {
+  text-align: center;
+  padding: 36px 16px 20px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 32px;
+  font-weight: normal;
+  letter-spacing: 3px;
+}
+
+.subtitle {
+  margin: 5px 0;
+  font-size: 17px;
+}
+
+header p {
+  color: var(--soft);
+  font-size: 12px;
+}
+
+.entrances {
+  width: 100%;
+  max-width: 520px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 10px 16px;
+}
+
+.door {
+  min-height: 230px;
+  border-radius: 20px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  transition: transform .25s, box-shadow .25s;
+  box-shadow: 0 5px 0 rgba(80,70,65,.12);
+}
+
+.door:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 0 rgba(80,70,65,.10);
+}
+
+.hotline {
+  background: linear-gradient(160deg,#555c70,#3b4252);
+  color: #f1e9df;
+}
+
+.orbit {
+  background: linear-gradient(160deg,#dce2db,#c7d1ca);
+  color: #59665e;
+}
+
+.symbol {
+  font-size: 48px;
+  line-height: 1;
+}
+
+.door-name {
+  font-size: 19px;
+  letter-spacing: 2px;
+}
+
+.door-note {
+  font-size: 11px;
+  opacity: .8;
+}
+
+.footer {
+  margin: 35px 16px 25px;
+  text-align: center;
+  font-size: 11px;
+  color: var(--soft);
+}
+
+@media(max-width:380px) {
+  .entrances { gap: 10px; }
+  .door { min-height: 195px; }
+  .door-name { font-size: 16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="top">
+  <a class="corner-link"
+     href="https://littlebun369.github.io/a-little-corner/">
+     ← A Little Corner
+  </a>
+</div>
+
+<header>
+  <h1>Alien Hotline</h1>
+  <div class="subtitle">外星熱線</div>
+  <p>Two little worlds. One cosmic connection.</p>
+</header>
+
+<main class="entrances">
+
+  <a class="door hotline" href="hotline.html">
+    <div class="symbol">☎</div>
+    <div class="door-name">HOTLINE</div>
+    <div class="door-note">A little conversation</div>
+  </a>
+
+  <a class="door orbit" href="index-2.html">
+    <div class="symbol">◎</div>
+    <div class="door-name">ORBIT</div>
+    <div class="door-note">Another little world</div>
+  </a>
+
+</main>
+
+<footer class="footer">
+  A Little Corner · Alien Hotline
+</footer>
+
+</body>
+</html>
