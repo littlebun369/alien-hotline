@@ -78,7 +78,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
 <a class="back" href="https://littlebun369.github.io/a-little-corner/">← A Little Corner</a>
 <button class="sound" id="sound" type="button" aria-pressed="false">Sound Off</button>
 </div>
-<header><h1>Orbitloo <span class="zh">星際外賣</span></h1><p>Takeaway across the solar system. <span class="zh">只送太陽系嘅外賣。</span></p></header>
+<header><h1>Orbitoo <span class="zh">星際外賣</span></h1><p>Takeaway across the solar system. <span class="zh">只送太陽系嘅外賣。</span></p></header>
 
 <main class="wrap">
   <section class="scene" id="s-order"><div class="zz" aria-hidden="true"><i>z</i><i>Z</i><i>z</i></div><div class="bill" id="bill"></div></section>
@@ -221,7 +221,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
     timers.forEach(clearTimeout); timers = [];
     dest = rnd(DEST);
     var m = MENU.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2), no = 1000 + Math.floor(Math.random() * 9000), dn = NAMES[dest.k];
-    $("bill").innerHTML = "<h2>ORBITLOO</h2><div style='text-align:center'><span class='zh'>星際外賣 · Order #" + no + "</span></div><hr>" +
+    $("bill").innerHTML = "<h2>ORBITOO</h2><div style='text-align:center'><span class='zh'>星際外賣 · Order #" + no + "</span></div><hr>" +
       m.map(function (x) { return "<div class='it'><span>" + x[0] + " <span class='zh'>" + x[1] + "</span></span><span>×1</span></div>"; }).join("") +
       "<hr><div class='to'><span class='zh'>Deliver to 送去</span><b>" + dn[0].toUpperCase() + " " + dn[1] + "</b>" + dest.a[0] + " <span class='zh'>" + dest.a[1] + "</span></div><hr><div class='it'><span>Tip 貼士</span><span>3 star-coins</span></div>";
     show("order"); $("s-order").classList.add("nap");
