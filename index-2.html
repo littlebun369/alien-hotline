@@ -78,7 +78,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
 <a class="back" href="https://littlebun369.github.io/a-little-corner/">← A Little Corner</a>
 <button class="sound" id="sound" type="button" aria-pressed="false">Sound Off</button>
 </div>
-<header><h1>Orbitloo <span class="zh">星際外賣</span></h1><p>Takeaway across the solar system. <span class="zh">跨越太陽系嘅外賣。</span></p></header>
+<header><h1>Orbitloo <span class="zh">星際外賣</span></h1><p>Takeaway across the solar system. <span class="zh">只送太陽系嘅外賣。</span></p></header>
 
 <main class="wrap">
   <section class="scene" id="s-order"><div class="zz" aria-hidden="true"><i>z</i><i>Z</i><i>z</i></div><div class="bill" id="bill"></div></section>
@@ -92,7 +92,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
   <p class="line" id="line" role="status" aria-live="polite"></p>
   <div class="row" id="row"></div>
 </main>
-<p class="note">A tiny made-up story. All sounds are made in your browser.<span class="zh">一個好細嘅虛構小故事，所有聲音都係喺你部機即時合成。</span></p>
+<p class="note">A tiny made-up story. All sounds are made in your browser.<span class="zh">本故事純屬虛構，如有雷同實屬巧合。</span></p>
 
 <script>
 (function () {
@@ -225,11 +225,11 @@ header p{margin:0;color:var(--soft);font-size:13px}
       m.map(function (x) { return "<div class='it'><span>" + x[0] + " <span class='zh'>" + x[1] + "</span></span><span>×1</span></div>"; }).join("") +
       "<hr><div class='to'><span class='zh'>Deliver to 送去</span><b>" + dn[0].toUpperCase() + " " + dn[1] + "</b>" + dest.a[0] + " <span class='zh'>" + dest.a[1] + "</span></div><hr><div class='it'><span>Tip 貼士</span><span>3 star-coins</span></div>";
     show("order"); $("s-order").classList.add("nap");
-    say("A new order is in! The cat is napping nearby.", "有新單！貓貓喺旁邊瞓緊。");
+    say("A new order is in! The cat is napping nearby.", "新單到！大廚貓貓喺旁邊閉目養神。");
     btns([["Accept", "接單", accept, 1], ["No thanks", "唔接", decline]]);
   }
   function decline() {
-    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓打個呵欠，捲埋身返去瞓覺。");
+    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓打個呵欠，抖陣先。");
     btns([["Next order", "下一單", order]]);
   }
   function accept() {
@@ -258,13 +258,13 @@ header p{margin:0;color:var(--soft);font-size:13px}
   function door() {
     show("door"); $("s-door").classList.remove("open"); $("bell").hidden = true; $("sign").textContent = NAMES[dest.k][0].toUpperCase();
     $("sub").textContent = "Alien language: nobody knows what it says. 外星語，冇人識係咩意思。";
-    say("Someone is hungry behind the door…", "門後面有人肚餓緊…"); btns([]);
+    say("Someone is hungry behind the door…", "門後面生物好肚餓…"); btns([]);
     speak(glyphs(44), function () { play("tummy"); say("(tummy drum: grrr… 肚打鼓)", ""); });
     later(function () { $("bell").hidden = false; say("Press the doorbell to arrive!", "撳門鈴，代表送到！"); }, 3300);
   }
   $("bell").addEventListener("click", function () {
     $("bell").hidden = true; play("ding"); $("s-door").classList.add("open");
-    var dn = NAMES[dest.k]; say("Ding-dong! Delivered to " + dn[0] + "!", "叮咚！已送達" + dn[1] + "！");
+    var dn = NAMES[dest.k]; say("Ding-dong! Delivered to " + dn[0] + "!", "叮噹！已送達" + dn[1] + "！");
     later(function () { speak(":) <3 ★★★★★ " + glyphs(10), function () { $("sub").textContent = "Alien rating: 5 stars (we think). 外星人評分：五星（我哋估）。"; btns([["Next order", "下一單", order, 1]]); }); }, 700);
   });
 
