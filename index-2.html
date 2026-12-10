@@ -104,10 +104,10 @@ header p{margin:0;color:var(--soft);font-size:13px}
   var NAMES = { Earth: ["Earth", "地球"], Moon: ["Moon", "月球"], Mars: ["Mars", "火星"], Belt: ["Asteroid belt", "小行星帶"], Jupiter: ["Jupiter", "木星"], Saturn: ["Saturn", "土星"], Neptune: ["Neptune", "海王星"], Pluto: ["Pluto", "冥王星"] };
   var PATH = ["Earth", "Moon", "Mars", "Belt", "Jupiter", "Saturn", "Neptune", "Pluto"];
   var DEST = [
-    { k: "Mars", a: ["Red Dust Lane 7", "紅塵路 7 號"] }, { k: "Jupiter", a: ["Great Red Spot St. 12", "大紅斑街 12 號"] },
+    { k: "Mars", a: ["Red Dust Lane 7", "紅塵路 7 號"] }, { k: "Jupiter", a: ["Great Red Spot St. 12", "巨紅斑街 12 號"] },
     { k: "Saturn", a: ["Ring Road 9", "光環道 9 號"] }, { k: "Neptune", a: ["Blue Wind Ave. 3", "藍風大道 3 號"] }, { k: "Pluto", a: ["Ice Heart Alley 1", "冰心里 1 號"] }
   ];
-  var MENU = [["Space fried rice", "太空炒飯"], ["Beef & onion stir-fry", "洋蔥炒牛肉"], ["Comet noodles", "彗星炒麵"], ["Moon dumplings", "月亮餃子"], ["Star egg", "星星煎蛋"], ["Nebula tea", "星雲茶"]];
+  var MENU = [["Space fried rice", "太空炒飯"], ["Beef & onion stir-fry", "蔥爆牛肉"], ["Comet crispy noodles", "彗星炒脆麵"], ["Moon dumplings", "月亮餃子"], ["Star steamed egg", "星星蒸水蛋"], ["Nebula tea", "星雲茶"]];
   var CATS = [
     { fur: "#deded9", ear: "#d0d0cb" }, { fur: "#f1e5d3", ear: "#e4d2b9" }, { fur: "#fcfbf6", ear: "#f1efe6", patch: 1 },
     { fur: "#45454d", ear: "#38383f" }, { fur: "#f1e6d5", ear: "#e8d8bf" }
@@ -229,14 +229,14 @@ header p{margin:0;color:var(--soft);font-size:13px}
     btns([["Accept", "接單", accept, 1], ["No thanks", "唔接", decline]]);
   }
   function decline() {
-    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓打個呵欠，抖陣先。");
+    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓打喊露，抖陣先。");
     btns([["Next order", "下一單", order]]);
   }
   function accept() {
     show("cook"); var c = $("s-cook"); c.className = "scene chop"; btns([]);
     say("Chop, chop, chop…", "篤篤篤篤…"); play("chop");
     later(function () { c.className = "scene fry"; say("Into the hot wok! Sizzle!", "落鑊喇！滋滋滋！"); play("wok"); }, 1900);
-    later(function () { c.className = "scene done"; say("Food is done! Boxed and ready.", "煮好喇！打包好晒。"); btns([["Send it off", "出發", route, 1]]); }, 4700);
+    later(function () { c.className = "scene done"; say("Food is done! Boxed and ready.", "煮好喇！包好晒。"); btns([["Send it off", "出發", route, 1]]); }, 4700);
   }
   function route() {
     show("route"); btns([]); var r = $("route"), stops = PATH.slice(0, PATH.indexOf(dest.k) + 1);
@@ -259,7 +259,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
     show("door"); $("s-door").classList.remove("open"); $("bell").hidden = true; $("sign").textContent = NAMES[dest.k][0].toUpperCase();
     $("sub").textContent = "Alien language: nobody knows what it says. 外星語，冇人識係咩意思。";
     say("Someone is hungry behind the door…", "門後面生物好肚餓…"); btns([]);
-    speak(glyphs(44), function () { play("tummy"); say("(tummy drum: grrr… 肚打鼓)", ""); });
+    speak(glyphs(44), function () { play("tummy"); say("(tummy drum: grrr… 打哂鼓)", ""); });
     later(function () { $("bell").hidden = false; say("Press the doorbell to arrive!", "撳門鈴，代表送到！"); }, 3300);
   }
   $("bell").addEventListener("click", function () {
