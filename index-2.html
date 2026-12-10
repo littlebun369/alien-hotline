@@ -240,7 +240,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
   }
   function route() {
     show("route"); btns([]); var r = $("route"), stops = PATH.slice(0, PATH.indexOf(dest.k) + 1);
-    r.innerHTML = stops.map(function (k) { return "<div class='st' style='--c:" + COL[k] + "'><i></i><b>" + NAMES[k][0] + "<span class='zh'>" + NAMES[k][1] + "</span></b><span class='ship'>🚀 Orbitloo</span></div>"; }).join("");
+    r.innerHTML = stops.map(function (k) { return "<div class='st' style='--c:" + COL[k] + "'><i></i><b>" + NAMES[k][0] + "<span class='zh'>" + NAMES[k][1] + "</span></b><span class='ship'>🚀 Orbitoo</span></div>"; }).join("");
     var rows = r.children; say("On the way… 送緊貨…", "");
     stops.forEach(function (k, i) {
       later(function () {
