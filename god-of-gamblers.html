@@ -193,6 +193,63 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
   .player-hand{justify-content:flex-start}
 }
 
+/* Draw and discard controls */
+.turn-controls{
+  margin-top:12px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.turn-button{
+  border:1px solid #c9ad7d;
+  border-radius:20px;
+  padding:9px 18px;
+  background:#536e61;
+  color:#fff4e5;
+  font-family:inherit;
+  font-size:12px;
+  cursor:pointer;
+}
+
+.turn-button:disabled{
+  opacity:.45;
+  cursor:default;
+}
+
+.drawn-tile{
+  margin-left:9px;
+  border:2px solid #c9ad7d;
+  transform:translateY(-3px);
+}
+
+.turn-message{
+  margin-top:12px;
+  color:#e4cfaa;
+  font-size:12px;
+  line-height:1.7;
+}
+
+.discard-area{
+  margin-top:14px;
+  padding-top:10px;
+  border-top:1px solid #c9ad7d55;
+}
+
+.discard-tile{
+  display:inline-grid;
+  place-items:center;
+  width:27px;
+  height:39px;
+  margin:4px;
+  background:#f0e8d8;
+  color:#315548;
+  border:1px solid #b9a98e;
+  border-radius:3px;
+  font-size:13px;
+}
+
 
 </style>
 </head>
