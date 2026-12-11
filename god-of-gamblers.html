@@ -244,12 +244,12 @@ if (table) {
 
       for (let level = 0; level < 2; level++) {
         const tileIndex = wallIndex * 34 + stackIndex * 2 + level;
-        const tile = document.createElement("div");
+       const tile = document.createElement("div");
 
-        tile.className = "wall-tile";
-        tile.textContent = mahjongTiles[tileIndex];
+tile.className = "wall-tile";
+tile.dataset.face = mahjongTiles[tileIndex];
 
-        stack.appendChild(tile);
+stack.appendChild(tile);
       }
 
       wall.appendChild(stack);
