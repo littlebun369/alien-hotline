@@ -614,6 +614,40 @@ function renderHand() {
 }
 
 // Player discards a selected tile
+  // AI player draws and discards one tile
+function runAiTurn(position, owner) {
+  if (dealDeck.length === 0) return;
+
+  // Draw one tile
+  const newTile = dealDeck.pop();
+  playerHands[position].push(newTile);
+
+  // Randomly discard one tile
+  const discardIndex = Math.floor(
+    Math.random() * playerHands[position].length
+  );
+
+  const discardedTile = playerHands[position].splice(
+    discardIndex, 1
+  )[0];
+
+  // Show discard
+  addDiscard(owner, discardedTile);
+
+  // Update concealed tile count
+  const seat = document.querySelector(
+    ".seat." + position + " .hand-count"
+  );
+
+  if (seat) {
+    seat.textContent =
+      position === "east"
+        ? "莊家 · " + playerHands.east.length + " 隻暗牌"
+        : playerHands[position].length + " 隻暗牌";
+  }
+
+  console.log(owner + " discarded:", discardedTile);
+}
 function discardPlayerTile(tileName, isNewTile) {
   if (!hasDrawn) return;
 
