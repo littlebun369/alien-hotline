@@ -306,81 +306,6 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 
 ### 3. 加入摸牌程式
 
-喺現有派牌 `<script>` 後面、`</body>` 之前，再加入：
-
-<CodeBlock language="html" editable>
-<script>
-// South player's first draw
-const drawButton = document.getElementById("drawButton");
-const turnMessage = document.getElementById("turnMessage");
-const handCount = document.getElementById("handCount");
-const discardPile = document.getElementById("discardPile");
-
-let hasDrawn = false;
-
-drawButton.addEventListener("click", function () {
-  if (hasDrawn) return;
-
-  if (dealDeck.length === 0) {
-    turnMessage.textContent = "牌牆已經摸完。";
-    return;
-  }
-
-  // East dealer discards one tile
-  const eastDiscardIndex = Math.floor(
-    Math.random() * playerHands.east.length
-  );
-
-  const eastDiscard = playerHands.east.splice(
-    eastDiscardIndex, 1
-  )[0];
-
-  // Display East's discarded tile
-  const discardedTile = document.createElement("span");
-  discardedTile.className = "discard-tile";
-  discardedTile.textContent = eastDiscard;
-  discardPile.appendChild(discardedTile);
-
-  // South draws one tile
-  const drawnTile = dealDeck.pop();
-  playerHands.south.push(drawnTile);
-
-  // Refresh South's hand
-  const handDisplay = document.getElementById("playerHand");
-  handDisplay.innerHTML = "";
-
-  playerHands.south.forEach((tileName, index) => {
-    const tile = document.createElement("div");
-    tile.className = "hand-tile";
-
-    if (index === playerHands.south.length - 1) {
-      tile.classList.add("drawn-tile");
-    }
-
-    tile.textContent = tileName;
-    handDisplay.appendChild(tile);
-  });
-
-  // Update counts and status
-  handCount.textContent = "14 TILES · YOUR PRIVATE HAND";
-
-  turnMessage.textContent =
-    "東家打出 " + eastDiscard +
-    "。你南家摸到 " + drawnTile + "。輪到你出牌。";
-
-  // East now has 13 tiles
-  const eastSeat = document.querySelector(".seat.east .hand-count");
-  if (eastSeat) eastSeat.textContent = "莊家 · 13 隻暗牌";
-
-  drawButton.disabled = true;
-  drawButton.textContent = "已完成第一次摸牌";
-
-  hasDrawn = true;
-
-  console.log("South hand:", playerHands.south.length);
-  console.log("Remaining tiles:", dealDeck.length);
-});
-</script>
 
 </section>
 
@@ -534,6 +459,79 @@ console.log("Dealing complete:", {
   south: playerHands.south.length,
   west: playerHands.west.length,
   remaining: dealDeck.length
+});
+</script>
+<CodeBlock language="html" editable>
+<script>
+// South player's first draw
+const drawButton = document.getElementById("drawButton");
+const turnMessage = document.getElementById("turnMessage");
+const handCount = document.getElementById("handCount");
+const discardPile = document.getElementById("discardPile");
+
+let hasDrawn = false;
+
+drawButton.addEventListener("click", function () {
+  if (hasDrawn) return;
+
+  if (dealDeck.length === 0) {
+    turnMessage.textContent = "牌牆已經摸完。";
+    return;
+  }
+
+  // East dealer discards one tile
+  const eastDiscardIndex = Math.floor(
+    Math.random() * playerHands.east.length
+  );
+
+  const eastDiscard = playerHands.east.splice(
+    eastDiscardIndex, 1
+  )[0];
+
+  // Display East's discarded tile
+  const discardedTile = document.createElement("span");
+  discardedTile.className = "discard-tile";
+  discardedTile.textContent = eastDiscard;
+  discardPile.appendChild(discardedTile);
+
+  // South draws one tile
+  const drawnTile = dealDeck.pop();
+  playerHands.south.push(drawnTile);
+
+  // Refresh South's hand
+  const handDisplay = document.getElementById("playerHand");
+  handDisplay.innerHTML = "";
+
+  playerHands.south.forEach((tileName, index) => {
+    const tile = document.createElement("div");
+    tile.className = "hand-tile";
+
+    if (index === playerHands.south.length - 1) {
+      tile.classList.add("drawn-tile");
+    }
+
+    tile.textContent = tileName;
+    handDisplay.appendChild(tile);
+  });
+
+  // Update counts and status
+  handCount.textContent = "14 TILES · YOUR PRIVATE HAND";
+
+  turnMessage.textContent =
+    "東家打出 " + eastDiscard +
+    "。你南家摸到 " + drawnTile + "。輪到你出牌。";
+
+  // East now has 13 tiles
+  const eastSeat = document.querySelector(".seat.east .hand-count");
+  if (eastSeat) eastSeat.textContent = "莊家 · 13 隻暗牌";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "已完成第一次摸牌";
+
+  hasDrawn = true;
+
+  console.log("South hand:", playerHands.south.length);
+  console.log("Remaining tiles:", dealDeck.length);
 });
 </script>
 
