@@ -283,7 +283,105 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 <section class="player-hand-panel">
   <div class="hand-title">南家 · YOUR HAND</div>
   <div class="player-hand" id="playerHand"></div>
-  <div class="hand-count">13 TILES · YOUR PRIVATE HAND</div>
+  
+<div class="hand-count" id="handCount">
+  13 TILES · YOUR PRIVATE HAND
+</div>
+
+<div class="turn-controls">
+  <button class="turn-button" id="drawButton">
+    東家出牌後 · 南家摸牌
+  </button>
+</div>
+
+<div class="turn-message" id="turnMessage">
+  等待東家出牌。
+</div>
+
+<div class="discard-area">
+  <div class="hand-title">棄牌區 · DISCARD</div>
+  <div id="discardPile"></div>
+</div>
+```
+
+### 3. 加入摸牌程式
+
+喺現有派牌 `<script>` 後面、`</body>` 之前，再加入：
+
+<CodeBlock language="html" editable>
+<script>
+// South player's first draw
+const drawButton = document.getElementById("drawButton");
+const turnMessage = document.getElementById("turnMessage");
+const handCount = document.getElementById("handCount");
+const discardPile = document.getElementById("discardPile");
+
+let hasDrawn = false;
+
+drawButton.addEventListener("click", function () {
+  if (hasDrawn) return;
+
+  if (dealDeck.length === 0) {
+    turnMessage.textContent = "牌牆已經摸完。";
+    return;
+  }
+
+  // East dealer discards one tile
+  const eastDiscardIndex = Math.floor(
+    Math.random() * playerHands.east.length
+  );
+
+  const eastDiscard = playerHands.east.splice(
+    eastDiscardIndex, 1
+  )[0];
+
+  // Display East's discarded tile
+  const discardedTile = document.createElement("span");
+  discardedTile.className = "discard-tile";
+  discardedTile.textContent = eastDiscard;
+  discardPile.appendChild(discardedTile);
+
+  // South draws one tile
+  const drawnTile = dealDeck.pop();
+  playerHands.south.push(drawnTile);
+
+  // Refresh South's hand
+  const handDisplay = document.getElementById("playerHand");
+  handDisplay.innerHTML = "";
+
+  playerHands.south.forEach((tileName, index) => {
+    const tile = document.createElement("div");
+    tile.className = "hand-tile";
+
+    if (index === playerHands.south.length - 1) {
+      tile.classList.add("drawn-tile");
+    }
+
+    tile.textContent = tileName;
+    handDisplay.appendChild(tile);
+  });
+
+  // Update counts and status
+  handCount.textContent = "14 TILES · YOUR PRIVATE HAND";
+
+  turnMessage.textContent =
+    "東家打出 " + eastDiscard +
+    "。你南家摸到 " + drawnTile + "。輪到你出牌。";
+
+  // East now has 13 tiles
+  const eastSeat = document.querySelector(".seat.east .hand-count");
+  if (eastSeat) eastSeat.textContent = "莊家 · 13 隻暗牌";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "已完成第一次摸牌";
+
+  hasDrawn = true;
+
+  console.log("South hand:", playerHands.south.length);
+  console.log("Remaining tiles:", dealDeck.length);
+});
+</script>
+
 </section>
 
 <p class="note">香港麻雀 宇宙擂台。<br>等齊牌友，先慢慢開枱。</p>
