@@ -700,19 +700,34 @@ if (dealDeck.length > 0) {
 renderHand();
 
 // First draw after East's discard
+// South player's draw
 drawButton.addEventListener("click", function () {
   if (hasDrawn || dealDeck.length === 0) return;
 
-  const eastIndex = Math.floor(
-    Math.random() * playerHands.east.length
-  );
+  // East makes the opening discard only once
+  if (eastOpeningDiscardPending) {
+    const eastIndex = Math.floor(
+      Math.random() * playerHands.east.length
+    );
 
-  const eastDiscard = playerHands.east.splice(
-    eastIndex, 1
-  )[0];
+    const eastDiscard = playerHands.east.splice(
+      eastIndex, 1
+    )[0];
 
-  addDiscard("東家", eastDiscard);
+    addDiscard("東家", eastDiscard);
 
+    eastOpeningDiscardPending = false;
+
+    const eastCount = document.querySelector(
+      ".seat.east .hand-count"
+    );
+
+    if (eastCount) {
+      eastCount.textContent = "莊家 · 13 隻暗牌";
+    }
+  }
+
+  // South draws one tile
   drawnTile = dealDeck.pop();
   playerHands.south.push(drawnTile);
 
@@ -723,19 +738,10 @@ drawButton.addEventListener("click", function () {
   handCount.textContent = "14 TILES · YOUR PRIVATE HAND";
 
   turnMessage.textContent =
-    "東家打出 " + eastDiscard +
-    "。你摸到 " + drawnTile +
-    "。請選擇一張牌打出。";
-
-  const eastCount = document.querySelector(
-    ".seat.east .hand-count"
-  );
-
-  if (eastCount) {
-    eastCount.textContent = "莊家 · 13 隻暗牌";
-  }
+    "你摸到 " + drawnTile + "。請選擇一張牌打出。";
 
   drawButton.disabled = true;
+  drawButton.textContent = "請選擇一張牌打出";
 
   console.log("South hand:", playerHands.south.length);
   console.log("Remaining tiles:", dealDeck.length);
