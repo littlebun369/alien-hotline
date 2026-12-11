@@ -322,5 +322,65 @@ stack.appendChild(tile);
 console.log("Mahjong tiles:", mahjongTiles.length);
 </script>
 
+<script>
+// Deal 13 tiles to each player
+const dealDeck = [...mahjongTiles];
+
+const playerHands = {
+  north: [],
+  east: [],
+  south: [],
+  west: []
+};
+
+const positions = ["east", "south", "west", "north"];
+
+// Each player receives 13 tiles
+for (let round = 0; round < 13; round++) {
+  positions.forEach(position => {
+    playerHands[position].push(dealDeck.pop());
+  });
+}
+
+// East dealer receives one extra tile
+playerHands.east.push(dealDeck.pop());
+
+// Display South player's hand
+const handDisplay = document.getElementById("playerHand");
+
+if (handDisplay) {
+  playerHands.south.forEach(tileName => {
+    const tile = document.createElement("div");
+    tile.className = "hand-tile";
+    tile.textContent = tileName;
+    handDisplay.appendChild(tile);
+  });
+}
+
+// Show concealed tile counts for AI players
+["north", "east", "west"].forEach(position => {
+  const seat = document.querySelector(".seat." + position);
+
+  if (!seat) return;
+
+  const count = document.createElement("span");
+  count.className = "hand-count";
+
+  count.textContent = position === "east"
+    ? "莊家 · 14 隻暗牌"
+    : "13 隻暗牌";
+
+  seat.appendChild(count);
+});
+
+console.log("Dealing complete:", {
+  north: playerHands.north.length,
+  east: playerHands.east.length,
+  south: playerHands.south.length,
+  west: playerHands.west.length,
+  remaining: dealDeck.length
+});
+</script>
+
 </body>
 </html>
