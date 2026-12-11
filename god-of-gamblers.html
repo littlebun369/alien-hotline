@@ -553,6 +553,7 @@ const handDisplay = document.getElementById("playerHand");
 
 let hasDrawn = false;
 let drawnTile = null;
+let eastOpeningDiscardPending = true;
 
 // Display a permanent discard entry
 function addDiscard(owner, tileName) {
