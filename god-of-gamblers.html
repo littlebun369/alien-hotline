@@ -87,7 +87,7 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 <div class="sign">麻雀 · 茶水 </div>
 <div class="table-area">
 <div class="seat north"><div class="avatar">👽</div>北家 · Alien</div>
-<div class="seat west"><div class="avatar">👽</div>西家 · Cat</div>
+<div class="seat west"><div class="avatar">🐱</div>西家 · Cat</div>
 <div class="seat east"><div class="avatar">👽</div>東家 · Alien</div>
 <div class="seat south"><div class="avatar">♟</div>南家 · Your seat</div>
 <div class="table"></div>
@@ -100,5 +100,30 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 <p class="note">香港麻雀 宇宙擂台。<br>等齊牌友，先慢慢開枱。</p>
 <div style="text-align:center"><span class="status">THE MAHJONG TABLE IS BEING PREPARED</span></div>
 </main>
+  
+<script>
+const aiSeats = [
+  { position: "north", name: "Cat", emoji: "🐱" },
+  { position: "east", name: "Alien", emoji: "👽" },
+  { position: "west", name: "Alien", emoji: "👽" }
+];
+
+// 隨機打亂角色
+for (let i = aiSeats.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [aiSeats[i], aiSeats[j]] = [aiSeats[j], aiSeats[i]];
+}
+
+// 安排三位 AI 牌友入座
+aiSeats.forEach(player => {
+  const seat = document.querySelector(".seat." + player.position);
+  if (!seat) return;
+
+  seat.innerHTML =
+    '<div class="avatar">' + player.emoji + '</div>' +
+    player.position.toUpperCase() + " · " + player.name;
+});
+</script>
+
 </body>
 </html>
