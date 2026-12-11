@@ -250,6 +250,60 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
   font-size:13px;
 }
 
+/* Selectable hand tiles */
+.hand-tile{
+  cursor:pointer;
+  transition:transform .15s ease;
+}
+
+.hand-tile:hover{
+  transform:translateY(-5px);
+}
+
+.hand-tile:focus{
+  outline:2px solid #c9ad7d;
+  outline-offset:2px;
+}
+
+.drawn-tile{
+  margin-left:10px;
+  border:2px solid #c9ad7d;
+}
+
+/* Permanent discard record */
+.discard-area{
+  margin-top:14px;
+  padding-top:12px;
+  border-top:1px solid #c9ad7d55;
+}
+
+.discard-entry{
+  display:inline-flex;
+  flex-direction:column;
+  align-items:center;
+  vertical-align:top;
+  margin:3px;
+}
+
+.discard-owner{
+  font-size:9px;
+  color:#d6c7b2;
+  margin-bottom:3px;
+}
+
+.discard-tile{
+  display:grid;
+  place-items:center;
+  width:27px;
+  height:39px;
+  background:#f0e8d8;
+  color:#315548;
+  border:1px solid #b9a98e;
+  border-radius:3px;
+  font-size:13px;
+  box-shadow:0 2px 3px #0005;
+}
+
 
 </style>
 </head>
