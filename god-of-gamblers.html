@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The God of Gamblers — 公海麻雀館</title>
+<style>
+:root{--wood:#715847;--wood2:#4d3c32;--cream:#f1e6d5;--felt:#547064;--felt2:#40584f;--gold:#c9ad7d;--ink:#342c28}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,"Noto Serif TC",serif;background:radial-gradient(ellipse at 50% 0%,#6c7188 0,#33384d 48%,#171d30 100%);overflow-x:hidden}
+.space{position:fixed;inset:0;pointer-events:none;background:radial-gradient(1px 1px at 12% 18%,#fff 98%,transparent),radial-gradient(1px 1px at 78% 22%,#eee7dc 98%,transparent),radial-gradient(1px 1px at 56% 68%,#fff 98%,transparent),radial-gradient(2px 2px at 88% 78%,#d8d8e8 98%,transparent),radial-gradient(1px 1px at 31% 81%,#fff 98%,transparent);opacity:.8}
+.page{position:relative;z-index:1;max-width:980px;margin:auto;padding:18px 16px 38px}
+.back{display:inline-block;color:#eee5d8;text-decoration:none;border:1px solid #d7c8b477;border-radius:20px;padding:7px 14px;font-size:12px;background:#ffffff10}
+header{text-align:center;padding:18px 0 20px}
+h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0 0 5px}
+.kicker{font-size:13px;color:#d6c7b2;letter-spacing:2px}
+.quote{font-size:13px;color:#e0d7ca;margin:12px 0 0}
+.room{position:relative;max-width:860px;margin:0 auto;border:9px solid #6b5140;border-radius:12px;padding:14px;background:linear-gradient(135deg,#8c6b50,#4b392f 55%,#806047);box-shadow:0 16px 45px #0008,inset 0 0 0 2px #c3a17b66}
+.room-inner{position:relative;min-height:510px;border:2px solid #b8956e;border-radius:5px;overflow:hidden;background:linear-gradient(180deg,#3e3430 0%,#594337 65%,#302925 100%);padding:18px}
+.wall{position:absolute;inset:0 0 auto;height:115px;background:repeating-linear-gradient(90deg,transparent 0 72px,#2e2520 73px 78px),linear-gradient(#75553d,#513c30);border-bottom:7px solid #342820}
+.lantern{position:absolute;top:16px;left:50%;transform:translateX(-50%);width:45px;height:62px;border-radius:45% 45% 38% 38%;background:linear-gradient(90deg,#8e3028,#c35d43,#8e3028);border:2px solid #d3a36c;box-shadow:0 0 22px #e7a66b66;z-index:2}
+.lantern:before,.lantern:after{content:"";position:absolute;left:50%;width:2px;background:#d8b47c;transform:translateX(-50%)}.lantern:before{height:12px;top:-13px}.lantern:after{height:12px;bottom:-13px}
+.window{position:absolute;right:18px;top:22px;width:min(42%,330px);height:145px;border:9px solid #382b25;border-radius:5px;background:radial-gradient(ellipse at 65% 70%,#8a789e 0,transparent 34%),radial-gradient(ellipse at 30% 30%,#8b849f 0,transparent 40%),linear-gradient(145deg,#101a35,#293451 60%,#11182c);box-shadow:inset 0 0 0 2px #b18c63,0 5px 12px #0007;overflow:hidden}
+.window:before{content:"";position:absolute;inset:0;background:radial-gradient(2px 2px at 15% 28%,#fff 98%,transparent),radial-gradient(1px 1px at 45% 60%,#fff 98%,transparent),radial-gradient(1px 1px at 72% 22%,#fff 98%,transparent),radial-gradient(2px 2px at 83% 76%,#fff 98%,transparent),radial-gradient(ellipse at 70% 100%,#b9a4bd66,transparent 45%);animation:drift 18s linear infinite}
+.window:after{content:"";position:absolute;left:58%;top:32%;width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#e0c9ad,#887d91 65%,#4c526b);box-shadow:0 0 22px #c3b3d355}
+@keyframes drift{to{transform:translateX(-12px)}}
+.window-label{position:absolute;right:25px;top:174px;font-size:10px;letter-spacing:2px;color:#ddc7a8}
+.sign{position:absolute;left:22px;top:139px;font-size:12px;letter-spacing:3px;color:#e3c69a;border:1px solid #b38b5d;padding:7px 11px;background:#34282099}
+.table-area{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(72%,530px);height:270px}
+.table{position:absolute;inset:32px 35px;border-radius:22px;background:linear-gradient(145deg,#628174,#405b51);border:12px solid #684b37;box-shadow:0 13px 0 #382a22,0 20px 25px #0008,inset 0 0 0 2px #a78a62}
+.table:after{content:"公 海";position:absolute;inset:0;display:grid;place-items:center;color:#d6c5a2;font-size:21px;letter-spacing:10px;opacity:.7}
+.seat{position:absolute;z-index:2;text-align:center;color:#f1e5d4;font-size:12px;text-shadow:0 2px 3px #0008}
+.seat .avatar{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 5px;border-radius:50%;background:#d7c5a9;color:#47382e;border:3px solid #8b6b4d;font-family:Arial,sans-serif;font-size:23px;box-shadow:0 4px 7px #0007}
+.seat.north{top:0;left:50%;transform:translateX(-50%)}.seat.south{bottom:0;left:50%;transform:translateX(-50%)}.seat.west{left:0;top:50%;transform:translateY(-50%)}.seat.east{right:0;top:50%;transform:translateY(-50%)}
+.seat.south .avatar{background:#e8d9c5}.seat.east .avatar{background:#cbd5d0}.seat.west .avatar{background:#d8c9df}
+.biscuit{position:absolute;z-index:4;left:48%;top:51%;font-size:22px;animation:pass 5s ease-in-out infinite;filter:drop-shadow(0 2px 2px #0008)}
+@keyframes pass{0%,100%{transform:translate(-28px,8px) rotate(-12deg)}50%{transform:translate(38px,-8px) rotate(14deg)}}
+.tile-row{position:absolute;z-index:3;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;gap:4px}
+.tile{width:22px;height:30px;border-radius:3px;background:#f0e8d8;border:1px solid #b9a98e;color:#315548;display:grid;place-items:center;font-family:serif;font-size:15px;box-shadow:0 2px 2px #0005}
+.table-caption{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:11px;color:#e1d2bd;letter-spacing:1px}
+.note{text-align:center;margin:22px auto 0;max-width:650px;color:#e8ddcf;font-size:14px;line-height:1.8}
+.status{display:inline-block;margin-top:12px;padding:7px 14px;border:1px solid #c9ad7d88;border-radius:20px;color:#e4cfaa;font-size:11px;letter-spacing:1px}
+@media(max-width:600px){.room{padding:8px;border-width:6px}.room-inner{min-height:470px;padding:10px}.window{top:18px;right:10px;width:48%;height:112px;border-width:6px}.window-label{top:135px;right:15px;font-size:8px}.sign{top:128px;left:12px;font-size:10px}.table-area{width:94%;height:245px;top:61%}.table{inset:32px 26px;border-width:9px}.seat .avatar{width:37px;height:37px;font-size:20px}.seat{font-size:10px}.tile{width:18px;height:26px;font-size:12px}.table-caption{font-size:9px}.note{font-size:12px}}
+</style>
+</head>
+<body>
+<div class="space"></div>
+<main class="page">
+<a class="back" href="index.html">← Interstellar</a>
+<header>
+<h1>The God of Gamblers</h1>
+<div class="kicker">公海麻雀館</div>
+<p class="quote">「黎度係咪公海？」</p>
+</header>
+<section class="room" aria-label="A Hong Kong style mahjong room floating in space">
+<div class="room-inner">
+<div class="wall"></div><div class="lantern"></div>
+<div class="window"></div><div class="window-label">SOMEWHERE BEYOND THE SEA</div>
+<div class="sign">麻雀 · 茶水 · 小食</div>
+<div class="table-area">
+<div class="seat north"><div class="avatar">👽</div>北家 · Alien</div>
+<div class="seat west"><div class="avatar">🐱</div>西家 · Cat</div>
+<div class="seat east"><div class="avatar">♟</div>東家 · Your seat</div>
+<div class="seat south"><div class="avatar">👽</div>南家 · Alien</div>
+<div class="table"></div>
+<div class="tile-row"><div class="tile">發</div><div class="tile">中</div><div class="tile">三</div><div class="tile">筒</div></div>
+<div class="biscuit" aria-hidden="true">🍪</div>
+</div>
+<div class="table-caption">四方牌友 · 一枱麻雀 · 窗外宇宙</div>
+</div>
+</section>
+<p class="note">入面係香港，出面係宇宙。<br>等齊牌友，先慢慢開枱。</p>
+<div style="text-align:center"><span class="status">THE MAHJONG TABLE IS BEING PREPARED</span></div>
+</main>
+</body>
+</html>
