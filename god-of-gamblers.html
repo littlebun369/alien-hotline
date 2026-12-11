@@ -186,5 +186,70 @@ aiSeats.forEach(player => {
 });
 </script>
 
+<script>
+// 建立 136 隻香港麻雀
+const mahjongTiles = [];
+
+const suits = [
+  { name: "萬", symbols: ["一","二","三","四","五","六","七","八","九"] },
+  { name: "索", symbols: ["一","二","三","四","五","六","七","八","九"] },
+  { name: "筒", symbols: ["一","二","三","四","五","六","七","八","九"] }
+];
+
+suits.forEach(suit => {
+  suit.symbols.forEach(symbol => {
+    for (let i = 0; i < 4; i++) {
+      mahjongTiles.push(symbol + suit.name);
+    }
+  });
+});
+
+["東","南","西","北","中","發","白"].forEach(tile => {
+  for (let i = 0; i < 4; i++) {
+    mahjongTiles.push(tile);
+  }
+});
+
+// 洗牌
+for (let i = mahjongTiles.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [mahjongTiles[i], mahjongTiles[j]] =
+  [mahjongTiles[j], mahjongTiles[i]];
+}
+
+// 分成四面牌牆，每面34隻
+const table = document.querySelector(".table");
+
+if (table) {
+  const directions = ["top", "right", "bottom", "left"];
+
+  directions.forEach((direction, wallIndex) => {
+    const wall = document.createElement("div");
+    wall.className = "mahjong-wall " + direction;
+
+    for (let stackIndex = 0; stackIndex < 17; stackIndex++) {
+      const stack = document.createElement("div");
+      stack.className = "tile-stack";
+
+      for (let level = 0; level < 2; level++) {
+        const tileIndex = wallIndex * 34 + stackIndex * 2 + level;
+        const tile = document.createElement("div");
+
+        tile.className = "wall-tile";
+        tile.textContent = mahjongTiles[tileIndex];
+
+        stack.appendChild(tile);
+      }
+
+      wall.appendChild(stack);
+    }
+
+    table.appendChild(wall);
+  });
+}
+
+console.log("Mahjong tiles:", mahjongTiles.length);
+</script>
+
 </body>
 </html>
