@@ -1,244 +1,42 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Interstellar  — A Little Corner</title>
-
+<title>Interstellar — A Little Corner</title>
 <style>
-:root {
-  --cream: #f5f0e7;
-  --brown: #786b5e;
-  --soft: #a19487;
-  --night: #4a5163;
-  --night2: #3b4252;
-  --rose: #c99a96;
-}
-
-* { box-sizing: border-box; }
-
-
-body {
-  margin: 0;
-  min-height: 100vh;
-  background:
-    radial-gradient(circle at 18% 18%,
-      rgba(235, 239, 245, .75) 0 1px,
-      transparent 2px),
-    radial-gradient(circle at 78% 24%,
-      rgba(245, 239, 230, .8) 0 1.5px,
-      transparent 2.5px),
-    radial-gradient(circle at 62% 72%,
-      rgba(211, 218, 232, .8) 0 1px,
-      transparent 2px),
-    radial-gradient(ellipse at 50% 25%,
-      #aeb9ca 0%,
-      #8995aa 42%,
-      #68758d 75%,
-      #566177 100%);
-  background-attachment: fixed;
-  color: #f2eee8;
-  font-family: Georgia, serif;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-}
-
-
-/* Interstellar cosmic atmosphere */
-
-body {
-  position: relative;
-  isolation: isolate;
-}
-
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 0;
-  pointer-events: none;
-
-  background:
-    radial-gradient(ellipse at 18% 25%,
-      rgba(222, 215, 231, .38),
-      transparent 38%),
-
-    radial-gradient(ellipse at 78% 38%,
-      rgba(184, 197, 218, .38),
-      transparent 42%),
-
-    radial-gradient(ellipse at 48% 78%,
-      rgba(222, 226, 235, .28),
-      transparent 40%),
-
-    radial-gradient(circle at 12% 18%,
-      #f5eee5 0 1px, transparent 2px),
-
-    radial-gradient(circle at 32% 42%,
-      #e9e5ee 0 1.5px, transparent 2.5px),
-
-    radial-gradient(circle at 65% 16%,
-      #f5eee5 0 1px, transparent 2px),
-
-    radial-gradient(circle at 84% 68%,
-      #e9e5ee 0 1.5px, transparent 2.5px),
-
-    radial-gradient(circle at 52% 56%,
-      #f5eee5 0 1px, transparent 2px);
-
-  opacity: .95;
-}
-
-body > * {
-  position: relative;
-  z-index: 1;
-}
-
-.top {
-  width: 100%;
-  max-width: 620px;
-  padding: 18px 16px 0;
-}
-
-.corner-link {
-  padding: 7px 15px;
-  border: 1px solid rgba(235,239,245,.55);
-  border-radius: 20px;
-  color: #f5f1eb;
-  background: rgba(230,235,243,.16);
-  text-decoration: none;
-  font-size: 12px;
-}
-
-header {
-  text-align: center;
-  padding: 36px 16px 20px;
-}
-
-h1 {
-  margin: 0;
-  font-size: 32px;
-  font-weight: normal;
-  letter-spacing: 3px;
-}
-
-.subtitle {
-  margin: 5px 0;
-  font-size: 17px;
-}
-
-header p {
-  color: #e1e3e8;
-  font-size: 12px;
-}
-
-.entrances {
-  width: 100%;
-  max-width: 520px;
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  padding: 10px 16px;
-}
-
-.door {
-  min-height: 230px;
-  border-radius: 20px;
-  text-decoration: none;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 12px;
-  transition: transform .25s, box-shadow .25s;
-  box-shadow: 0 5px 0 rgba(80,70,65,.12);
-}
-
-.door:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 9px 0 rgba(80,70,65,.10);
-}
-
-.hotline {
-  background: linear-gradient(160deg,#555c70,#3b4252);
-  color: #f1e9df;
-}
-
-.orbit {
-  background: linear-gradient(160deg,#dce2db,#c7d1ca);
-  color: #59665e;
-}
-
-.symbol {
-  font-size: 48px;
-  line-height: 1;
-}
-
-.door-name {
-  font-size: 19px;
-  letter-spacing: 2px;
-}
-
-.door-note {
-  font-size: 11px;
-  opacity: .8;
-}
-
-.footer {
-  margin: 35px 16px 25px;
-  text-align: center;
-  font-size: 11px;
-  color: #e1e3e8;
-}
-
-@media(max-width:380px) {
-  .entrances { gap: 10px; }
-  .door { min-height: 195px; }
-  .door-name { font-size: 16px; }
-}
+:root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487;--night:#4a5163;--night2:#3b4252;--rose:#c99a96}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 18% 18%,rgba(235,239,245,.75) 0 1px,transparent 2px),radial-gradient(circle at 78% 24%,rgba(245,239,230,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 62% 72%,rgba(211,218,232,.8) 0 1px,transparent 2px),radial-gradient(ellipse at 50% 25%,#aeb9ca 0%,#8995aa 42%,#68758d 75%,#566177 100%);background-attachment:fixed;color:#f2eee8;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,rgba(222,215,231,.38),transparent 38%),radial-gradient(ellipse at 78% 38%,rgba(184,197,218,.38),transparent 42%),radial-gradient(ellipse at 48% 78%,rgba(222,226,235,.28),transparent 40%),radial-gradient(circle at 12% 18%,#f5eee5 0 1px,transparent 2px),radial-gradient(circle at 32% 42%,#e9e5ee 0 1.5px,transparent 2.5px),radial-gradient(circle at 65% 16%,#f5eee5 0 1px,transparent 2px),radial-gradient(circle at 84% 68%,#e9e5ee 0 1.5px,transparent 2.5px),radial-gradient(circle at 52% 56%,#f5eee5 0 1px,transparent 2px);opacity:.95}
+body>*{position:relative;z-index:1}
+.top{width:100%;max-width:620px;padding:18px 16px 0}
+.corner-link{padding:7px 15px;border:1px solid rgba(235,239,245,.55);border-radius:20px;color:#f5f1eb;background:rgba(230,235,243,.16);text-decoration:none;font-size:12px}
+header{text-align:center;padding:36px 16px 20px}
+h1{margin:0;font-size:32px;font-weight:normal;letter-spacing:3px}
+.subtitle{margin:5px 0;font-size:17px}
+header p{color:#e1e3e8;font-size:12px}
+.entrances{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 16px}
+.door{min-height:230px;border-radius:20px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .25s,box-shadow .25s;box-shadow:0 5px 0 rgba(80,70,65,.12)}
+.door:hover{transform:translateY(-4px);box-shadow:0 9px 0 rgba(80,70,65,.10)}
+.hotline{background:linear-gradient(160deg,#555c70,#3b4252);color:#f1e9df}
+.orbit{background:linear-gradient(160deg,#dce2db,#c7d1ca);color:#59665e}
+.gamblers{grid-column:1/-1;min-height:170px;background:linear-gradient(160deg,#cdb9a5,#ad9885);color:#4f453d}
+.symbol{font-size:48px;line-height:1}
+.door-name{font-size:19px;letter-spacing:2px}
+.door-note{font-size:11px;opacity:.8}
+.footer{margin:35px 16px 25px;text-align:center;font-size:11px;color:#e1e3e8}
+@media(max-width:380px){.entrances{gap:10px}.door{min-height:195px}.door-name{font-size:16px}.gamblers{min-height:160px}}
 </style>
 </head>
-
 <body>
-
-<div class="top">
-  <a class="corner-link"
-     href="https://littlebun369.github.io/a-little-corner/">
-     ← A Little Corner
-  </a>
-</div>
-
-<header>
-  <h1>Interstellar</h1>
-  <div class="subtitle">星際之間</div>
-  <p> Infinite planets. One cosmic connection.</p>
-</header>
-
+<div class="top"><a class="corner-link" href="https://littlebun369.github.io/a-little-corner/">← A Little Corner</a></div>
+<header><h1>Interstellar</h1><div class="subtitle">星際之間</div><p>Infinite planets. One cosmic connection.</p></header>
 <main class="entrances">
-
-  <a class="door hotline" href="hotline.html">
-    <div class="symbol">☎</div>
-    <div class="door-name">HOTLINE</div>
-    <div class="door-note">A little conversation</div>
-    <div class="door-note">Trainee is on shift</div>
-    <div class="door-note">Deep space available</div>
-  </a>
-
-  <a class="door orbit" href="index-2.html">
-    <div class="symbol">◎</div>
-    <div class="door-name">ORBITOO</div>
-    <div class="door-note">A little feast</div>
-    <div class="door-note">Takeaways delivered</div>
-    <div class="door-note">Solar system only</div>
-  </a>
-
+  <a class="door hotline" href="hotline.html"><div class="symbol">☎</div><div class="door-name">HOTLINE</div><div class="door-note">A little conversation</div><div class="door-note">Trainee is on shift</div><div class="door-note">Deep space available</div></a>
+  <a class="door orbit" href="index-2.html"><div class="symbol">◎</div><div class="door-name">ORBITOO</div><div class="door-note">A little feast</div><div class="door-note">Takeaways delivered</div><div class="door-note">Solar system only</div></a>
+  <a class="door gamblers" href="god-of-gamblers.html"><div class="symbol">🀄</div><div class="door-name">THE GOD OF GAMBLERS</div><div class="door-note">A little order out of chaos</div><div class="door-note">Mahjong somewhere beyond the sea</div></a>
 </main>
-
-<footer class="footer">
-  A Little Corner · Interstellar
-</footer>
-
+<footer class="footer">A Little Corner · Interstellar</footer>
 </body>
 </html>
