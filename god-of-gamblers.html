@@ -26,8 +26,27 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 @keyframes drift{to{transform:translateX(-12px)}}
 .window-label{position:absolute;right:25px;top:174px;font-size:10px;letter-spacing:2px;color:#ddc7a8}
 .sign{position:absolute;left:22px;top:139px;font-size:12px;letter-spacing:3px;color:#e3c69a;border:1px solid #b38b5d;padding:7px 11px;background:#34282099}
-.table-area{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:min(72%,530px);height:270px}
-.table{position:absolute;inset:32px 35px;border-radius:22px;background:linear-gradient(145deg,#628174,#405b51);border:12px solid #684b37;box-shadow:0 13px 0 #382a22,0 20px 25px #0008,inset 0 0 0 2px #a78a62}
+
+.table-area{
+  position:absolute;
+  left:50%;
+  top:56%;
+  transform:translate(-50%,-50%);
+  width:min(72%,390px);
+  aspect-ratio:1 / 1;
+  height:auto;
+}
+
+.table{
+  position:absolute;
+  inset:46px;
+  border-radius:8px;
+  background:linear-gradient(145deg,#628174,#405b51);
+  border:12px solid #684b37;
+  box-shadow:0 13px 0 #382a22,0 20px 25px #0008,
+  inset 0 0 0 2px #a78a62;
+}
+
 .table:after{content:"公 海";position:absolute;inset:0;display:grid;place-items:center;color:#d6c5a2;font-size:21px;letter-spacing:10px;opacity:.7}
 .seat{position:absolute;z-index:2;text-align:center;color:#f1e5d4;font-size:12px;text-shadow:0 2px 3px #0008}
 .seat .avatar{display:grid;place-items:center;width:43px;height:43px;margin:0 auto 5px;border-radius:50%;background:#d7c5a9;color:#47382e;border:3px solid #8b6b4d;font-family:Arial,sans-serif;font-size:23px;box-shadow:0 4px 7px #0007}
