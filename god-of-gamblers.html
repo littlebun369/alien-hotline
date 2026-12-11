@@ -474,17 +474,7 @@ for (let round = 0; round < 13; round++) {
 // East dealer receives one extra tile
 playerHands.east.push(dealDeck.pop());
 
-// Display South player's hand
-const handDisplay = document.getElementById("playerHand");
-
-if (handDisplay) {
-  playerHands.south.forEach(tileName => {
-    const tile = document.createElement("div");
-    tile.className = "hand-tile";
-    tile.textContent = tileName;
-    handDisplay.appendChild(tile);
-  });
-}
+// South player's hand will be displayed by the sorting script
 
 // Show concealed tile counts for AI players
 ["north", "east", "west"].forEach(position => {
