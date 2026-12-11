@@ -676,10 +676,24 @@ function discardPlayerTile(tileName, isNewTile) {
   turnMessage.textContent =
     "你打出 " + tileName + "。本回合出牌完成。";
 
-  drawButton.disabled = true;
-  drawButton.textContent = "等待下一回合";
+drawButton.disabled = true;
+drawButton.textContent = "AI 出牌中…";
 
-  console.log("South discarded:", tileName);
+console.log("South discarded:", tileName);
+
+// AI turns: West → North → East
+runAiTurn("west", "西家");
+runAiTurn("north", "北家");
+runAiTurn("east", "東家");
+
+// Prepare South's next turn
+if (dealDeck.length > 0) {
+  drawButton.disabled = false;
+  drawButton.textContent = "南家摸牌";
+  turnMessage.textContent =
+    "三家已完成出牌，輪到你摸牌。";
+} else {
+  turnMessage.textContent = "牌牆已摸完，本局結束。";
 }
 
 // Initial sorting
