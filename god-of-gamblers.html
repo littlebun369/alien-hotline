@@ -69,6 +69,67 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
   border-radius:7px;
 }
 .seat .avatar{width:37px;height:37px;font-size:20px}.seat{font-size:10px}.tile{width:18px;height:26px;font-size:12px}.table-caption{font-size:9px}.note{font-size:12px}}
+  
+/* Mahjong tile walls */
+.mahjong-wall{
+  position:absolute;
+  z-index:3;
+  display:flex;
+  gap:1px;
+  width:max-content;
+  height:22px;
+}
+
+.mahjong-wall.top,
+.mahjong-wall.bottom{
+  left:50%;
+  transform:translateX(-50%);
+}
+
+.mahjong-wall.top{top:7px}
+.mahjong-wall.bottom{bottom:7px}
+
+.mahjong-wall.left,
+.mahjong-wall.right{
+  top:50%;
+}
+
+.mahjong-wall.left{
+  left:7px;
+  transform:translateY(-50%) rotate(90deg);
+}
+
+.mahjong-wall.right{
+  right:7px;
+  transform:translateY(-50%) rotate(90deg);
+}
+
+.tile-stack{
+  display:flex;
+  flex-direction:column;
+  width:12px;
+  height:22px;
+  border:1px solid #b6a78e;
+  border-radius:2px;
+  overflow:hidden;
+  background:#f0e8d8;
+  box-shadow:0 1px 2px #0005;
+}
+
+.wall-tile{
+  flex:1;
+  display:grid;
+  place-items:center;
+  color:#315548;
+  font-family:serif;
+  font-size:7px;
+  line-height:1;
+}
+
+.wall-tile:first-child{
+  border-bottom:1px solid #c9bda7;
+}
+
 </style>
 </head>
 <body>
