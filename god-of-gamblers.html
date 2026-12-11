@@ -512,76 +512,198 @@ console.log("Dealing complete:", {
 </script>
 <CodeBlock language="html" editable>
 <script>
-// South player's first draw
+
+<script>
+// Mahjong tile sorting
+function sortMahjongHand(hand) {
+  const suitOrder = {
+    "萬": 0,
+    "索": 1,
+    "筒": 2
+  };
+
+  const numberOrder = {
+    "一": 1, "二": 2, "三": 3,
+    "四": 4, "五": 5, "六": 6,
+    "七": 7, "八": 8, "九": 9
+  };
+
+  const honorOrder = {
+    "東": 1, "南": 2, "西": 3,
+    "北": 4, "中": 5, "發": 6, "白": 7
+  };
+
+  return [...hand].sort((a, b) => {
+    const suitA = a.slice(-1);
+    const suitB = b.slice(-1);
+
+    const categoryA = suitOrder[suitA] !== undefined ? 0 : 1;
+    const categoryB = suitOrder[suitB] !== undefined ? 0 : 1;
+
+    if (categoryA !== categoryB) {
+      return categoryA - categoryB;
+    }
+
+    if (categoryA === 0) {
+      if (suitOrder[suitA] !== suitOrder[suitB]) {
+        return suitOrder[suitA] - suitOrder[suitB];
+      }
+
+      return numberOrder[a.slice(0, -1)] -
+             numberOrder[b.slice(0, -1)];
+    }
+
+    return honorOrder[a] - honorOrder[b];
+  });
+}
+
 const drawButton = document.getElementById("drawButton");
 const turnMessage = document.getElementById("turnMessage");
 const handCount = document.getElementById("handCount");
 const discardPile = document.getElementById("discardPile");
+const handDisplay = document.getElementById("playerHand");
 
 let hasDrawn = false;
+let drawnTile = null;
 
-drawButton.addEventListener("click", function () {
-  if (hasDrawn) return;
+// Display a permanent discard entry
+function addDiscard(owner, tileName) {
+  const entry = document.createElement("div");
+  entry.className = "discard-entry";
 
-  if (dealDeck.length === 0) {
-    turnMessage.textContent = "牌牆已經摸完。";
-    return;
+  const label = document.createElement("span");
+  label.className = "discard-owner";
+  label.textContent = owner;
+
+  const tile = document.createElement("span");
+  tile.className = "discard-tile";
+  tile.textContent = tileName;
+
+  entry.appendChild(label);
+  entry.appendChild(tile);
+  discardPile.appendChild(entry);
+}
+
+// Display and sort the player's hand
+function renderHand() {
+  handDisplay.innerHTML = "";
+
+  const hand = drawnTile !== null
+    ? playerHands.south.slice(0, -1)
+    : playerHands.south;
+
+  const sortedHand = sortMahjongHand(hand);
+
+  sortedHand.forEach(tileName => {
+    const tile = document.createElement("div");
+    tile.className = "hand-tile";
+    tile.textContent = tileName;
+    tile.tabIndex = 0;
+    tile.setAttribute("role", "button");
+
+    tile.addEventListener("click", () => {
+      discardPlayerTile(tileName, false);
+    });
+
+    handDisplay.appendChild(tile);
+  });
+
+  // Newly drawn tile stays separately at the far right
+  if (drawnTile !== null) {
+    const tile = document.createElement("div");
+    tile.className = "hand-tile drawn-tile";
+    tile.textContent = drawnTile;
+    tile.tabIndex = 0;
+    tile.setAttribute("role", "button");
+
+    tile.addEventListener("click", () => {
+      discardPlayerTile(drawnTile, true);
+    });
+
+    handDisplay.appendChild(tile);
+  }
+}
+
+// Player discards a selected tile
+function discardPlayerTile(tileName, isNewTile) {
+  if (!hasDrawn) return;
+
+  if (isNewTile) {
+    playerHands.south.pop();
+  } else {
+    const handWithoutDrawn = playerHands.south.slice(0, -1);
+    const index = handWithoutDrawn.indexOf(tileName);
+
+    if (index === -1) return;
+
+    playerHands.south.splice(index, 1);
   }
 
-  // East dealer discards one tile
-  const eastDiscardIndex = Math.floor(
+  addDiscard("南家", tileName);
+
+  drawnTile = null;
+  hasDrawn = false;
+
+  renderHand();
+
+  handCount.textContent =
+    playerHands.south.length +
+    " TILES · YOUR PRIVATE HAND";
+
+  turnMessage.textContent =
+    "你打出 " + tileName + "。本回合出牌完成。";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "等待下一回合";
+
+  console.log("South discarded:", tileName);
+}
+
+// Initial sorting
+renderHand();
+
+// First draw after East's discard
+drawButton.addEventListener("click", function () {
+  if (hasDrawn || dealDeck.length === 0) return;
+
+  const eastIndex = Math.floor(
     Math.random() * playerHands.east.length
   );
 
   const eastDiscard = playerHands.east.splice(
-    eastDiscardIndex, 1
+    eastIndex, 1
   )[0];
 
-  // Display East's discarded tile
-  const discardedTile = document.createElement("span");
-  discardedTile.className = "discard-tile";
-  discardedTile.textContent = eastDiscard;
-  discardPile.appendChild(discardedTile);
+  addDiscard("東家", eastDiscard);
 
-  // South draws one tile
-  const drawnTile = dealDeck.pop();
+  drawnTile = dealDeck.pop();
   playerHands.south.push(drawnTile);
 
-  // Refresh South's hand
-  const handDisplay = document.getElementById("playerHand");
-  handDisplay.innerHTML = "";
+  hasDrawn = true;
 
-  playerHands.south.forEach((tileName, index) => {
-    const tile = document.createElement("div");
-    tile.className = "hand-tile";
+  renderHand();
 
-    if (index === playerHands.south.length - 1) {
-      tile.classList.add("drawn-tile");
-    }
-
-    tile.textContent = tileName;
-    handDisplay.appendChild(tile);
-  });
-
-  // Update counts and status
   handCount.textContent = "14 TILES · YOUR PRIVATE HAND";
 
   turnMessage.textContent =
     "東家打出 " + eastDiscard +
-    "。你南家摸到 " + drawnTile + "。輪到你出牌。";
+    "。你摸到 " + drawnTile +
+    "。請選擇一張牌打出。";
 
-  // East now has 13 tiles
-  const eastSeat = document.querySelector(".seat.east .hand-count");
-  if (eastSeat) eastSeat.textContent = "莊家 · 13 隻暗牌";
+  const eastCount = document.querySelector(
+    ".seat.east .hand-count"
+  );
+
+  if (eastCount) {
+    eastCount.textContent = "莊家 · 13 隻暗牌";
+  }
 
   drawButton.disabled = true;
-  drawButton.textContent = "已完成第一次摸牌";
-
-  hasDrawn = true;
 
   console.log("South hand:", playerHands.south.length);
   console.log("Remaining tiles:", dealDeck.length);
 });
+</script>
 </script>
 
 </body>
