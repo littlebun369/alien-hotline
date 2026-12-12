@@ -813,9 +813,13 @@ function renderAiMelds() {
       display = document.createElement("div");
       display.className = "ai-meld-display";
 
-      display.style.marginTop = "8px";
-      display.style.fontSize = "13px";
-      display.style.textAlign = "center";
+      display.style.position = "relative";
+display.style.width = "100%";
+display.style.marginTop = "12px";
+display.style.marginBottom = "12px";
+display.style.fontSize = "13px";
+display.style.textAlign = "center";
+display.style.zIndex = "2";
 
       seat.insertAdjacentElement("afterend", display);
     }
