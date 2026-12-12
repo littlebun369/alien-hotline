@@ -887,9 +887,6 @@ function finishAiCycle() {
   }
 }
 
-
-// Process AI players one at a time
-
 function runAiPong(position, owner, tileName) {
   const hand = playerHands[position];
 
@@ -941,7 +938,7 @@ function runAiPong(position, owner, tileName) {
   return true;
 }
 
-  
+// Process AI players one at a time  
 function processNextAiTurn() {
   if (aiQueueIndex >= aiQueue.length) {
     finishAiCycle();
