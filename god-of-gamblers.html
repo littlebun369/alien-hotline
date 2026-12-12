@@ -711,6 +711,18 @@ function addDiscard(owner, tileName) {
   discardPile.appendChild(entry);
 }
 
+function addPongNotice(owner) {
+  const entry = document.createElement("div");
+  entry.className = "discard-entry";
+
+  const label = document.createElement("span");
+  label.className = "discard-owner";
+  label.textContent = owner + " PONG";
+
+  entry.appendChild(label);
+  discardPile.appendChild(entry);
+}
+
 
 // Display and sort South's hand
 function renderHand() {
