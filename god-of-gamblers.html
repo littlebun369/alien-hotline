@@ -851,57 +851,66 @@ function renderAiMelds() {
 
     if (!seat) return;
 
-    let display = seat.querySelector(
-      ".ai-meld-display"
+    let display = document.querySelector(
+      ".ai-meld-display." + position
     );
 
     if (!display) {
       display = document.createElement("div");
-      display.className = "ai-meld-display";
+      display.className =
+        "ai-meld-display " + position;
 
-      display.style.position = "relative";
-display.style.width = "100%";
-display.style.marginTop = "12px";
-display.style.marginBottom = "12px";
-display.style.fontSize = "13px";
-display.style.textAlign = "center";
-display.style.zIndex = "2";
+      seat.parentElement.appendChild(display);
+    }
 
-      seat.insertAdjacentElement("afterend", display);
+    // Position meld display outside the avatar area
+    if (position === "north") {
+      display.style.top = "65px";
+      display.style.left = "50%";
+      display.style.transform = "translateX(-50%)";
+    }
+
+    if (position === "west") {
+      display.style.left = "48px";
+      display.style.top = "50%";
+      display.style.transform = "translateY(-50%)";
+    }
+
+    if (position === "east") {
+      display.style.right = "48px";
+      display.style.top = "50%";
+      display.style.transform = "translateY(-50%)";
     }
 
     display.innerHTML = "";
 
     const melds = openMeldsAI[position];
 
-    if (!melds || melds.length === 0) return;
+    if (!melds || melds.length === 0) {
+      display.style.display = "none";
+      return;
+    }
+
+    display.style.display = "flex";
 
     const title = document.createElement("div");
+    title.className = "meld-title";
     title.textContent = "已碰";
-    title.style.marginBottom = "4px";
-    title.textContent = "已碰";
-title.style.marginBottom = "4px";
-title.style.color = "#554536";
-title.style.fontWeight = "bold";
     display.appendChild(title);
 
-  melds.forEach(meld => {
-  const group = document.createElement("span");
+    melds.forEach(meld => {
+      const group = document.createElement("div");
+      group.className = "meld-group";
 
-  group.textContent = meld.tiles.join("　");
-  group.style.display = "inline-block";
-  group.style.padding = "5px 9px";
-  group.style.margin = "3px";
-  group.style.border = "1px solid #8c795e";
-  group.style.borderRadius = "5px";
-  group.style.background = "#fffdf8";
-  group.style.color = "#554536";
-  group.style.fontWeight = "bold";
-  group.style.letterSpacing = "2px";
-  group.style.boxShadow = "inset 0 0 0 1px #e5dac7";
+      meld.tiles.forEach(tile => {
+        const tileElement = document.createElement("span");
+        tileElement.className = "meld-tile";
+        tileElement.textContent = tile;
+        group.appendChild(tileElement);
+      });
 
-  display.appendChild(group);
-});
+      display.appendChild(group);
+    });
   });
 }
 
