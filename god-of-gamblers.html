@@ -677,7 +677,7 @@ function renderHand() {
 
 // AI player draws and discards
 function runAiTurn(position, owner) {
-  if (dealDeck.length === 0) return;
+  if (dealDeck.length === 0) return null;
 
   const newTile = dealDeck.pop();
   playerHands[position].push(newTile);
@@ -704,15 +704,246 @@ function runAiTurn(position, owner) {
   }
 
   console.log(owner + " discarded:", discardedTile);
+
+  return discardedTile;
+}
+
+
+// South's exposed Pong groups
+let openMeldsSouth = [];
+let mustDiscardAfterCall = false;
+let afterPongDiscard = null;
+
+// AI turn queue
+let aiQueue = [];
+let aiQueueIndex = 0;
+
+
+// Create Pong / Pass controls
+const callPanel = document.createElement("div");
+callPanel.style.display = "none";
+callPanel.style.margin = "12px 0";
+callPanel.style.padding = "12px";
+callPanel.style.textAlign = "center";
+callPanel.style.border = "1px solid #bba98b";
+callPanel.style.borderRadius = "10px";
+callPanel.style.background = "#f5f0e7";
+
+callPanel.innerHTML = `
+  <div id="pongPrompt" style="margin-bottom:10px">
+    你可以碰牌
+  </div>
+  <button id="pongButton" type="button">碰 PONG</button>
+  <button id="passButton" type="button">過 PASS</button>
+`;
+
+turnMessage.insertAdjacentElement("afterend", callPanel);
+
+const pongButton = document.getElementById("pongButton");
+const passButton = document.getElementById("passButton");
+const pongPrompt = document.getElementById("pongPrompt");
+
+[pongButton, passButton].forEach(button => {
+  button.style.margin = "4px";
+  button.style.padding = "9px 18px";
+  button.style.borderRadius = "8px";
+  button.style.border = "1px solid #aa9675";
+  button.style.cursor = "pointer";
+});
+
+
+// Display South's exposed melds
+const meldDisplay = document.createElement("div");
+meldDisplay.style.margin = "10px 0";
+meldDisplay.style.padding = "8px";
+meldDisplay.style.fontSize = "13px";
+
+handCount.insertAdjacentElement("afterend", meldDisplay);
+
+function renderSouthMelds() {
+  meldDisplay.innerHTML = "";
+
+  if (openMeldsSouth.length === 0) {
+    meldDisplay.textContent = "已碰牌組：暫無";
+    return;
+  }
+
+  const title = document.createElement("div");
+  title.textContent = "已碰牌組 · EXPOSED MELDS";
+  title.style.marginBottom = "6px";
+  meldDisplay.appendChild(title);
+
+  openMeldsSouth.forEach(meld => {
+    const group = document.createElement("span");
+    group.textContent = meld.tiles.join("　");
+    group.style.display = "inline-block";
+    group.style.padding = "6px 10px";
+    group.style.margin = "3px";
+    group.style.border = "1px solid #aa9675";
+    group.style.borderRadius = "6px";
+    group.style.background = "#fffdf8";
+    meldDisplay.appendChild(group);
+  });
+}
+
+
+// Check whether South can Pong a discarded tile
+function canSouthPong(tileName) {
+  return playerHands.south.filter(
+    tile => tile === tileName
+  ).length >= 2;
+}
+
+
+// Show Pong / Pass prompt
+function showPongPrompt(tileName, onPass) {
+  if (!canSouthPong(tileName)) {
+    onPass();
+    return;
+  }
+
+  drawButton.disabled = true;
+  callPanel.style.display = "block";
+
+  pongPrompt.textContent =
+    "南家可以碰牌：" + tileName;
+
+  turnMessage.textContent =
+    "你有兩隻相同牌，可以選擇碰或過。";
+
+  pongButton.onclick = function () {
+    const firstIndex = playerHands.south.indexOf(tileName);
+
+    if (firstIndex === -1) return;
+
+    playerHands.south.splice(firstIndex, 1);
+
+    const secondIndex = playerHands.south.indexOf(tileName);
+
+    if (secondIndex === -1) return;
+
+    playerHands.south.splice(secondIndex, 1);
+
+    openMeldsSouth.push({
+      type: "pong",
+      tiles: [tileName, tileName, tileName]
+    });
+
+    callPanel.style.display = "none";
+
+    hasDrawn = false;
+    drawnTile = null;
+    mustDiscardAfterCall = true;
+
+    afterPongDiscard = onPass;
+
+    renderHand();
+    renderSouthMelds();
+
+    handCount.textContent =
+      playerHands.south.length +
+      " TILES · YOUR PRIVATE HAND";
+
+    drawButton.disabled = true;
+    drawButton.textContent = "碰牌後請打出一隻牌";
+
+    turnMessage.textContent =
+      "你已經碰牌，請選擇一隻牌打出。";
+
+    console.log("South Pong:", tileName);
+  };
+
+  passButton.onclick = function () {
+    callPanel.style.display = "none";
+    turnMessage.textContent = "你選擇過牌。";
+
+    onPass();
+  };
+}
+
+
+// Finish the AI cycle
+function finishAiCycle() {
+  if (dealDeck.length > 0) {
+    drawButton.disabled = false;
+    drawButton.textContent = "南家摸牌";
+
+    turnMessage.textContent =
+      "三家已完成出牌，輪到你摸牌。";
+  } else {
+    drawButton.disabled = true;
+    turnMessage.textContent =
+      "牌牆已摸完，本局結束。";
+  }
+}
+
+
+// Process AI players one at a time
+function processNextAiTurn() {
+  if (aiQueueIndex >= aiQueue.length) {
+    finishAiCycle();
+    return;
+  }
+
+  if (dealDeck.length === 0) {
+    finishAiCycle();
+    return;
+  }
+
+  const current = aiQueue[aiQueueIndex];
+  aiQueueIndex++;
+
+  const discardedTile = runAiTurn(
+    current.position,
+    current.owner
+  );
+
+  if (discardedTile !== null &&
+      canSouthPong(discardedTile)) {
+
+    showPongPrompt(
+      discardedTile,
+      processNextAiTurn
+    );
+
+    return;
+  }
+
+  processNextAiTurn();
+}
+
+
+// Start the three AI turns
+function startAiTurns() {
+  drawButton.disabled = true;
+  drawButton.textContent = "AI 出牌中…";
+
+  aiQueue = [
+    { position: "west", owner: "西家" },
+    { position: "north", owner: "北家" },
+    { position: "east", owner: "東家" }
+  ];
+
+  aiQueueIndex = 0;
+
+  processNextAiTurn();
 }
 
 
 // South discards a selected tile
 function discardPlayerTile(tileName, isNewTile) {
-  if (!hasDrawn) return;
+  if (!hasDrawn && !mustDiscardAfterCall) return;
 
-  if (isNewTile) {
+  if (mustDiscardAfterCall) {
+    const index = playerHands.south.indexOf(tileName);
+
+    if (index === -1) return;
+
+    playerHands.south.splice(index, 1);
+
+  } else if (isNewTile) {
     playerHands.south.pop();
+
   } else {
     const handWithoutDrawn = playerHands.south.slice(0, -1);
     const index = handWithoutDrawn.indexOf(tileName);
@@ -727,41 +958,62 @@ function discardPlayerTile(tileName, isNewTile) {
   drawnTile = null;
   hasDrawn = false;
 
+  const wasPongTurn = mustDiscardAfterCall;
+  mustDiscardAfterCall = false;
+
   renderHand();
 
   handCount.textContent =
-    playerHands.south.length + " TILES · YOUR PRIVATE HAND";
+    playerHands.south.length +
+    " TILES · YOUR PRIVATE HAND";
 
   console.log("South discarded:", tileName);
 
-  // AI turns: West → North → East
-  drawButton.disabled = true;
-  drawButton.textContent = "AI 出牌中…";
+  if (wasPongTurn && afterPongDiscard) {
+    const continueAi = afterPongDiscard;
+    afterPongDiscard = null;
 
-  runAiTurn("west", "西家");
-  runAiTurn("north", "北家");
-  runAiTurn("east", "東家");
-
-  // Prepare South's next turn
-  if (dealDeck.length > 0) {
-    drawButton.disabled = false;
-    drawButton.textContent = "南家摸牌";
-    turnMessage.textContent =
-      "三家已完成出牌，輪到你摸牌。";
+    continueAi();
   } else {
-    drawButton.disabled = true;
-    turnMessage.textContent = "牌牆已摸完，本局結束。";
+    startAiTurns();
   }
-} // IMPORTANT: End of discardPlayerTile
+}
 
 
 // Initial hand display
 renderHand();
+renderSouthMelds();
 
 
-// South player's draw
-drawButton.addEventListener("click", function () {
+// South draws a tile
+function drawSouthTile() {
   if (hasDrawn || dealDeck.length === 0) return;
+
+  drawnTile = dealDeck.pop();
+  playerHands.south.push(drawnTile);
+
+  hasDrawn = true;
+
+  renderHand();
+
+  handCount.textContent =
+    "14 TILES · YOUR PRIVATE HAND";
+
+  turnMessage.textContent =
+    "你摸到 " + drawnTile + "。請選擇一張牌打出。";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "請選擇一張牌打出";
+
+  console.log("South hand:", playerHands.south.length);
+  console.log("Remaining tiles:", dealDeck.length);
+}
+
+
+// South player's draw button
+drawButton.addEventListener("click", function () {
+  if (hasDrawn || mustDiscardAfterCall ||
+      dealDeck.length === 0) return;
 
   // East's opening discard, only once
   if (eastOpeningDiscardPending) {
@@ -784,27 +1036,18 @@ drawButton.addEventListener("click", function () {
     if (eastCount) {
       eastCount.textContent = "莊家 · 13 隻暗牌";
     }
+
+    // Allow South to Pong East's opening discard
+    if (canSouthPong(eastDiscard)) {
+      showPongPrompt(eastDiscard, drawSouthTile);
+      return;
+    }
   }
 
-  // South draws one tile
-  drawnTile = dealDeck.pop();
-  playerHands.south.push(drawnTile);
-
-  hasDrawn = true;
-
-  renderHand();
-
-  handCount.textContent = "14 TILES · YOUR PRIVATE HAND";
-
-  turnMessage.textContent =
-    "你摸到 " + drawnTile + "。請選擇一張牌打出。";
-
-  drawButton.disabled = true;
-  drawButton.textContent = "請選擇一張牌打出";
-
-  console.log("South hand:", playerHands.south.length);
-  console.log("Remaining tiles:", dealDeck.length);
+  drawSouthTile();
 });
+
+
 </script>
 
 
