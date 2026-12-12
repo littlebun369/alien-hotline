@@ -691,6 +691,8 @@ function runAiTurn(position, owner) {
   )[0];
 
   addDiscard(owner, discardedTile);
+  lastDiscardedTile = discardedTile;
+lastDiscarder = position;
 
   const seat = document.querySelector(
     ".seat." + position + " .hand-count"
