@@ -938,7 +938,8 @@ function runAiPong(position, owner, tileName) {
   return true;
 }
 
-// Process AI players one at a time  
+
+// Process AI players one at a time
 function processNextAiTurn() {
   if (aiQueueIndex >= aiQueue.length) {
     finishAiCycle();
@@ -970,7 +971,6 @@ function processNextAiTurn() {
     );
 
     if (success) {
-      // Give South a chance to Pong the AI's new discard.
       if (canSouthPong(lastDiscardedTile)) {
         showPongPrompt(
           lastDiscardedTile,
@@ -1004,10 +1004,6 @@ function processNextAiTurn() {
 
   processNextAiTurn();
 }
-
-  processNextAiTurn();
-}
-
 
 // Start the three AI turns
 function startAiTurns() {
