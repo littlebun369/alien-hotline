@@ -717,7 +717,15 @@ let afterPongDiscard = null;
 // AI turn queue
 let aiQueue = [];
 let aiQueueIndex = 0;
+// AI exposed Pong groups and latest discard
+let openMeldsAI = {
+  west: [],
+  north: [],
+  east: []
+};
 
+let lastDiscardedTile = null;
+let lastDiscarder = null;
 
 // Create Pong / Pass controls
 const callPanel = document.createElement("div");
