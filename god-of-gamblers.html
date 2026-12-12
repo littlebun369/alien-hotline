@@ -956,7 +956,7 @@ function runAiPong(position, owner, tileName) {
     type: "pong",
     tiles: [tileName, tileName, tileName]
   });
-
+renderAiMelds();
   // After Pong, AI immediately discards one tile.
   if (hand.length === 0) return false;
 
