@@ -1044,9 +1044,11 @@ function runAiPong(position, owner, tileName) {
   hand.splice(secondIndex, 1);
 
   openMeldsAI[position].push({
-    type: "pong",
-    tiles: [tileName, tileName, tileName]
-  });
+  type: "pong",
+  tiles: [tileName, tileName, tileName]
+});
+
+addPongNotice(owner);
 renderAiMelds();
   // After Pong, AI immediately discards one tile.
   if (hand.length === 0) return false;
