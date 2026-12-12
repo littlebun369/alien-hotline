@@ -889,7 +889,59 @@ function finishAiCycle() {
 
 
 // Process AI players one at a time
-function processNextAiTurn() {
+
+function runAiPong(position, owner, tileName) {
+  const hand = playerHands[position];
+
+  const firstIndex = hand.indexOf(tileName);
+  if (firstIndex === -1) return false;
+
+  hand.splice(firstIndex, 1);
+
+  const secondIndex = hand.indexOf(tileName);
+  if (secondIndex === -1) return false;
+
+  hand.splice(secondIndex, 1);
+
+  openMeldsAI[position].push({
+    type: "pong",
+    tiles: [tileName, tileName, tileName]
+  });
+
+  // After Pong, AI immediately discards one tile.
+  if (hand.length === 0) return false;
+
+  const discardIndex = Math.floor(
+    Math.random() * hand.length
+  );
+
+  const discardedTile = hand.splice(
+    discardIndex, 1
+  )[0];
+
+  addDiscard(owner + "（碰）", discardedTile);
+
+  lastDiscardedTile = discardedTile;
+  lastDiscarder = position;
+
+  const seat = document.querySelector(
+    ".seat." + position + " .hand-count"
+  );
+
+  if (seat) {
+    seat.textContent =
+      position === "east"
+        ? "莊家 · " + hand.length + " 隻暗牌"
+        : hand.length + " 隻暗牌";
+  }
+
+  console.log(owner + " Pong:", tileName);
+  console.log(owner + " discarded after Pong:", discardedTile);
+
+  return true;
+}
+
+  function processNextAiTurn() {
   if (aiQueueIndex >= aiQueue.length) {
     finishAiCycle();
     return;
