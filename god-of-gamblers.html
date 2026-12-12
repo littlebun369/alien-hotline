@@ -796,6 +796,58 @@ function renderSouthMelds() {
   });
 }
 
+// Render exposed melds for all AI players
+function renderAiMelds() {
+  ["west", "north", "east"].forEach(position => {
+    const seat = document.querySelector(
+      ".seat." + position
+    );
+
+    if (!seat) return;
+
+    let display = seat.querySelector(
+      ".ai-meld-display"
+    );
+
+    if (!display) {
+      display = document.createElement("div");
+      display.className = "ai-meld-display";
+
+      display.style.marginTop = "8px";
+      display.style.fontSize = "13px";
+      display.style.textAlign = "center";
+
+      seat.appendChild(display);
+    }
+
+    display.innerHTML = "";
+
+    const melds = openMeldsAI[position];
+
+    if (!melds || melds.length === 0) return;
+
+    const title = document.createElement("div");
+    title.textContent = "已碰";
+    title.style.marginBottom = "4px";
+    display.appendChild(title);
+
+    melds.forEach(meld => {
+      const group = document.createElement("span");
+
+      group.textContent = meld.tiles.join("　");
+      group.style.display = "inline-block";
+      group.style.padding = "4px 7px";
+      group.style.margin = "2px";
+      group.style.border = "1px solid #aa9675";
+      group.style.borderRadius = "6px";
+      group.style.background = "#fffdf8";
+      group.style.color = "#554936";
+
+      display.appendChild(group);
+    });
+  });
+}
+
 
 // Check whether South can Pong a discarded tile
 function canSouthPong(tileName) {
