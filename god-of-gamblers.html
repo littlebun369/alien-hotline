@@ -835,20 +835,23 @@ title.style.color = "#554536";
 title.style.fontWeight = "bold";
     display.appendChild(title);
 
-    melds.forEach(meld => {
-      const group = document.createElement("span");
+  melds.forEach(meld => {
+  const group = document.createElement("span");
 
-      group.textContent = meld.tiles.join("　");
-      group.style.display = "inline-block";
-      group.style.padding = "4px 7px";
-      group.style.margin = "2px";
-      group.style.border = "1px solid #aa9675";
-      group.style.borderRadius = "6px";
-      group.style.background = "#fffdf8";
-      group.style.color = "#554936";
+  group.textContent = meld.tiles.join("　");
+  group.style.display = "inline-block";
+  group.style.padding = "5px 9px";
+  group.style.margin = "3px";
+  group.style.border = "1px solid #8c795e";
+  group.style.borderRadius = "5px";
+  group.style.background = "#fffdf8";
+  group.style.color = "#554536";
+  group.style.fontWeight = "bold";
+  group.style.letterSpacing = "2px";
+  group.style.boxShadow = "inset 0 0 0 1px #e5dac7";
 
-      display.appendChild(group);
-    });
+  display.appendChild(group);
+});
   });
 }
 
