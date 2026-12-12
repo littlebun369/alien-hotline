@@ -964,6 +964,8 @@ function discardPlayerTile(tileName, isNewTile) {
   }
 
   addDiscard("南家", tileName);
+lastDiscardedTile = tileName;
+lastDiscarder = "south";
 
   drawnTile = null;
   hasDrawn = false;
