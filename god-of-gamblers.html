@@ -812,6 +812,7 @@ function renderSouthMelds() {
 }
 
 // Render exposed melds for all AI players
+
 function renderAiMelds() {
   ["west", "north", "east"].forEach(position => {
     const seat = document.querySelector(
@@ -820,35 +821,14 @@ function renderAiMelds() {
 
     if (!seat) return;
 
-    let display = document.querySelector(
-      ".ai-meld-display." + position
+    let display = seat.querySelector(
+      ".ai-meld-display"
     );
 
     if (!display) {
       display = document.createElement("div");
-      display.className =
-        "ai-meld-display " + position;
-
-      seat.parentElement.appendChild(display);
-    }
-
-    // Position meld display outside the avatar area
-    if (position === "north") {
-      display.style.top = "65px";
-      display.style.left = "50%";
-      display.style.transform = "translateX(-50%)";
-    }
-
-    if (position === "west") {
-      display.style.left = "48px";
-      display.style.top = "50%";
-      display.style.transform = "translateY(-50%)";
-    }
-
-    if (position === "east") {
-      display.style.right = "48px";
-      display.style.top = "50%";
-      display.style.transform = "translateY(-50%)";
+      display.className = "ai-meld-display";
+      seat.appendChild(display);
     }
 
     display.innerHTML = "";
@@ -882,6 +862,7 @@ function renderAiMelds() {
     });
   });
 }
+
 
 
 // Check whether South can Pong a discarded tile
