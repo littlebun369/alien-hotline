@@ -56,22 +56,22 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 .status{display:inline-block;margin-top:12px;padding:7px 14px;border:1px solid #c9ad7d88;border-radius:20px;color:#e4cfaa;font-size:11px;letter-spacing:1px}
 @media(max-width:600px){.room{padding:8px;border-width:6px}.room-inner{min-height:470px;padding:10px}
                         /* AI exposed meld display */
+/* AI exposed mahjong tiles */
 .ai-meld-display {
   position: absolute;
   z-index: 5;
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 4px;
+  gap: 5px;
   width: max-content;
-  max-width: 180px;
   pointer-events: none;
 }
 
 .ai-meld-display .meld-title {
   color: #f1e5d4;
-  font-weight: bold;
   font-size: 12px;
+  font-weight: bold;
   text-shadow: 0 2px 3px #000;
 }
 
@@ -81,73 +81,42 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 }
 
 .ai-meld-display .meld-tile {
-  padding: 5px 7px;
-  background: #fffdf8;
-  color: #554536;
-  border: 1px solid #8c795e;
+  width: 25px;
+  height: 34px;
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #fffdf8, #e8deca);
+  color: #315548;
+  border: 1px solid #a99779;
+  border-bottom: 3px solid #a99779;
+  border-radius: 3px;
+  font-family: serif;
+  font-size: 16px;
   font-weight: bold;
-  font-size: 14px;
   text-shadow: none;
 }
 
 .ai-meld-display .meld-tile + .meld-tile {
-  border-left: 2px solid #8c795e;
+  border-left: 1px solid #8c795e;
 }
 
-.ai-meld-display .meld-tile:first-child {
-  border-radius: 5px 0 0 5px;
+.seat.north .ai-meld-display {
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
 }
 
-.ai-meld-display .meld-tile:last-child {
-  border-radius: 0 5px 5px 0;
-}
-.table-area{
-  width:min(94%,330px);
-  aspect-ratio:1 / 1;
-  height:auto;
-  top:61%;
+.seat.west .ai-meld-display {
+  top: 50%;
+  left: calc(100% + 8px);
+  transform: translateY(-50%);
 }
 
-.table{
-  inset:38px;
-  border-width:9px;
-  border-radius:7px;
-}
-.seat .avatar{width:37px;height:37px;font-size:20px}.seat{font-size:10px}.tile{width:18px;height:26px;font-size:12px}.table-caption{font-size:9px}.note{font-size:12px}}
-  
-
-/* Traditional face-down mahjong walls */
-.mahjong-wall{
-  position:absolute;
-  z-index:3;
-  display:flex;
-  gap:1px;
-  width:max-content;
-  height:24px;
-}
-
-.mahjong-wall.top,
-.mahjong-wall.bottom{
-  left:50%;
-  transform:translateX(-50%);
-}
-
-.mahjong-wall.top{top:20px}
-.mahjong-wall.bottom{bottom:20px}
-
-.mahjong-wall.left,
-.mahjong-wall.right{
-  top:50%;
-}
-
-.mahjong-wall.left{
-  left:-75px;
-  transform:translateY(-50%) rotate(90deg);
-}
-
-.mahjong-wall.right{
-  right:-75px;
-  transform:translateY(-50%) rotate(90deg);
+.seat.east .ai-meld-display {
+  top: 50%;
+  right: calc(100% + 8px);
+  transform: translateY(-50%);
 }
 
 /* Slightly angled wall ends */
