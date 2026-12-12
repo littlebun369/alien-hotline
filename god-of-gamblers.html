@@ -941,7 +941,8 @@ function runAiPong(position, owner, tileName) {
   return true;
 }
 
-  function processNextAiTurn() {
+  
+function processNextAiTurn() {
   if (aiQueueIndex >= aiQueue.length) {
     finishAiCycle();
     return;
@@ -955,21 +956,57 @@ function runAiPong(position, owner, tileName) {
   const current = aiQueue[aiQueueIndex];
   aiQueueIndex++;
 
+  // Check whether this AI can Pong the previous discard.
+  if (
+    lastDiscardedTile !== null &&
+    lastDiscarder !== current.position &&
+    playerHands[current.position].filter(
+      tile => tile === lastDiscardedTile
+    ).length >= 2
+  ) {
+    const pongTile = lastDiscardedTile;
+
+    const success = runAiPong(
+      current.position,
+      current.owner,
+      pongTile
+    );
+
+    if (success) {
+      // Give South a chance to Pong the AI's new discard.
+      if (canSouthPong(lastDiscardedTile)) {
+        showPongPrompt(
+          lastDiscardedTile,
+          processNextAiTurn
+        );
+        return;
+      }
+
+      processNextAiTurn();
+      return;
+    }
+  }
+
+  // Normal AI draw and discard.
   const discardedTile = runAiTurn(
     current.position,
     current.owner
   );
 
-  if (discardedTile !== null &&
-      canSouthPong(discardedTile)) {
-
+  // Give South a chance to Pong.
+  if (
+    discardedTile !== null &&
+    canSouthPong(discardedTile)
+  ) {
     showPongPrompt(
       discardedTile,
       processNextAiTurn
     );
-
     return;
   }
+
+  processNextAiTurn();
+}
 
   processNextAiTurn();
 }
