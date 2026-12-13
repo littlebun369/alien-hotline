@@ -1089,13 +1089,15 @@ function processNextAiTurn() {
     );
 
     if (success) {
-      if (canSouthPong(lastDiscardedTile)) {
-        showPongPrompt(
-          lastDiscardedTile,
-          processNextAiTurn
-        );
-        return;
-      }
+  if (canSouthPong(lastDiscardedTile)) {
+    showPongPrompt(
+      lastDiscardedTile,
+      current.position === "east"
+        ? startAiTurns
+        : processNextAiTurn
+    );
+    return;
+  }
 
       processNextAiTurn();
       return;
