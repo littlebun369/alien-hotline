@@ -1283,7 +1283,7 @@ drawButton.addEventListener("click", function () {
 
     // Allow South to Pong East's opening discard
     if (canSouthPong(eastDiscard)) {
-      showPongPrompt(eastDiscard, drawSouthTile);
+      showPongPrompt(eastDiscard, startAiTurns);
       return;
     }
   }
