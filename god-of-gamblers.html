@@ -1202,6 +1202,16 @@ function drawSouthTile() {
 
   drawnTile = dealDeck.pop();
   playerHands.south.push(drawnTile);
+console.log("WIN CHECK:", {
+  hand: playerHands.south,
+  handLength: playerHands.south.length,
+  openMeldCount: openMeldsSouth.length,
+  canWin: canWinAllTriplets(
+    playerHands.south,
+    openMeldsSouth.length
+  )
+});
+  
 // Check South's self-draw win
 if (
   canWinAllTriplets(
