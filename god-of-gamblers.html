@@ -1202,6 +1202,14 @@ function drawSouthTile() {
 
   drawnTile = dealDeck.pop();
   playerHands.south.push(drawnTile);
+  turnMessage.textContent =
+  "DEBUG: 手牌 " + playerHands.south.length +
+  " 隻｜碰牌組 " + openMeldsSouth.length +
+  " 組｜可否胡牌：" +
+  canWinAllTriplets(
+    playerHands.south,
+    openMeldsSouth.length
+  );
 console.log("WIN CHECK:", {
   hand: playerHands.south,
   handLength: playerHands.south.length,
