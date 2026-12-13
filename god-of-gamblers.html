@@ -1069,6 +1069,8 @@ function finishMahjongGame(message, buttonText) {
 
 // Process AI players one at a time
 function processNextAiTurn() {
+  if (gameOver) return;
+
   if (aiQueueIndex >= aiQueue.length) {
     finishAiCycle();
     return;
@@ -1082,7 +1084,26 @@ function processNextAiTurn() {
   const current = aiQueue[aiQueueIndex];
   aiQueueIndex++;
 
-  // Check whether this AI can Pong the previous discard.
+  // Check whether this AI can win on the previous discard
+  if (
+    lastDiscardedTile !== null &&
+    lastDiscarder !== current.position &&
+    canWinAllTriplets(
+      [
+        ...playerHands[current.position],
+        lastDiscardedTile
+      ],
+      openMeldsAI[current.position].length
+    )
+  ) {
+    finishMahjongGame(
+      current.owner + "食糊！對對胡！你輸了！",
+      "遊戲結束 · AI 胡牌"
+    );
+    return;
+  }
+
+  // Check whether this AI can Pong the previous discard
   if (
     lastDiscardedTile !== null &&
     lastDiscarder !== current.position &&
@@ -1099,57 +1120,62 @@ function processNextAiTurn() {
     );
 
     if (success) {
-  if (canSouthPong(lastDiscardedTile)) {
-    showPongPrompt(
-      lastDiscardedTile,
-      current.position === "east"
-        ? startAiTurns
-        : processNextAiTurn
-    );
-    return;
-  }
+      if (canSouthPong(lastDiscardedTile)) {
+        showPongPrompt(
+          lastDiscardedTile,
+          current.position === "east"
+            ? startAiTurns
+            : processNextAiTurn
+        );
+        return;
+      }
 
       processNextAiTurn();
       return;
     }
   }
 
-  // Normal AI draw and discard.
+  // Normal AI draw and discard
   const discardedTile = runAiTurn(
     current.position,
     current.owner
   );
 
-  // Give South a chance to Pong.
+  if (gameOver) return;
+
+  // Give South a chance to win on AI's discard
+  if (
+    discardedTile !== null &&
+    canWinAllTriplets(
+      [
+        ...playerHands.south,
+        discardedTile
+      ],
+      openMeldsSouth.length
+    )
+  ) {
+    finishMahjongGame(
+      "南家食糊！對對胡！你贏了！",
+      "遊戲結束 · 南家勝利"
+    );
+
+    handCount.textContent = "胡牌 · WIN";
+    return;
+  }
+
+  // Give South a chance to Pong
   if (
     discardedTile !== null &&
     canSouthPong(discardedTile)
   ) {
-
     showPongPrompt(
-  discardedTile,
-  current.position === "east"
-    ? startAiTurns
-    : processNextAiTurn
-);
+      discardedTile,
+      current.position === "east"
+        ? startAiTurns
+        : processNextAiTurn
+    );
     return;
   }
-
-  processNextAiTurn();
-}
-
-// Start the three AI turns
-function startAiTurns() {
-  drawButton.disabled = true;
-  drawButton.textContent = "AI 出牌中…";
-
-  aiQueue = [
-    { position: "west", owner: "西家" },
-    { position: "north", owner: "北家" },
-    { position: "east", owner: "東家" }
-  ];
-
-  aiQueueIndex = 0;
 
   processNextAiTurn();
 }
