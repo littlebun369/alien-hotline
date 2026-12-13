@@ -1055,7 +1055,17 @@ addPongNotice(owner);
 
   return true;
 }
+// End the Mahjong game
+function finishMahjongGame(message, buttonText) {
+  gameOver = true;
 
+  turnMessage.textContent = message;
+
+  drawButton.disabled = true;
+  drawButton.textContent = buttonText;
+
+  console.log("GAME OVER:", message);
+}
 
 // Process AI players one at a time
 function processNextAiTurn() {
