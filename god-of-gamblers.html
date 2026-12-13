@@ -1202,7 +1202,30 @@ function drawSouthTile() {
 
   drawnTile = dealDeck.pop();
   playerHands.south.push(drawnTile);
+// Check South's self-draw win
+if (
+  canWinAllTriplets(
+    playerHands.south,
+    openMeldsSouth.length
+  )
+) {
+  gameOver = true;
+  hasDrawn = true;
 
+  renderHand();
+
+  handCount.textContent = "胡牌 · WIN";
+
+  turnMessage.textContent =
+    "自摸！對對胡！你贏了！";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "遊戲結束 · 自摸勝利";
+
+  console.log("South wins by self-draw!");
+
+  return;
+}
   hasDrawn = true;
 
   renderHand();
