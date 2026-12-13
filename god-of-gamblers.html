@@ -886,6 +886,81 @@ function renderSouthMelds() {
   });
 }
 
+// Check whether South can Pong
+function canSouthPong(tileName) {
+  return playerHands.south.filter(
+    tile => tile === tileName
+  ).length >= 2;
+}
+
+// Show Pong / Pass prompt
+let pendingPongTile = null;
+
+function showPongPrompt(tileName, continueAction) {
+  pendingPongTile = tileName;
+  afterPongDiscard = continueAction;
+
+  pongPrompt.textContent =
+    "對方打出 " + tileName + "，你可以碰牌。";
+
+  callPanel.style.display = "block";
+  drawButton.disabled = true;
+  drawButton.textContent = "請選擇碰牌或過";
+}
+
+// South chooses Pong
+pongButton.addEventListener("click", function () {
+  if (!pendingPongTile || !canSouthPong(pendingPongTile)) {
+    return;
+  }
+
+  const tileName = pendingPongTile;
+
+  for (let i = 0; i < 2; i++) {
+    const index = playerHands.south.indexOf(tileName);
+    if (index !== -1) {
+      playerHands.south.splice(index, 1);
+    }
+  }
+
+  openMeldsSouth.push({
+    type: "pong",
+    tiles: [tileName, tileName, tileName]
+  });
+
+  pendingPongTile = null;
+  mustDiscardAfterCall = true;
+  drawnTile = null;
+  hasDrawn = false;
+
+  callPanel.style.display = "none";
+
+  renderHand();
+  renderSouthMelds();
+
+  handCount.textContent =
+    playerHands.south.length + " TILES · YOUR PRIVATE HAND";
+
+  turnMessage.textContent =
+    "你已碰牌，請選擇一張牌打出。";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "請選擇一張牌打出";
+});
+
+// South chooses Pass
+passButton.addEventListener("click", function () {
+  const continueAction = afterPongDiscard;
+
+  pendingPongTile = null;
+  afterPongDiscard = null;
+  callPanel.style.display = "none";
+
+  if (continueAction) {
+    continueAction();
+  }
+});
+
 // Finish the AI cycle
 function finishAiCycle() {
   if (dealDeck.length > 0) {
