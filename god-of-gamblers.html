@@ -955,6 +955,13 @@ function canSouthPong(tileName) {
   ).length >= 2;
 }
 
+  // Check whether South can Kong
+function canSouthKong(tileName) {
+  return playerHands.south.filter(
+    tile => tile === tileName
+  ).length >= 3 && dealDeck.length > 0;
+}
+
 // Show Pong / Pass prompt
 let pendingPongTile = null;
 
