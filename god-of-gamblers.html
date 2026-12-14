@@ -714,17 +714,7 @@ function canFormTriplets(counts, setsNeeded) {
 // Game elements
 const drawButton = document.getElementById("drawButton");
   const newGameButton = document.getElementById("newGameButton");
-  // Start the next game in the three-game cycle
-newGameButton.addEventListener("click", function () {
-  gameNumber = gameNumber >= 3 ? 1 : gameNumber + 1;
-
-  sessionStorage.setItem(
-    "mahjongGameNumber",
-    gameNumber
-  );
-
-  window.location.reload();
-});
+  
 const turnMessage = document.getElementById("turnMessage");
 const handCount = document.getElementById("handCount");
 const discardPile = document.getElementById("discardPile");
@@ -736,7 +726,17 @@ let hasDrawn = false;
   Number(sessionStorage.getItem("mahjongGameNumber")) || 1;
 let drawnTile = null;
 let eastOpeningDiscardPending = true;
+// Start the next game in the three-game cycle
+newGameButton.addEventListener("click", function () {
+  gameNumber = gameNumber >= 3 ? 1 : gameNumber + 1;
 
+  sessionStorage.setItem(
+    "mahjongGameNumber",
+    gameNumber
+  );
+
+  window.location.reload();
+});
 
 // Display discard
 function addDiscard(owner, tileName) {
