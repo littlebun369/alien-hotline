@@ -1222,6 +1222,60 @@ function processNextAiTurn() {
     return;
   }
 
+  // Check whether this AI can Kong the previous discard
+  if (
+    lastDiscardedTile !== null &&
+    lastDiscarder !== current.position &&
+    dealDeck.length > 0 &&
+    playerHands[current.position].filter(
+      tile => tile === lastDiscardedTile
+    ).length >= 3
+  ) {
+    const kongTile = lastDiscardedTile;
+
+    const discardedTile = runAiKong(
+      current.position,
+      current.owner,
+      kongTile
+    );
+
+    if (gameOver) return;
+
+    if (discardedTile !== null) {
+      // Check whether South can win on the Kong discard
+      if (
+        canWinAllTriplets(
+          [...playerHands.south, discardedTile],
+          openMeldsSouth.length
+        )
+      ) {
+        finishMahjongGame(
+          "南家食糊！對對胡！你贏了！",
+          "遊戲結束 · 南家勝利"
+        );
+        handCount.textContent = "胡牌 · WIN";
+        return;
+      }
+
+      // Check whether South can call the new discard
+      if (
+        canSouthKong(discardedTile) ||
+        canSouthPong(discardedTile)
+      ) {
+        showPongPrompt(
+          discardedTile,
+          current.position === "east"
+            ? startAiTurns
+            : processNextAiTurn
+        );
+        return;
+      }
+    }
+
+    processNextAiTurn();
+    return;
+  }
+
   // Check whether this AI can Pong the previous discard
   if (
     lastDiscardedTile !== null &&
@@ -1252,6 +1306,52 @@ function processNextAiTurn() {
       processNextAiTurn();
       return;
     }
+  }
+
+  // Normal AI draw and discard
+  const discardedTile = runAiTurn(
+    current.position,
+    current.owner
+  );
+
+  if (gameOver) return;
+
+  // Give South a chance to win on AI's discard
+  if (
+    discardedTile !== null &&
+    canWinAllTriplets(
+      [...playerHands.south, discardedTile],
+      openMeldsSouth.length
+    )
+  ) {
+    finishMahjongGame(
+      "南家食糊！對對胡！你贏了！",
+      "遊戲結束 · 南家勝利"
+    );
+
+    handCount.textContent = "胡牌 · WIN";
+    return;
+  }
+
+  // Give South a chance to Kong or Pong
+  if (
+    discardedTile !== null &&
+    (
+      canSouthKong(discardedTile) ||
+      canSouthPong(discardedTile)
+    )
+  ) {
+    showPongPrompt(
+      discardedTile,
+      current.position === "east"
+        ? startAiTurns
+        : processNextAiTurn
+    );
+    return;
+  }
+
+  processNextAiTurn();
+}
   }
 
   // Normal AI draw and discard
