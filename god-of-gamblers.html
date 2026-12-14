@@ -721,7 +721,8 @@ const handDisplay = document.getElementById("playerHand");
 
 let hasDrawn = false;
   let gameOver = false;
-  let gameNumber = 1;
+  let gameNumber =
+  Number(sessionStorage.getItem("mahjongGameNumber")) || 1;
 let drawnTile = null;
 let eastOpeningDiscardPending = true;
 
