@@ -1025,7 +1025,81 @@ pongButton.addEventListener("click", function () {
   drawButton.disabled = true;
   drawButton.textContent = "請選擇一張牌打出";
 });
+// South chooses exposed Kong
+kongButton.addEventListener("click", function () {
+  if (
+    pendingPongTile === null ||
+    !canSouthKong(pendingPongTile)
+  ) {
+    return;
+  }
 
+  const tileName = pendingPongTile;
+
+  // Remove three matching tiles from South's hand
+  for (let i = 0; i < 3; i++) {
+    const index = playerHands.south.indexOf(tileName);
+
+    if (index !== -1) {
+      playerHands.south.splice(index, 1);
+    }
+  }
+
+  // Record the exposed Kong
+  openMeldsSouth.push({
+    type: "kong",
+    tiles: [tileName, tileName, tileName, tileName]
+  });
+
+  // Draw replacement tile from the end of the wall
+  const replacementTile = dealDeck.pop();
+
+  drawnTile = replacementTile;
+  playerHands.south.push(replacementTile);
+
+  pendingPongTile = null;
+  mustDiscardAfterCall = true;
+  hasDrawn = true;
+
+  callPanel.style.display = "none";
+
+  renderHand();
+  renderSouthMelds();
+
+  handCount.textContent =
+    playerHands.south.length +
+    " TILES · YOUR PRIVATE HAND";
+
+  // Check whether South wins immediately after Kong replacement draw
+  if (
+    canWinAllTriplets(
+      playerHands.south,
+      openMeldsSouth.length
+    )
+  ) {
+    gameOver = true;
+
+    handCount.textContent = "胡牌 · WIN";
+
+    turnMessage.textContent =
+      "槓上自摸！對對胡！你贏了！";
+
+    drawButton.disabled = true;
+    drawButton.textContent = "遊戲結束 · 槓上自摸";
+
+    return;
+  }
+
+  turnMessage.textContent =
+    "你已明槓，補摸 " + replacementTile +
+    "。請選擇一張牌打出。";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "請選擇一張牌打出";
+
+  console.log("South exposed Kong:", tileName);
+  console.log("South replacement tile:", replacementTile);
+});
 // South chooses Pass
 passButton.addEventListener("click", function () {
   const continueAction = afterPongDiscard;
