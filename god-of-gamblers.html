@@ -827,6 +827,23 @@ function startAiTurns() {
   processNextAiTurn();
 }
 // AI player draws and discards
+  
+function showRandomTableTalk(owner, tileName) {
+  const lines = [
+    owner + "：「呢隻牌，唔要喇。」",
+    owner + "：「慢慢嚟，仲有機會。」",
+    owner + "：「今鋪睇吓邊個好彩。」",
+    owner + "：「打出去先，留返啲好牌。」",
+    owner + "：「牌局未完，唔好心急。」",
+    owner + "：「呢隻牌送你啦。」"
+  ];
+
+  if (Math.random() < 0.3) {
+    turnMessage.textContent =
+      lines[Math.floor(Math.random() * lines.length)];
+  }
+}
+
 function runAiTurn(position, owner) {
   if (gameOver || dealDeck.length === 0) return null;
 
@@ -874,9 +891,10 @@ function runAiTurn(position, owner) {
 
   console.log(owner + " discarded:", discardedTile);
 
-  return discardedTile;
-}
+showRandomTableTalk(owner, discardedTile);
 
+return discardedTile;
+}
 
 // South's exposed Pong groups
 let openMeldsSouth = [];
