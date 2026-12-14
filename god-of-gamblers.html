@@ -1433,51 +1433,6 @@ function processNextAiTurn() {
   processNextAiTurn();
 }
 
-  // Normal AI draw and discard
-  const discardedTile = runAiTurn(
-    current.position,
-    current.owner
-  );
-
-  if (gameOver) return;
-
-  // Give South a chance to win on AI's discard
-  if (
-    discardedTile !== null &&
-    canWinAllTriplets(
-      [
-        ...playerHands.south,
-        discardedTile
-      ],
-      openMeldsSouth.length
-    )
-  ) {
-    finishMahjongGame(
-      "南家食糊！對對胡！你贏了！",
-      "遊戲結束 · 南家勝利"
-    );
-
-    handCount.textContent = "胡牌 · WIN";
-    return;
-  }
-
-  // Give South a chance to Pong
-  if (
-    discardedTile !== null &&
-    canSouthPong(discardedTile)
-  ) {
-    showPongPrompt(
-      discardedTile,
-      current.position === "east"
-        ? startAiTurns
-        : processNextAiTurn
-    );
-    return;
-  }
-
-  processNextAiTurn();
-}
-
 // South discards a selected tile
 function discardPlayerTile(tileName, isNewTile) {
   if (gameOver) return;
