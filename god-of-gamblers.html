@@ -1035,6 +1035,8 @@ kongButton.addEventListener("click", function () {
   }
 
   const tileName = pendingPongTile;
+  // After South's Kong and discard, restart AI from West
+afterPongDiscard = startAiTurns;
 
   // Remove three matching tiles from South's hand
   for (let i = 0; i < 3; i++) {
