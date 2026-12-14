@@ -950,21 +950,53 @@ function renderSouthMelds() {
 
   const title = document.createElement("div");
   title.textContent = "已碰牌組 · EXPOSED MELDS";
-  title.style.marginBottom = "6px";
+  title.style.marginBottom = "8px";
+  title.style.fontSize = "12px";
+  title.style.letterSpacing = "1px";
+
   meldDisplay.appendChild(title);
 
   openMeldsSouth.forEach(meld => {
-    const group = document.createElement("span");
-    group.textContent = meld.tiles.join("　");
-    group.style.display = "inline-block";
-    group.style.padding = "6px 10px";
-    group.style.margin = "3px";
+    const group = document.createElement("div");
+
+    group.style.display = "inline-flex";
+    group.style.gap = "3px";
+    group.style.padding = "5px";
+    group.style.margin = "3px 6px 3px 0";
+    group.style.background = "#d8d0c1";
     group.style.border = "1px solid #aa9675";
-    group.style.borderRadius = "6px";
-    group.style.background = "#fffdf8";
+    group.style.borderRadius = "7px";
+    group.style.boxShadow = "0 2px 4px rgba(0,0,0,0.15)";
+    group.style.verticalAlign = "middle";
+
+    meld.tiles.forEach(tileName => {
+      const tile = document.createElement("span");
+
+      tile.textContent = tileName;
+      tile.style.display = "inline-flex";
+      tile.style.alignItems = "center";
+      tile.style.justifyContent = "center";
+      tile.style.minWidth = "34px";
+      tile.style.height = "46px";
+      tile.style.padding = "0 3px";
+      tile.style.boxSizing = "border-box";
+      tile.style.background =
+        "linear-gradient(135deg, #fffef9, #eee8da)";
+      tile.style.border = "1px solid #b7aa94";
+      tile.style.borderBottom = "3px solid #a99b84";
+      tile.style.borderRadius = "4px";
+      tile.style.color = "#39352e";
+      tile.style.fontSize = "16px";
+      tile.style.fontWeight = "bold";
+      tile.style.boxShadow = "0 1px 2px rgba(0,0,0,0.12)";
+
+      group.appendChild(tile);
+    });
+
     meldDisplay.appendChild(group);
   });
 }
+
 
 // Check whether South can Pong
 function canSouthPong(tileName) {
