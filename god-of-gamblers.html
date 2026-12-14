@@ -1047,7 +1047,81 @@ function finishAiCycle() {
       "牌牆已摸完，本局結束。";
   }
 }
+// AI performs an exposed Kong and draws a replacement tile
+function runAiKong(position, owner, tileName) {
+  const hand = playerHands[position];
 
+  // Remove three matching tiles from the AI hand
+  for (let i = 0; i < 3; i++) {
+    const index = hand.indexOf(tileName);
+    if (index === -1) return null;
+    hand.splice(index, 1);
+  }
+
+  // Record the exposed Kong as one meld
+  openMeldsAI[position].push({
+    type: "kong",
+    tiles: [tileName, tileName, tileName, tileName]
+  });
+
+  // Draw replacement tile from the end of the wall
+  if (dealDeck.length === 0) {
+    finishMahjongGame(
+      owner + "明槓，但牌牆已空。",
+      "遊戲結束 · 牌牆已空"
+    );
+    return null;
+  }
+
+  const replacementTile = dealDeck.pop();
+  hand.push(replacementTile);
+
+  console.log(owner + " 明槓:", tileName);
+  console.log(owner + " 槓後補牌:", replacementTile);
+
+  // Check AI self-draw win after replacement draw
+  if (
+    canWinAllTriplets(
+      hand,
+      openMeldsAI[position].length
+    )
+  ) {
+    finishMahjongGame(
+      owner + "槓上自摸！對對胡！你輸了！",
+      "遊戲結束 · AI 槓上自摸"
+    );
+    return null;
+  }
+
+  // Discard one tile after replacement draw
+  const discardIndex = Math.floor(
+    Math.random() * hand.length
+  );
+
+  const discardedTile = hand.splice(
+    discardIndex, 1
+  )[0];
+
+  addDiscard(owner, discardedTile);
+
+  lastDiscardedTile = discardedTile;
+  lastDiscarder = position;
+
+  const seat = document.querySelector(
+    ".seat." + position + " .hand-count"
+  );
+
+  if (seat) {
+    seat.textContent =
+      position === "east"
+        ? "莊家 · " + hand.length + " 隻暗牌"
+        : hand.length + " 隻暗牌";
+  }
+
+  console.log(owner + " 槓後打出:", discardedTile);
+
+  return discardedTile;
+}
 function runAiPong(position, owner, tileName) {
   const hand = playerHands[position];
 
