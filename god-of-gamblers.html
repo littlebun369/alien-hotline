@@ -1196,9 +1196,9 @@ function processNextAiTurn() {
   processNextAiTurn();
 }
 
-
 // South discards a selected tile
 function discardPlayerTile(tileName, isNewTile) {
+  if (gameOver) return;
   if (!hasDrawn && !mustDiscardAfterCall) return;
 
   if (mustDiscardAfterCall) {
