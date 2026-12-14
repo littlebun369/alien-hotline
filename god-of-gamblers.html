@@ -1142,9 +1142,10 @@ function finishAiCycle() {
     turnMessage.textContent =
       "三家已完成出牌，輪到你摸牌。";
   } else {
-    drawButton.disabled = true;
-    turnMessage.textContent =
-      "牌牆已摸完，本局結束。";
+    finishMahjongGame(
+      "摸到尾，冇人食糊！",
+      "遊戲結束 · DRAW"
+    );
   }
 }
 // AI performs an exposed Kong and draws a replacement tile
