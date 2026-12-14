@@ -1254,7 +1254,7 @@ renderSouthMelds();
 
 // South draws a tile
 function drawSouthTile() {
-  if (hasDrawn || dealDeck.length === 0) return;
+  if (gameOver || hasDrawn || dealDeck.length === 0) return;
 
   drawnTile = dealDeck.pop();
   playerHands.south.push(drawnTile);
