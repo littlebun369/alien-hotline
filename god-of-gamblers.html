@@ -975,6 +975,7 @@ pongButton.addEventListener("click", function () {
   }
 
   const tileName = pendingPongTile;
+  afterPongDiscard = startAiTurns;
 
   for (let i = 0; i < 2; i++) {
     const index = playerHands.south.indexOf(tileName);
