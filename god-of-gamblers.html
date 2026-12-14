@@ -789,8 +789,9 @@ function renderHand() {
 
     handDisplay.appendChild(tile);
   }
+ } 
 
-// Start the three AI turns
+  // Start the three AI turns
 function startAiTurns() {
   if (gameOver) return;
 
@@ -807,7 +808,6 @@ function startAiTurns() {
 
   processNextAiTurn();
 }
- } 
 // AI player draws and discards
 function runAiTurn(position, owner) {
   if (gameOver || dealDeck.length === 0) return null;
