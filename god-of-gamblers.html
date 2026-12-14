@@ -974,7 +974,9 @@ pongButton.addEventListener("click", function () {
     return;
   }
 
-  const tileName = pendingPongTile;
+ const tileName = pendingPongTile;
+
+  // After South's Pong and discard, restart AI from West
   afterPongDiscard = startAiTurns;
 
   for (let i = 0; i < 2; i++) {
