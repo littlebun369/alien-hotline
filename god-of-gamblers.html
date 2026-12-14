@@ -790,13 +790,27 @@ function renderHand() {
   }
 }
 
-
 // AI player draws and discards
 function runAiTurn(position, owner) {
-  if (dealDeck.length === 0) return null;
+  if (gameOver || dealDeck.length === 0) return null;
 
   const newTile = dealDeck.pop();
   playerHands[position].push(newTile);
+
+  // Check AI self-draw win
+  if (
+    canWinAllTriplets(
+      playerHands[position],
+      openMeldsAI[position].length
+    )
+  ) {
+    finishMahjongGame(
+      owner + "自摸！對對胡！你輸了！",
+      "遊戲結束 · AI 自摸勝利"
+    );
+
+    return null;
+  }
 
   const discardIndex = Math.floor(
     Math.random() * playerHands[position].length
@@ -807,8 +821,9 @@ function runAiTurn(position, owner) {
   )[0];
 
   addDiscard(owner, discardedTile);
+
   lastDiscardedTile = discardedTile;
-lastDiscarder = position;
+  lastDiscarder = position;
 
   const seat = document.querySelector(
     ".seat." + position + " .hand-count"
