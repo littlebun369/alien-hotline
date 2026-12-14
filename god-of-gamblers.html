@@ -958,6 +958,7 @@ meldDisplay.style.fontSize = "13px";
 
 handCount.insertAdjacentElement("afterend", meldDisplay);
 
+
 function renderSouthMelds() {
   meldDisplay.innerHTML = "";
 
@@ -979,34 +980,14 @@ function renderSouthMelds() {
 
     group.style.display = "inline-flex";
     group.style.gap = "3px";
-    group.style.padding = "5px";
-    group.style.margin = "3px 6px 3px 0";
-    group.style.background = "#d8d0c1";
-    group.style.border = "1px solid #aa9675";
-    group.style.borderRadius = "7px";
-    group.style.boxShadow = "0 2px 4px rgba(0,0,0,0.15)";
+    group.style.margin = "3px 8px 3px 0";
     group.style.verticalAlign = "middle";
 
     meld.tiles.forEach(tileName => {
-      const tile = document.createElement("span");
+      const tile = document.createElement("div");
 
+      tile.className = "hand-tile";
       tile.textContent = tileName;
-      tile.style.display = "inline-flex";
-      tile.style.alignItems = "center";
-      tile.style.justifyContent = "center";
-      tile.style.minWidth = "34px";
-      tile.style.height = "46px";
-      tile.style.padding = "0 3px";
-      tile.style.boxSizing = "border-box";
-      tile.style.background =
-        "linear-gradient(135deg, #fffef9, #eee8da)";
-      tile.style.border = "1px solid #b7aa94";
-      tile.style.borderBottom = "3px solid #a99b84";
-      tile.style.borderRadius = "4px";
-      tile.style.color = "#39352e";
-      tile.style.fontSize = "16px";
-      tile.style.fontWeight = "bold";
-      tile.style.boxShadow = "0 1px 2px rgba(0,0,0,0.12)";
 
       group.appendChild(tile);
     });
