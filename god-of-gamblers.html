@@ -1321,8 +1321,8 @@ if (
 
 // South player's draw button
 drawButton.addEventListener("click", function () {
-  if (hasDrawn || mustDiscardAfterCall ||
-      dealDeck.length === 0) return;
+  if (gameOver || hasDrawn || mustDiscardAfterCall ||
+    dealDeck.length === 0) return;
 
   // East's opening discard, only once
   if (eastOpeningDiscardPending) {
