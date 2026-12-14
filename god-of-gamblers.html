@@ -789,8 +789,25 @@ function renderHand() {
 
     handDisplay.appendChild(tile);
   }
-}
 
+// Start the three AI turns
+function startAiTurns() {
+  if (gameOver) return;
+
+  drawButton.disabled = true;
+  drawButton.textContent = "AI 出牌中…";
+
+  aiQueue = [
+    { position: "west", owner: "西家" },
+    { position: "north", owner: "北家" },
+    { position: "east", owner: "東家" }
+  ];
+
+  aiQueueIndex = 0;
+
+  processNextAiTurn();
+}
+ } 
 // AI player draws and discards
 function runAiTurn(position, owner) {
   if (gameOver || dealDeck.length === 0) return null;
