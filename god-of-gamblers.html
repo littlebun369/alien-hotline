@@ -1052,6 +1052,8 @@ handCount.insertAdjacentElement("afterend", meldDisplay);
 
 function renderSouthMelds() {
   meldDisplay.innerHTML = "";
+  meldDisplay.style.overflowX = "auto";
+meldDisplay.style.whiteSpace = "nowrap";
 
   if (openMeldsSouth.length === 0) {
     meldDisplay.textContent = "已碰牌組：暫無";
