@@ -769,10 +769,22 @@ function renderTileFace(element, tileName) {
   const suit = tileName.slice(1);
 
   // 萬子及字牌保留文字
-  if (!number || (suit !== "筒" && suit !== "索")) {
-    element.textContent = tileName;
-    return;
+ if (!number || (suit !== "筒" && suit !== "索")) {
+
+  element.textContent = tileName;
+
+  if (tileName === "中") {
+    element.style.color = "#c0392b";
+    element.style.fontWeight = "bold";
   }
+
+  if (tileName === "發") {
+    element.style.color = "#287a45";
+    element.style.fontWeight = "bold";
+  }
+
+  return;
+}
 
   const grid = document.createElement("div");
 
