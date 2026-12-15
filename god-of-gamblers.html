@@ -834,7 +834,7 @@ function addDiscard(owner, tileName) {
 
   const tile = document.createElement("span");
   tile.className = "discard-tile";
-  tile.textContent = tileName;
+  renderTileFace(tile, tileName);
 
   entry.appendChild(label);
   entry.appendChild(tile);
