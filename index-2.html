@@ -89,7 +89,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
   <p class="line" id="line" role="status" aria-live="polite"></p>
   <div class="row" id="row"></div>
 </main>
-<p class="note">A tiny made-up story. All sounds are made in your browser.<span class="zh">一個好細嘅虛構小故事，所有聲音都係喺你部機即時合成。</span></p>
+<p class="note">A tiny made-up story.<span class="zh">本故事純屬虛構，如有雷同實屬巧合。</span></p>
 
 <script>
 (function () {
@@ -101,10 +101,10 @@ header p{margin:0;color:var(--soft);font-size:13px}
   var NAMES = { Earth: ["Earth", "地球"], Moon: ["Moon", "月球"], Mars: ["Mars", "火星"], Belt: ["Asteroid belt", "小行星帶"], Jupiter: ["Jupiter", "木星"], Saturn: ["Saturn", "土星"], Neptune: ["Neptune", "海王星"], Pluto: ["Pluto", "冥王星"] };
   var PATH = ["Earth", "Moon", "Mars", "Belt", "Jupiter", "Saturn", "Neptune", "Pluto"];
   var DEST = [
-    { k: "Mars", a: ["Red Dust Lane 7", "紅塵路 7 號"] }, { k: "Jupiter", a: ["Great Red Spot St. 12", "大紅斑街 12 號"] },
+    { k: "Mars", a: ["Red Dust Lane 7", "紅塵路 7 號"] }, { k: "Jupiter", a: ["Great Red Spot St. 12", "巨紅斑街 12 號"] },
     { k: "Saturn", a: ["Ring Road 9", "光環道 9 號"] }, { k: "Neptune", a: ["Blue Wind Ave. 3", "藍風大道 3 號"] }, { k: "Pluto", a: ["Ice Heart Alley 1", "冰心里 1 號"] }
   ];
-  var MENU = [["Space fried rice", "太空炒飯"], ["Beef & onion stir-fry", "洋蔥炒牛肉"], ["Comet noodles", "彗星炒麵"], ["Moon dumplings", "月亮餃子"], ["Star egg", "星星煎蛋"], ["Nebula tea", "星雲茶"]];
+  var MENU = [["Space fried rice", "太空炒飯"], ["Beef & onion stir-fry", "蔥爆牛肉"], ["Comet noodles", "彗星炒脆麵"], ["Moon dumplings", "月亮餃子"], ["Star steamed egg", "星星蒸水蛋"], ["Nebula tea", "星雲茶"]];
   var CATS = [
     { fur: "#deded9", ear: "#d0d0cb" }, { fur: "#f1e5d3", ear: "#e4d2b9" }, { fur: "#fcfbf6", ear: "#f1efe6", patch: 1 },
     { fur: "#45454d", ear: "#38383f" }, { fur: "#f1e6d5", ear: "#e8d8bf" }
@@ -223,11 +223,11 @@ header p{margin:0;color:var(--soft);font-size:13px}
       m.map(function (x) { return "<div class='it'><span>" + x[0] + " <span class='zh'>" + x[1] + "</span></span><span>×1</span></div>"; }).join("") +
       "<hr><div class='to'><span class='zh'>Deliver to 送去</span><b>" + dn[0].toUpperCase() + " " + dn[1] + "</b>" + dest.a[0] + " <span class='zh'>" + dest.a[1] + "</span></div><hr><div class='it'><span>Tip 貼士</span><span>3 star-coins</span></div>";
     show("order"); $("s-order").classList.add("nap");
-    say("A new order is in! The cat is napping nearby.", "有新單！貓貓喺旁邊瞓緊。");
+    say("A new order is in! The cat is napping nearby.", "有新單！貓貓喺旁邊閉目養神。");
     btns([["Accept", "接單", accept, 1], ["No thanks", "唔接", decline]]);
   }
   function decline() {
-    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓打個呵欠，捲埋身返去瞓覺。");
+    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓好攰，捲埋身返去瞓覺。");
     btns([["Next order", "下一單", order]]);
   }
   function accept() {
