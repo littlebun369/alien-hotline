@@ -1050,6 +1050,66 @@ meldDisplay.style.fontSize = "13px";
 handCount.insertAdjacentElement("afterend", meldDisplay);
 
 
+let mahjongAudio = null;
+
+function playMahjongSound(type) {
+  const AudioContextClass =
+    window.AudioContext || window.webkitAudioContext;
+
+  if (!AudioContextClass) return;
+
+  if (!mahjongAudio) {
+    mahjongAudio = new AudioContextClass();
+  }
+
+  if (mahjongAudio.state === "suspended") {
+    mahjongAudio.resume();
+  }
+
+  const ctx = mahjongAudio;
+  const now = ctx.currentTime;
+
+  function clickSound(frequency, start, duration, volume) {
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    osc.type = "triangle";
+    osc.frequency.setValueAtTime(frequency, now + start);
+
+    gain.gain.setValueAtTime(volume, now + start);
+    gain.gain.exponentialRampToValueAtTime(
+      0.001,
+      now + start + duration
+    );
+
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+
+    osc.start(now + start);
+    osc.stop(now + start + duration);
+  }
+
+  if (type === "tile") {
+    clickSound(850, 0, 0.045, 0.12);
+  }
+
+  if (type === "pong") {
+    clickSound(950, 0, 0.05, 0.14);
+    clickSound(700, 0.07, 0.06, 0.12);
+  }
+
+  if (type === "kong") {
+    clickSound(950, 0, 0.05, 0.14);
+    clickSound(700, 0.07, 0.06, 0.12);
+    clickSound(550, 0.15, 0.09, 0.12);
+  }
+
+  if (type === "win") {
+    clickSound(660, 0, 0.12, 0.12);
+    clickSound(880, 0.14, 0.16, 0.12);
+  }
+}
+
 function renderSouthMelds() {
   meldDisplay.innerHTML = "";
   meldDisplay.style.overflowX = "auto";
