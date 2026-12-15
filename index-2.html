@@ -227,7 +227,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
     btns([["Accept", "接單", accept, 1], ["No thanks", "唔接", decline]]);
   }
   function decline() {
-    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓好攰，捲埋身返去瞓覺。");
+    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓好攰，捲埋身返去瞇埋。");
     btns([["Next order", "下一單", order]]);
   }
   function accept() {
@@ -256,13 +256,13 @@ header p{margin:0;color:var(--soft);font-size:13px}
   function door() {
     show("door"); $("s-door").classList.remove("open"); $("bell").hidden = true; $("sign").textContent = NAMES[dest.k][0].toUpperCase();
     $("sub").textContent = "Alien language: nobody knows what it says. 外星語，冇人識係咩意思。";
-    say("Someone is hungry behind the door…", "門後面有人肚餓緊…"); btns([]);
-    speak(glyphs(44), function () { play("tummy"); say("(tummy drum: grrr… 肚打鼓)", ""); });
+    say("Someone is hungry behind the door…", "門後面客人好肚餓…"); btns([]);
+    speak(glyphs(44), function () { play("tummy"); say("(tummy drum: grrr… 肚打緊鼓)", ""); });
     later(function () { $("bell").hidden = false; say("Press the doorbell to arrive!", "撳門鈴，代表送到！"); }, 3300);
   }
   $("bell").addEventListener("click", function () {
     $("bell").hidden = true; play("ding"); $("s-door").classList.add("open");
-    var dn = NAMES[dest.k]; say("Ding-dong! Delivered to " + dn[0] + "!", "叮咚！已送達" + dn[1] + "！");
+    var dn = NAMES[dest.k]; say("Ding-dong! Delivered to " + dn[0] + "!", "叮噹！外賣到" + dn[1] + "！");
     later(function () { speak(":) <3 ★★★★★ " + glyphs(10), function () { $("sub").textContent = "Alien rating: 5 stars (we think). 外星人評分：五星（我哋估）。"; btns([["Next order", "下一單", order, 1]]); }); }, 700);
   });
 
