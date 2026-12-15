@@ -1066,6 +1066,7 @@ function renderSouthMelds() {
   meldDisplay.appendChild(title);
 
   openMeldsSouth.forEach(meld => {
+    console.log("SOUTH MELD CHECK:", meld.type, meld.tiles, meld.tiles.length);
     const group = document.createElement("div");
 
     group.style.display = "inline-flex";
