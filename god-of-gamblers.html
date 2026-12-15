@@ -1077,7 +1077,7 @@ function renderSouthMelds() {
       const tile = document.createElement("div");
 
       tile.className = "hand-tile";
-      tile.textContent = tileName;
+      renderTileFace(tile, tileName);
 
       group.appendChild(tile);
     });
@@ -1085,6 +1085,7 @@ function renderSouthMelds() {
     meldDisplay.appendChild(group);
   });
 }
+
 
 
 // Check whether South can Pong
