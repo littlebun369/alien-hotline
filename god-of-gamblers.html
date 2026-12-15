@@ -1057,41 +1057,35 @@ function renderSouthMelds() {
     return;
   }
 
+  const title = document.createElement("div");
+  title.textContent = "已碰牌組 · EXPOSED MELDS";
+  title.style.marginBottom = "8px";
+  title.style.fontSize = "12px";
+  title.style.letterSpacing = "1px";
 
-// Check whether South can Pong
-function canSouthPong(tileName) {
-  return playerHands.south.filter(
-    tile => tile === tileName
-  ).length >= 2;
+  meldDisplay.appendChild(title);
+
+  openMeldsSouth.forEach(meld => {
+    const group = document.createElement("div");
+
+    group.style.display = "inline-flex";
+    group.style.gap = "3px";
+    group.style.margin = "3px 8px 3px 0";
+    group.style.verticalAlign = "middle";
+
+    meld.tiles.forEach(tileName => {
+      const tile = document.createElement("div");
+
+      tile.className = "hand-tile";
+      renderTileFace(tile, tileName);
+
+      group.appendChild(tile);
+    });
+
+    meldDisplay.appendChild(group);
+  });
 }
 
-  // Check whether South can Kong
-function canSouthKong(tileName) {
-  return playerHands.south.filter(
-    tile => tile === tileName
-  ).length >= 3 && dealDeck.length > 0;
-}
-
-// Show Pong / Pass prompt
-let pendingPongTile = null;
-
-function showPongPrompt(tileName, continueAction) {
-  pendingPongTile = tileName;
-  afterPongDiscard = continueAction;
-
-  const canPong = canSouthPong(tileName);
-  const canKong = canSouthKong(tileName);
-
-  pongPrompt.textContent =
-    "對方打出 " + tileName + "，你可以選擇碰牌、槓牌或過。";
-
-  pongButton.style.display = canPong ? "" : "none";
-  kongButton.style.display = canKong ? "" : "none";
-
-  callPanel.style.display = "block";
-  drawButton.disabled = true;
-  drawButton.textContent = "請選擇碰牌、槓牌或過";
-}
 
 // South chooses Pong
 pongButton.addEventListener("click", function () {
