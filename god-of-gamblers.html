@@ -1086,6 +1086,20 @@ function renderSouthMelds() {
   });
 }
 
+// Check whether South can Pong
+function canSouthPong(tileName) {
+  return playerHands.south.filter(
+    tile => tile === tileName
+  ).length >= 2;
+}
+
+// Check whether South can Kong
+function canSouthKong(tileName) {
+  return playerHands.south.filter(
+    tile => tile === tileName
+  ).length >= 3 && dealDeck.length > 0;
+}
+
 
 // South chooses Pong
 pongButton.addEventListener("click", function () {
