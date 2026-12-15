@@ -1070,9 +1070,12 @@ function renderSouthMelds() {
     const group = document.createElement("div");
 
     group.style.display = "inline-flex";
-    group.style.gap = "3px";
-    group.style.margin = "3px 8px 3px 0";
-    group.style.verticalAlign = "middle";
+group.style.flexWrap = "nowrap";
+group.style.flexShrink = "0";
+group.style.whiteSpace = "nowrap";
+group.style.gap = "3px";
+group.style.margin = "3px 8px 3px 0";
+group.style.verticalAlign = "middle";
 
     meld.tiles.forEach(tileName => {
       const tile = document.createElement("div");
