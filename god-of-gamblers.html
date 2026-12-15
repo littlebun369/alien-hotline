@@ -887,7 +887,7 @@ renderTileFace(tile, tileName);
   if (drawnTile !== null) {
     const tile = document.createElement("div");
     tile.className = "hand-tile drawn-tile";
-    tile.textContent = drawnTile;
+renderTileFace(tile, drawnTile);
     tile.tabIndex = 0;
     tile.setAttribute("role", "button");
 
