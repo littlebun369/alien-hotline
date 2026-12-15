@@ -754,6 +754,75 @@ newGameButton.addEventListener("click", function () {
   window.location.reload();
 });
 
+function renderTileFace(element, tileName) {
+  element.textContent = "";
+
+  const number = parseInt(tileName, 10);
+  const suit = tileName.replace(/^[一二三四五六七八九]/, "");
+
+  // 萬子及字牌保留原有文字
+  if (!number || (suit !== "筒" && suit !== "索")) {
+    element.textContent = tileName;
+    return;
+  }
+
+  const grid = document.createElement("div");
+  grid.style.display = "grid";
+  grid.style.gridTemplateColumns = "repeat(3, 1fr)";
+  grid.style.gridTemplateRows = "repeat(3, 1fr)";
+  grid.style.width = "100%";
+  grid.style.height = "100%";
+  grid.style.padding = "3px";
+  grid.style.boxSizing = "border-box";
+  grid.style.gap = "2px";
+
+  const positions = {
+    1: [5],
+    2: [0, 8],
+    3: [0, 4, 8],
+    4: [0, 2, 6, 8],
+    5: [0, 2, 4, 6, 8],
+    6: [0, 2, 3, 5, 6, 8],
+    7: [0, 2, 3, 4, 5, 6, 8],
+    8: [0, 2, 3, 5, 6, 8, 0, 2],
+    9: [0, 1, 2, 3, 4, 5, 6, 7, 8]
+  };
+
+  const selected = positions[number];
+
+  for (let i = 0; i < 9; i++) {
+    const mark = document.createElement("span");
+
+    if (selected.includes(i)) {
+      if (suit === "筒") {
+        mark.style.width = "75%";
+        mark.style.height = "75%";
+        mark.style.borderRadius = "50%";
+        mark.style.background =
+          i % 2 === 0 ? "#b44335" : "#315b87";
+        mark.style.border = "1px solid #d6bd8e";
+        mark.style.boxSizing = "border-box";
+      } else {
+        mark.style.width = "65%";
+        mark.style.height = "90%";
+        mark.style.borderRadius = "4px";
+        mark.style.background = "#39704e";
+        mark.style.border = "1px solid #244d37";
+        mark.style.position = "relative";
+        mark.style.boxSizing = "border-box";
+      }
+    }
+
+    mark.style.display = "block";
+    mark.style.alignSelf = "center";
+    mark.style.justifySelf = "center";
+
+    grid.appendChild(mark);
+  }
+
+  element.appendChild(grid);
+}
+
 // Display discard
 function addDiscard(owner, tileName) {
   const entry = document.createElement("div");
