@@ -1212,7 +1212,7 @@ pongButton.addEventListener("click", function () {
     type: "pong",
     tiles: [tileName, tileName, tileName]
   });
-
+playMahjongSound("pong");
   pendingPongTile = null;
   mustDiscardAfterCall = true;
   drawnTile = null;
