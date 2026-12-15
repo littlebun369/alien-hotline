@@ -1100,6 +1100,27 @@ function canSouthKong(tileName) {
   ).length >= 3 && dealDeck.length > 0;
 }
 
+let pendingPongTile = null;
+
+// Show Pong / Pass prompt
+function showPongPrompt(tileName, continueAction) {
+  pendingPongTile = tileName;
+  afterPongDiscard = continueAction;
+
+  const canPong = canSouthPong(tileName);
+  const canKong = canSouthKong(tileName);
+
+  pongPrompt.textContent =
+    "對方打出 " + tileName + "，你可以選擇碰牌、槓牌或過。";
+
+  pongButton.style.display = canPong ? "" : "none";
+  kongButton.style.display = canKong ? "" : "none";
+
+  callPanel.style.display = "block";
+  drawButton.disabled = true;
+  drawButton.textContent = "請選擇碰牌、槓牌或過";
+}
+
 
 // South chooses Pong
 pongButton.addEventListener("click", function () {
