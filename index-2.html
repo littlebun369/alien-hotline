@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orbitoo 星際外賣 — Alien Hotline</title>
+<title>Orbitloo 星際外賣 — Alien Hotline</title>
 <style>
 :root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487;--night:#4a5163;--night2:#3b4252}
 *{box-sizing:border-box}
@@ -74,11 +74,8 @@ header p{margin:0;color:var(--soft);font-size:13px}
 </style>
 </head>
 <body>
-<div class="top">
-<a class="back" href="https://littlebun369.github.io/a-little-corner/">← A Little Corner</a>
-<button class="sound" id="sound" type="button" aria-pressed="false">Sound Off</button>
-</div>
-<header><h1>Orbitoo <span class="zh">星際外賣</span></h1><p>Takeaway across the solar system. <span class="zh">只送太陽系嘅外賣。</span></p></header>
+<div class="top"><a class="back" href="../">← Alien Hotline <span class="zh">外星熱線</span></a><button class="sound" id="sound" type="button" aria-pressed="false">Sound Off</button></div>
+<header><h1>Orbitloo <span class="zh">星際外賣</span></h1><p>Takeaway across the solar system. <span class="zh">跨越太陽系嘅外賣。</span></p></header>
 
 <main class="wrap">
   <section class="scene" id="s-order"><div class="zz" aria-hidden="true"><i>z</i><i>Z</i><i>z</i></div><div class="bill" id="bill"></div></section>
@@ -92,7 +89,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
   <p class="line" id="line" role="status" aria-live="polite"></p>
   <div class="row" id="row"></div>
 </main>
-<p class="note">A tiny made-up story. <span class="zh">本故事純屬虛構，如有雷同實屬巧合。</span></p>
+<p class="note">A tiny made-up story. All sounds are made in your browser.<span class="zh">一個好細嘅虛構小故事，所有聲音都係喺你部機即時合成。</span></p>
 
 <script>
 (function () {
@@ -104,10 +101,10 @@ header p{margin:0;color:var(--soft);font-size:13px}
   var NAMES = { Earth: ["Earth", "地球"], Moon: ["Moon", "月球"], Mars: ["Mars", "火星"], Belt: ["Asteroid belt", "小行星帶"], Jupiter: ["Jupiter", "木星"], Saturn: ["Saturn", "土星"], Neptune: ["Neptune", "海王星"], Pluto: ["Pluto", "冥王星"] };
   var PATH = ["Earth", "Moon", "Mars", "Belt", "Jupiter", "Saturn", "Neptune", "Pluto"];
   var DEST = [
-    { k: "Mars", a: ["Red Dust Lane 7", "紅塵路 7 號"] }, { k: "Jupiter", a: ["Great Red Spot St. 12", "巨紅斑街 12 號"] },
+    { k: "Mars", a: ["Red Dust Lane 7", "紅塵路 7 號"] }, { k: "Jupiter", a: ["Great Red Spot St. 12", "大紅斑街 12 號"] },
     { k: "Saturn", a: ["Ring Road 9", "光環道 9 號"] }, { k: "Neptune", a: ["Blue Wind Ave. 3", "藍風大道 3 號"] }, { k: "Pluto", a: ["Ice Heart Alley 1", "冰心里 1 號"] }
   ];
-  var MENU = [["Space fried rice", "太空炒飯"], ["Beef & onion stir-fry", "蔥爆牛肉"], ["Comet crispy noodles", "彗星炒脆麵"], ["Moon dumplings", "月亮餃子"], ["Star steamed egg", "星星蒸水蛋"], ["Nebula tea", "星雲茶"]];
+  var MENU = [["Space fried rice", "太空炒飯"], ["Beef & onion stir-fry", "洋蔥炒牛肉"], ["Comet noodles", "彗星炒麵"], ["Moon dumplings", "月亮餃子"], ["Star egg", "星星煎蛋"], ["Nebula tea", "星雲茶"]];
   var CATS = [
     { fur: "#deded9", ear: "#d0d0cb" }, { fur: "#f1e5d3", ear: "#e4d2b9" }, { fur: "#fcfbf6", ear: "#f1efe6", patch: 1 },
     { fur: "#45454d", ear: "#38383f" }, { fur: "#f1e6d5", ear: "#e8d8bf" }
@@ -187,13 +184,14 @@ header p{margin:0;color:var(--soft);font-size:13px}
     var g = ctx.createGain(); g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(gain, t + (att || Math.min(0.02, dur / 3))); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     s.connect(f); f.connect(g); g.connect(ctx.destination); s.start(t); s.stop(t + dur + 0.05);
   }
+  var CHOP_MS = 3500, WOK_MS = 5000;   /* 切菜、炒鑊各幾耐，改呢兩個數（毫秒，1000 = 1 秒） */
   var SND = {
-    chop: function () { var t = ctx.currentTime, d = 0; for (var i = 0; i < 9; i++) { noise(t + d, 0.05, "bandpass", 900, 2, 0.3); tone(t + d, 170, 0.07, 0.25, "triangle", 110); d += 0.13 + Math.random() * 0.06; } },
-    wok: function () {
-      var t = ctx.currentTime;
-      noise(t, 2.5, "highpass", 4200, 0.7, 0.14, 6500, 0.25); noise(t, 2.5, "lowpass", 500, 0.8, 0.1, 300, 0.2);
-      [0.25, 0.8, 1.35, 1.9].forEach(function (d) { tone(t + d, 920, 0.22, 0.05, "triangle"); tone(t + d, 1390, 0.15, 0.03, "triangle"); noise(t + d, 0.3, "bandpass", 700, 1, 0.12, 300); });
-      for (var i = 0; i < 34; i++) noise(t + Math.random() * 2.3, 0.02, "highpass", 3800 + Math.random() * 3000, 1, 0.2);
+    chop: function (ms) { var t = ctx.currentTime, d = 0; while (d < ms / 1000) { noise(t + d, 0.05, "bandpass", 900, 2, 0.3); tone(t + d, 170, 0.07, 0.25, "triangle", 110); d += 0.13 + Math.random() * 0.06; } },
+    wok: function (ms) {
+      var t = ctx.currentTime, L = ms / 1000, d, i;
+      for (d = 0; d < L; d += 0.7) { noise(t + d, 1.2, "highpass", 4200, 0.7, 0.1, 6500, 0.2); noise(t + d, 1.2, "lowpass", 500, 0.8, 0.07, 300, 0.2); }
+      for (d = 0.25; d < L; d += 0.55) { tone(t + d, 920, 0.22, 0.05, "triangle"); tone(t + d, 1390, 0.15, 0.03, "triangle"); noise(t + d, 0.3, "bandpass", 700, 1, 0.12, 300); }
+      for (i = 0; i < Math.round(L * 14); i++) noise(t + Math.random() * L, 0.02, "highpass", 3800 + Math.random() * 3000, 1, 0.2);
     },
     tick: function () { tone(ctx.currentTime, 660, 0.09, 0.06, "square"); },
     blip: function (n) { var t = ctx.currentTime; for (var i = 0; i < n; i++) { var f = 250 + Math.random() * 900; tone(t + i * 0.07, f, 0.06, 0.045, "square", f * (0.7 + Math.random() * 0.8)); } },
@@ -221,26 +219,26 @@ header p{margin:0;color:var(--soft);font-size:13px}
     timers.forEach(clearTimeout); timers = [];
     dest = rnd(DEST);
     var m = MENU.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2), no = 1000 + Math.floor(Math.random() * 9000), dn = NAMES[dest.k];
-    $("bill").innerHTML = "<h2>ORBITOO</h2><div style='text-align:center'><span class='zh'>星際外賣 · Order #" + no + "</span></div><hr>" +
+    $("bill").innerHTML = "<h2>ORBITLOO</h2><div style='text-align:center'><span class='zh'>星際外賣 · Order #" + no + "</span></div><hr>" +
       m.map(function (x) { return "<div class='it'><span>" + x[0] + " <span class='zh'>" + x[1] + "</span></span><span>×1</span></div>"; }).join("") +
       "<hr><div class='to'><span class='zh'>Deliver to 送去</span><b>" + dn[0].toUpperCase() + " " + dn[1] + "</b>" + dest.a[0] + " <span class='zh'>" + dest.a[1] + "</span></div><hr><div class='it'><span>Tip 貼士</span><span>3 star-coins</span></div>";
     show("order"); $("s-order").classList.add("nap");
-    say("A new order is in! The cat is napping nearby.", "新單到！大廚貓貓喺旁邊閉目養神。");
+    say("A new order is in! The cat is napping nearby.", "有新單！貓貓喺旁邊瞓緊。");
     btns([["Accept", "接單", accept, 1], ["No thanks", "唔接", decline]]);
   }
   function decline() {
-    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓累了，抖陣先。");
+    show("nap"); say("The cat yawns, curls up, and goes back to nap.", "貓貓打個呵欠，捲埋身返去瞓覺。");
     btns([["Next order", "下一單", order]]);
   }
   function accept() {
     show("cook"); var c = $("s-cook"); c.className = "scene chop"; btns([]);
-    say("Chop, chop, chop…", "篤篤篤篤…"); play("chop");
-    later(function () { c.className = "scene fry"; say("Into the hot wok! Sizzle!", "落鑊喇！滋滋滋！"); play("wok"); }, 1900);
-    later(function () { c.className = "scene done"; say("Food is done! Boxed and ready.", "煮好喇！包好晒。"); btns([["Send it off", "出發", route, 1]]); }, 4700);
+    say("Chop, chop, chop…", "篤篤篤篤…"); play("chop", CHOP_MS);
+    later(function () { c.className = "scene fry"; say("Into the hot wok! Sizzle!", "落鑊喇！滋滋滋！"); play("wok", WOK_MS); }, CHOP_MS);
+    later(function () { c.className = "scene done"; say("Food is done! Boxed and ready.", "煮好喇！打包好晒。"); btns([["Send it off", "出發", route, 1]]); }, CHOP_MS + WOK_MS);
   }
   function route() {
     show("route"); btns([]); var r = $("route"), stops = PATH.slice(0, PATH.indexOf(dest.k) + 1);
-    r.innerHTML = stops.map(function (k) { return "<div class='st' style='--c:" + COL[k] + "'><i></i><b>" + NAMES[k][0] + "<span class='zh'>" + NAMES[k][1] + "</span></b><span class='ship'>🚀 Orbitoo</span></div>"; }).join("");
+    r.innerHTML = stops.map(function (k) { return "<div class='st' style='--c:" + COL[k] + "'><i></i><b>" + NAMES[k][0] + "<span class='zh'>" + NAMES[k][1] + "</span></b><span class='ship'>🚀 Orbitloo</span></div>"; }).join("");
     var rows = r.children; say("On the way… 送緊貨…", "");
     stops.forEach(function (k, i) {
       later(function () {
@@ -258,13 +256,13 @@ header p{margin:0;color:var(--soft);font-size:13px}
   function door() {
     show("door"); $("s-door").classList.remove("open"); $("bell").hidden = true; $("sign").textContent = NAMES[dest.k][0].toUpperCase();
     $("sub").textContent = "Alien language: nobody knows what it says. 外星語，冇人識係咩意思。";
-    say("Someone is hungry behind the door…", "門後面生物好肚餓…"); btns([]);
-    speak(glyphs(44), function () { play("tummy"); say("(tummy drum: grrr… 打哂鼓)", ""); });
+    say("Someone is hungry behind the door…", "門後面有人肚餓緊…"); btns([]);
+    speak(glyphs(44), function () { play("tummy"); say("(tummy drum: grrr… 肚打鼓)", ""); });
     later(function () { $("bell").hidden = false; say("Press the doorbell to arrive!", "撳門鈴，代表送到！"); }, 3300);
   }
   $("bell").addEventListener("click", function () {
     $("bell").hidden = true; play("ding"); $("s-door").classList.add("open");
-    var dn = NAMES[dest.k]; say("Ding-dong! Delivered to " + dn[0] + "!", "叮噹！已送達" + dn[1] + "！");
+    var dn = NAMES[dest.k]; say("Ding-dong! Delivered to " + dn[0] + "!", "叮咚！已送達" + dn[1] + "！");
     later(function () { speak(":) <3 ★★★★★ " + glyphs(10), function () { $("sub").textContent = "Alien rating: 5 stars (we think). 外星人評分：五星（我哋估）。"; btns([["Next order", "下一單", order, 1]]); }); }, 700);
   });
 
