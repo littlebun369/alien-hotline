@@ -872,7 +872,7 @@ function renderHand() {
   sortedHand.forEach(tileName => {
     const tile = document.createElement("div");
     tile.className = "hand-tile";
-    tile.textContent = tileName;
+renderTileFace(tile, tileName);
     tile.tabIndex = 0;
     tile.setAttribute("role", "button");
 
