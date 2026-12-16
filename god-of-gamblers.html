@@ -964,9 +964,13 @@ function showRandomTableTalk(owner, tileName) {
     owner + "：「你要乜我打乜先係鬆，你打乜我打乜先係誅。」"
   ];
 
+  tableBubble.style.display = "none";
+
   if (Math.random() < 0.3) {
-    turnMessage.textContent =
+    tableBubble.textContent =
       lines[Math.floor(Math.random() * lines.length)];
+
+    tableBubble.style.display = "block";
   }
 }
 
