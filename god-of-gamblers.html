@@ -452,7 +452,32 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
   writing-mode: vertical-rl;
   text-orientation: upright;
 }
-  
+  /* South win golden sparks */
+.win-spark {
+  position: fixed;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #ffbd45;
+  box-shadow: 0 0 8px 3px #ff8c32;
+  pointer-events: none;
+  z-index: 9999;
+  animation: winSparkFloat 1.8s ease-out forwards;
+}
+
+@keyframes winSparkFloat {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.5);
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-75px) scale(0.2);
+  }
+}
 </style>
 </head>
 <body>
