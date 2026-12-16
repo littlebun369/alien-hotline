@@ -1774,7 +1774,33 @@ lastDiscarder = "south";
 renderHand();
 renderSouthMelds();
 
+// Golden sparks when South wins
+function showSouthWinSparks() {
+  const area = document.querySelector(".player-hand-panel");
+  if (!area) return;
 
+  const rect = area.getBoundingClientRect();
+
+  for (let i = 0; i < 18; i++) {
+    const spark = document.createElement("div");
+    spark.className = "win-spark";
+
+    spark.style.left =
+      (rect.left + Math.random() * rect.width) + "px";
+
+    spark.style.top =
+      (rect.top + rect.height * 0.6) + "px";
+
+    spark.style.animationDelay =
+      (Math.random() * 0.5) + "s";
+
+    document.body.appendChild(spark);
+
+    setTimeout(() => {
+      spark.remove();
+    }, 2500);
+  }
+}
 // South draws a tile
 function drawSouthTile() {
   if (gameOver || hasDrawn || dealDeck.length === 0) return;
