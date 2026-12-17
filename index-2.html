@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orbitloo 星際外賣 — Alien Hotline</title>
+<title>Orbitoo 星際外賣 — Alien Hotline</title>
 <style>
 :root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487;--night:#4a5163;--night2:#3b4252}
 *{box-sizing:border-box}
@@ -222,7 +222,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
     timers.forEach(clearTimeout); timers = [];
     dest = rnd(DEST);
     var m = MENU.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2), no = 1000 + Math.floor(Math.random() * 9000), dn = NAMES[dest.k];
-    $("bill").innerHTML = "<h2>ORBITLOO</h2><div style='text-align:center'><span class='zh'>星際外賣 · Order #" + no + "</span></div><hr>" +
+    $("bill").innerHTML = "<h2>ORBITOO</h2><div style='text-align:center'><span class='zh'>星際外賣 · Order #" + no + "</span></div><hr>" +
       m.map(function (x) { return "<div class='it'><span>" + x[0] + " <span class='zh'>" + x[1] + "</span></span><span>×1</span></div>"; }).join("") +
       "<hr><div class='to'><span class='zh'>Deliver to 送去</span><b>" + dn[0].toUpperCase() + " " + dn[1] + "</b>" + dest.a[0] + " <span class='zh'>" + dest.a[1] + "</span></div><hr><div class='it'><span>Tip 貼士</span><span>3 star-coins</span></div>";
     show("order"); $("s-order").classList.add("nap");
@@ -241,7 +241,7 @@ header p{margin:0;color:var(--soft);font-size:13px}
   }
   function route() {
     show("route"); btns([]); var r = $("route"), stops = PATH.slice(0, PATH.indexOf(dest.k) + 1);
-    r.innerHTML = stops.map(function (k) { return "<div class='st' style='--c:" + COL[k] + "'><i></i><b>" + NAMES[k][0] + "<span class='zh'>" + NAMES[k][1] + "</span></b><span class='ship'>🚀 Orbitloo</span></div>"; }).join("");
+    r.innerHTML = stops.map(function (k) { return "<div class='st' style='--c:" + COL[k] + "'><i></i><b>" + NAMES[k][0] + "<span class='zh'>" + NAMES[k][1] + "</span></b><span class='ship'>🚀 Orbitoo</span></div>"; }).join("");
     var rows = r.children; say("On the way… 送緊貨…", "");
     stops.forEach(function (k, i) {
       later(function () {
