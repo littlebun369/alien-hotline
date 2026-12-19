@@ -2175,31 +2175,6 @@ drawButton.addEventListener("click", function () {
   drawSouthTile();
 });
 
-<script>
-/* floating planets: 2 random ones each visit. Preview: add ?planets=saturn,mars to the address */
-(function () {
-  var all = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"];
-  var q = new URLSearchParams(location.search).get("planets");
-  var pick = q ? q.split(",") : all.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2);
-  var flip = Math.random() < 0.5;
-  var slots = flip ? [{ top: "96px", left: "-36px" }, { bottom: "64px", right: "-40px" }]
-                   : [{ top: "96px", right: "-36px" }, { bottom: "64px", left: "-40px" }];
-  pick.slice(0, 2).forEach(function (n, i) {
-    var el = document.createElement("div");
-    el.className = "planet p-" + n; el.setAttribute("aria-hidden", "true");
-    var size = Math.round(Math.min(innerWidth * 0.3, i ? 96 : 124) * (0.85 + Math.random() * 0.3));
-    if (n === "sun") size = Math.round(size * 0.85);
-    el.style.width = el.style.height = size + "px";
-    el.style.setProperty("--s", size + "px");
-    el.style.setProperty("--d", (8 + Math.random() * 5).toFixed(1) + "s");
-    el.style.setProperty("--dx", Math.round(Math.random() * 16 - 8) + "px");
-    el.style.setProperty("--dy", Math.round(-10 - Math.random() * 10) + "px");
-    el.style.setProperty("--r", (Math.random() * 8 - 4).toFixed(1) + "deg");
-    el.style.setProperty("--in", (0.3 + Math.random() * 1.5).toFixed(1) + "s");
-    for (var k in slots[i]) el.style[k] = slots[i][k];
-    document.body.appendChild(el);
-  });
-})();
 </script>
 
 </body>
