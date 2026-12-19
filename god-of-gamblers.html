@@ -1122,8 +1122,8 @@ meldDisplay.style.fontSize = "13px";
 
 handCount.insertAdjacentElement("afterend", meldDisplay);
 
-
 let mahjongAudio = null;
+let mahjongNoiseBuffer = null;
 
 function playMahjongSound(type) {
   const AudioContextClass =
@@ -1133,6 +1133,10 @@ function playMahjongSound(type) {
 
   if (!mahjongAudio) {
     mahjongAudio = new AudioContextClass();
+    const n = mahjongAudio.sampleRate;
+    mahjongNoiseBuffer = mahjongAudio.createBuffer(1, n, n);
+    const data = mahjongNoiseBuffer.getChannelData(0);
+    for (let i = 0; i < n; i++) data[i] = Math.random() * 2 - 1;
   }
 
   if (mahjongAudio.state === "suspended") {
@@ -1142,44 +1146,115 @@ function playMahjongSound(type) {
   const ctx = mahjongAudio;
   const now = ctx.currentTime;
 
-  function clickSound(frequency, start, duration, volume) {
+  // 一下雜音：拍擊、枱面悶響
+  function burst(start, dur, filterType, freq, q, vol) {
+    const src = ctx.createBufferSource();
+    src.buffer = mahjongNoiseBuffer;
+    src.loop = true;
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = filterType;
+    filter.frequency.value = freq;
+    filter.Q.value = q;
+
+    const gain = ctx.createGain();
+    gain.gain.setValueAtTime(vol, now + start);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + start + dur);
+
+    src.connect(filter);
+    filter.connect(gain);
+    gain.connect(ctx.destination);
+
+    src.start(now + start, Math.random() * 0.5);
+    src.stop(now + start + dur + 0.02);
+  }
+
+  // 一下音調：低頻「咚」、鐘聲
+  function tone(start, freq, dur, vol, wave, endFreq) {
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
 
-    osc.type = "triangle";
-    osc.frequency.setValueAtTime(frequency, now + start);
+    osc.type = wave || "sine";
+    osc.frequency.setValueAtTime(freq, now + start);
+    if (endFreq) {
+      osc.frequency.exponentialRampToValueAtTime(endFreq, now + start + dur);
+    }
 
-    gain.gain.setValueAtTime(volume, now + start);
-    gain.gain.exponentialRampToValueAtTime(
-      0.001,
-      now + start + duration
-    );
+    gain.gain.setValueAtTime(0.0001, now + start);
+    gain.gain.exponentialRampToValueAtTime(vol, now + start + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + start + dur);
 
     osc.connect(gain);
     gain.connect(ctx.destination);
-
     osc.start(now + start);
-    osc.stop(now + start + duration);
+    osc.stop(now + start + dur + 0.02);
+  }
+
+  // 一下「啪」：麻雀牌拍落枱面
+  function clack(start, power) {
+    const bright = 1800 + Math.random() * 900;
+    burst(start, 0.03, "bandpass", bright, 2, 0.5 * power);          // 清脆拍擊
+    burst(start + 0.003, 0.07, "bandpass", 450, 1.1, 0.32 * power);  // 枱面悶響
+    tone(start, 220 + Math.random() * 30, 0.08, 0.3 * power, "sine", 120);  // 低頻咚
+    tone(start, bright * 1.7, 0.025, 0.05 * power, "triangle");      // 硬身脆音
   }
 
   if (type === "tile") {
-    clickSound(850, 0, 0.045, 0.12);
+    clack(0, 1);
   }
 
   if (type === "pong") {
-    clickSound(950, 0, 0.05, 0.14);
-    clickSound(700, 0.07, 0.06, 0.12);
+    clack(0, 1);
+    clack(0.1, 0.9);
   }
 
   if (type === "kong") {
-    clickSound(950, 0, 0.05, 0.14);
-    clickSound(700, 0.07, 0.06, 0.12);
-    clickSound(550, 0.15, 0.09, 0.12);
+    clack(0, 1);
+    clack(0.1, 0.9);
+    clack(0.2, 0.9);
+    clack(0.3, 1.05);
   }
 
   if (type === "win") {
-    clickSound(660, 0, 0.12, 0.12);
-    clickSound(880, 0.14, 0.16, 0.12);
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+      tone(i * 0.13, f, 0.7, 0.11, "sine");
+      tone(i * 0.13, f * 2, 0.4, 0.03, "sine");
+    });
+  }
+
+  if (type === "meow") {
+    const pitch = 600 + Math.random() * 120;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    const f1 = ctx.createBiquadFilter();
+    const f2 = ctx.createBiquadFilter();
+
+    osc.type = "sawtooth";
+    osc.frequency.setValueAtTime(pitch * 0.8, now);
+    osc.frequency.linearRampToValueAtTime(pitch * 1.35, now + 0.17);
+    osc.frequency.linearRampToValueAtTime(pitch * 0.7, now + 0.5);
+
+    f1.type = "bandpass";
+    f1.Q.value = 4;
+    f1.frequency.setValueAtTime(700, now);
+    f1.frequency.linearRampToValueAtTime(1100, now + 0.17);
+    f1.frequency.linearRampToValueAtTime(650, now + 0.5);
+
+    f2.type = "bandpass";
+    f2.Q.value = 5;
+    f2.frequency.value = 2200;
+
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.linearRampToValueAtTime(0.09, now + 0.07);
+    gain.gain.linearRampToValueAtTime(0.0001, now + 0.55);
+
+    osc.connect(f1);
+    osc.connect(f2);
+    f1.connect(gain);
+    f2.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.6);
   }
 }
 
