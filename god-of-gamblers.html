@@ -1875,73 +1875,6 @@ function showSouthWinSparks() {
       spark.remove();
     }, 2500);
   }
-}
-// South draws a tile
-function drawSouthTile() {
-  if (gameOver || hasDrawn || dealDeck.length === 0) return;
-
-  drawnTile = dealDeck.pop();
-  playerHands.south.push(drawnTile);
-  turnMessage.textContent =
-  "DEBUG: 手牌 " + playerHands.south.length +
-  " 隻｜碰牌組 " + openMeldsSouth.length +
-  " 組｜可否胡牌：" +
-  canWinAllTriplets(
-    playerHands.south,
-    openMeldsSouth.length
-  );
-console.log("WIN CHECK:", {
-  hand: playerHands.south,
-  handLength: playerHands.south.length,
-  openMeldCount: openMeldsSouth.length,
-  canWin: canWinAllTriplets(
-    playerHands.south,
-    openMeldsSouth.length
-  )
-});
-  
-// Check South's self-draw win
-if (
-  canWinAllTriplets(
-    playerHands.south,
-    openMeldsSouth.length
-  )
-) {
-  gameOver = true;
-hasDrawn = true;
-newGameButton.style.display = "";
-
-   renderHand();
-  showSouthWinSparks();
-
-  handCount.textContent = "食胡 · WIN";
-
-  turnMessage.textContent =
-    "自摸！對對胡！你贏了！";
-
-  drawButton.disabled = true;
-  drawButton.textContent = "遊戲結束 · 自摸勝利";
-
-  console.log("South wins by self-draw!");
-
-  return;
-}
-  hasDrawn = true;
-
-  renderHand();
-
-  handCount.textContent =
-    "14 TILES · YOUR PRIVATE HAND";
-
-  turnMessage.textContent =
-    "你摸到 " + drawnTile + "。請選擇一張牌打出。";
-
-  drawButton.disabled = true;
-  drawButton.textContent = "請選擇一張牌打出";
-
-  console.log("South hand:", playerHands.south.length);
-  console.log("Remaining tiles:", dealDeck.length);
-}
 
   // ===== 蘇蘇 Meow：南家勝出時彈出 =====
 function showSusuMeow() {
@@ -2116,6 +2049,74 @@ function doSelfKong(option) {
 
   // 補牌之後可能又有得槓
   offerSelfKong();
+}
+  }
+  
+// South draws a tile
+function drawSouthTile() {
+  if (gameOver || hasDrawn || dealDeck.length === 0) return;
+
+  drawnTile = dealDeck.pop();
+  playerHands.south.push(drawnTile);
+  turnMessage.textContent =
+  "DEBUG: 手牌 " + playerHands.south.length +
+  " 隻｜碰牌組 " + openMeldsSouth.length +
+  " 組｜可否胡牌：" +
+  canWinAllTriplets(
+    playerHands.south,
+    openMeldsSouth.length
+  );
+console.log("WIN CHECK:", {
+  hand: playerHands.south,
+  handLength: playerHands.south.length,
+  openMeldCount: openMeldsSouth.length,
+  canWin: canWinAllTriplets(
+    playerHands.south,
+    openMeldsSouth.length
+  )
+});
+  
+// Check South's self-draw win
+if (
+  canWinAllTriplets(
+    playerHands.south,
+    openMeldsSouth.length
+  )
+) {
+  gameOver = true;
+hasDrawn = true;
+newGameButton.style.display = "";
+
+   renderHand();
+  showSouthWinSparks();
+
+  handCount.textContent = "食胡 · WIN";
+
+  turnMessage.textContent =
+    "自摸！對對胡！你贏了！";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "遊戲結束 · 自摸勝利";
+
+  console.log("South wins by self-draw!");
+
+  return;
+}
+  hasDrawn = true;
+
+  renderHand();
+
+  handCount.textContent =
+    "14 TILES · YOUR PRIVATE HAND";
+
+  turnMessage.textContent =
+    "你摸到 " + drawnTile + "。請選擇一張牌打出。";
+
+  drawButton.disabled = true;
+  drawButton.textContent = "請選擇一張牌打出";
+
+  console.log("South hand:", playerHands.south.length);
+  console.log("Remaining tiles:", dealDeck.length);
 }
 
 // South player's draw button
