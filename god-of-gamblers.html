@@ -1943,6 +1943,180 @@ newGameButton.style.display = "";
   console.log("Remaining tiles:", dealDeck.length);
 }
 
+  // ===== 蘇蘇 Meow：南家勝出時彈出 =====
+function showSusuMeow() {
+  if (document.getElementById("susuWin")) return;
+
+  const el = document.createElement("div");
+  el.id = "susuWin";
+  el.className = "susu-win";
+  el.innerHTML =
+    '<span class="sw-meow">Meow!</span>' +
+    '<svg viewBox="0 0 100 90" aria-hidden="true">' +
+    '<path d="M16 40L22 8L46 26ZM84 40L78 8L54 26Z" fill="#fffdf8" stroke="#c8c0b5" stroke-width="3" stroke-linejoin="round"/>' +
+    '<ellipse cx="50" cy="54" rx="40" ry="34" fill="#fffdf8" stroke="#c8c0b5" stroke-width="3"/>' +
+    '<ellipse cx="68" cy="28" rx="10" ry="7" fill="#4d4945" transform="rotate(-20 68 28)"/>' +
+    '<path d="M28 54q7-10 14 0M58 54q7-10 14 0" fill="none" stroke="#302d29" stroke-width="3.5" stroke-linecap="round"/>' +
+    '<ellipse cx="50" cy="65" rx="5" ry="3.800" fill="#d99b9b"/>' +
+    '<ellipse cx="24" cy="66" rx="7" ry="4.500" fill="#e3a9a0" opacity=".5"/>' +
+    '<ellipse cx="76" cy="66" rx="7" ry="4.500" fill="#e3a9a0" opacity=".5"/>' +
+    '</svg>';
+
+  document.body.appendChild(el);
+  requestAnimationFrame(() => el.classList.add("up"));
+  playMahjongSound("meow");
+
+  setTimeout(() => el.classList.remove("up"), 3200);
+  setTimeout(() => el.remove(), 4000);
+}
+
+// 南家勝出：金色火花 + 蘇蘇 Meow
+function showSouthWinEffects() {
+  showSouthWinSparks();
+  showSusuMeow();
+}
+
+// ===== 南家自己摸到第四隻：暗槓 / 加槓 =====
+const selfKongPanel = document.createElement("div");
+selfKongPanel.style.cssText =
+  "display:none;margin:12px 0;padding:12px;text-align:center;" +
+  "border:1px solid #bba98b;border-radius:10px;background:#f5f0e7;color:#342c28";
+turnMessage.insertAdjacentElement("afterend", selfKongPanel);
+
+function hideSelfKongPanel() {
+  selfKongPanel.style.display = "none";
+  selfKongPanel.innerHTML = "";
+}
+
+// 找出可以槓嘅牌：手上四隻一樣（暗槓），或者已碰嘅牌再摸到第四隻（加槓）
+function getSelfKongOptions() {
+  const options = [];
+  const counts = {};
+
+  playerHands.south.forEach(tile => {
+    counts[tile] = (counts[tile] || 0) + 1;
+  });
+
+  Object.keys(counts).forEach(tile => {
+    if (counts[tile] >= 4) {
+      options.push({ kind: "concealed", tile: tile });
+    }
+  });
+
+  openMeldsSouth.forEach((meld, index) => {
+    if (meld.type === "pong" && playerHands.south.includes(meld.tiles[0])) {
+      options.push({ kind: "added", tile: meld.tiles[0], meldIndex: index });
+    }
+  });
+
+  return options;
+}
+
+function styleKongButton(button) {
+  button.type = "button";
+  button.style.margin = "4px";
+  button.style.padding = "9px 18px";
+  button.style.borderRadius = "8px";
+  button.style.border = "1px solid #aa9675";
+  button.style.cursor = "pointer";
+}
+
+function offerSelfKong() {
+  hideSelfKongPanel();
+
+  if (gameOver || dealDeck.length === 0) return;
+
+  const options = getSelfKongOptions();
+  if (options.length === 0) return;
+
+  const title = document.createElement("div");
+  title.textContent = "你可以槓牌！";
+  title.style.marginBottom = "8px";
+  selfKongPanel.appendChild(title);
+
+  options.forEach(option => {
+    const button = document.createElement("button");
+    button.textContent =
+      (option.kind === "added" ? "加槓 " : "暗槓 ") + option.tile + " KONG";
+    styleKongButton(button);
+    button.addEventListener("click", () => doSelfKong(option));
+    selfKongPanel.appendChild(button);
+  });
+
+  const skip = document.createElement("button");
+  skip.textContent = "不槓 SKIP";
+  styleKongButton(skip);
+  skip.addEventListener("click", hideSelfKongPanel);
+  selfKongPanel.appendChild(skip);
+
+  selfKongPanel.style.display = "block";
+}
+
+function doSelfKong(option) {
+  if (gameOver || !hasDrawn || dealDeck.length === 0) return;
+
+  hideSelfKongPanel();
+
+  const hand = playerHands.south;
+  const removeCount = option.kind === "concealed" ? 4 : 1;
+
+  for (let i = 0; i < removeCount; i++) {
+    const index = hand.lastIndexOf(option.tile);
+    if (index !== -1) hand.splice(index, 1);
+  }
+
+  const kongMeld = {
+    type: "kong",
+    tiles: [option.tile, option.tile, option.tile, option.tile]
+  };
+
+  if (option.kind === "added") {
+    openMeldsSouth[option.meldIndex] = kongMeld;
+  } else {
+    openMeldsSouth.push(kongMeld);
+  }
+
+  playMahjongSound("kong");
+
+  // 槓後補一隻
+  const replacementTile = dealDeck.pop();
+  hand.push(replacementTile);
+
+  drawnTile = replacementTile;
+  hasDrawn = true;
+  mustDiscardAfterCall = true;
+  afterPongDiscard = startAiTurns;
+
+  renderHand();
+  renderSouthMelds();
+
+  handCount.textContent =
+    hand.length + " TILES · YOUR PRIVATE HAND";
+
+  // 槓上自摸
+  if (canWinAllTriplets(hand, openMeldsSouth.length)) {
+    gameOver = true;
+    newGameButton.style.display = "";
+    handCount.textContent = "胡牌 · WIN";
+
+    turnMessage.textContent = "槓上自摸！對對胡！你贏了！";
+
+    drawButton.disabled = true;
+    drawButton.textContent = "遊戲結束 · 槓上自摸";
+
+    playMahjongSound("win");
+    showSouthWinEffects();
+    return;
+  }
+
+  turnMessage.textContent =
+    "你已" + (option.kind === "added" ? "加槓" : "暗槓") + " " +
+    option.tile + "，補摸 " + replacementTile +
+    "。請選擇一張牌打出。";
+
+  // 補牌之後可能又有得槓
+  offerSelfKong();
+}
 
 // South player's draw button
 drawButton.addEventListener("click", function () {
