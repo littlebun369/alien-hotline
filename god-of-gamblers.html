@@ -478,6 +478,22 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
     transform: translateY(-75px) scale(0.2);
   }
 }
+
+/* ===== floating planets (decoration only) ===== */
+.planet{position:fixed;z-index:0;border-radius:50%;pointer-events:none;opacity:0;animation:planetIn 1.8s ease forwards,planetFloat var(--d,9s) ease-in-out infinite alternate;animation-delay:var(--in,0s),0s}
+.planet::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 72% 76%,rgba(40,45,72,.38),transparent 62%)}
+@keyframes planetIn{to{opacity:.92}}
+@keyframes planetFloat{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx,8px),var(--dy,-14px)) rotate(var(--r,4deg))}}
+.p-sun{background:radial-gradient(circle at 35% 30%,#fff3cf,#f2c879 48%,#e0a05d);box-shadow:0 0 46px 14px rgba(242,200,121,.42)}
+.p-moon{background:radial-gradient(circle at 30% 34%,rgba(160,150,175,.32) 0 9%,transparent 10%),radial-gradient(circle at 63% 56%,rgba(160,150,175,.3) 0 12%,transparent 13%),radial-gradient(circle at 44% 76%,rgba(160,150,175,.26) 0 7%,transparent 8%),radial-gradient(circle at 35% 30%,#fffaf4,#e6dfe6 55%,#b9b3c2)}
+.p-mercury{background:radial-gradient(circle at 28% 36%,rgba(110,100,92,.3) 0 8%,transparent 9%),radial-gradient(circle at 64% 60%,rgba(110,100,92,.28) 0 11%,transparent 12%),radial-gradient(circle at 46% 22%,rgba(110,100,92,.24) 0 6%,transparent 7%),radial-gradient(circle at 35% 30%,#ddd5cb,#aaa097 55%,#7e766f)}
+.p-venus{background:repeating-linear-gradient(160deg,rgba(255,255,255,.16) 0 7%,transparent 7% 15%),radial-gradient(circle at 35% 30%,#fff1d4,#ecd09a 55%,#c9a56e)}
+.p-mars{background:radial-gradient(ellipse at 50% 5%,rgba(255,255,255,.9) 0 11%,transparent 12%),radial-gradient(circle at 36% 58%,rgba(120,60,45,.3) 0 12%,transparent 13%),radial-gradient(circle at 35% 30%,#f0c4aa,#c97b5f 55%,#8f4f3e)}
+.p-jupiter{background:radial-gradient(ellipse at 66% 62%,#c4684f 0 9%,transparent 10%),linear-gradient(180deg,#e9d5b6 0 12%,#c99a72 12% 24%,#f0e1c9 24% 38%,#b98260 38% 50%,#e9d5b6 50% 64%,#c48f68 64% 78%,#f0e1c9 78%)}
+.p-saturn{background:linear-gradient(180deg,#efdcae 0 20%,#d9bf86 20% 34%,#ecd9ac 34% 52%,#cfb27a 52% 66%,#ecdcb4 66%)}
+.p-saturn::before{content:"";position:absolute;z-index:1;left:-44%;right:-44%;top:33%;bottom:33%;border:calc(var(--s,100px) * .05) solid rgba(232,215,170,.85);border-radius:50%;transform:rotate(-18deg)}
+@media(prefers-reduced-motion:reduce){.planet{animation:planetIn 1s ease forwards}}
+  
 </style>
 </head>
 <body>
