@@ -493,6 +493,12 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 .p-saturn{background:linear-gradient(180deg,#efdcae 0 20%,#d9bf86 20% 34%,#ecd9ac 34% 52%,#cfb27a 52% 66%,#ecdcb4 66%)}
 .p-saturn::before{content:"";position:absolute;z-index:1;left:-44%;right:-44%;top:33%;bottom:33%;border:calc(var(--s,100px) * .05) solid rgba(232,215,170,.85);border-radius:50%;transform:rotate(-18deg)}
 @media(prefers-reduced-motion:reduce){.planet{animation:planetIn 1s ease forwards}}
+
+.susu-win{position:fixed;right:14px;bottom:-110px;z-index:9998;width:92px;pointer-events:none;transition:bottom .6s cubic-bezier(.3,1.4,.5,1)}
+.susu-win.up{bottom:-22px}
+.susu-win svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px #0007)}
+.sw-meow{position:absolute;left:50%;top:-26px;transform:translateX(-50%) scale(.6);opacity:0;padding:3px 11px;border-radius:12px;background:#fffdf8;color:#4d4945;font:bold 13px Georgia,serif;white-space:nowrap;box-shadow:0 3px 8px #0006;transition:opacity .3s .45s,transform .3s .45s}
+.susu-win.up .sw-meow{opacity:1;transform:translateX(-50%) scale(1)}
   
 </style>
 </head>
