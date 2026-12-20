@@ -1639,6 +1639,7 @@ function finishMahjongGame(message, buttonText) {
   gameOver = true;
 playMahjongSound("win");
   turnMessage.textContent = message;
+  if (message.indexOf("你贏了") !== -1) showSouthWinEffects();
 
   drawButton.disabled = true;
   drawButton.textContent = buttonText;
