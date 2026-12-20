@@ -1820,6 +1820,7 @@ function processNextAiTurn() {
 
 // South discards a selected tile
 function discardPlayerTile(tileName, isNewTile) {
+  hideSelfKongPanel();
   if (gameOver) return;
   if (!hasDrawn && !mustDiscardAfterCall) return;
 
