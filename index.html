@@ -17,7 +17,9 @@ h1{margin:0;font-size:32px;font-weight:normal;letter-spacing:3px}
 .subtitle{margin:5px 0;font-size:17px}
 header p{color:#e1e3e8;font-size:12px}
 .entrances{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 16px}
-.door{min-height:230px;border-radius:20px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .25s,box-shadow .25s;box-shadow:0 5px 0 rgba(80,70,65,.12)}
+.door{min-height:230px;border-radius:20px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .25s,box-shadow .25s;box-shadow:0 5px 0 rgba(80,70,65,.12) backdrop-filter:blur(8px);
+-webkit-backdrop-filter:blur(8px);
+border:1px solid rgba(255,255,255,.22);}
 .door:hover{transform:translateY(-4px);box-shadow:0 9px 0 rgba(80,70,65,.10)}
 .hotline{background:linear-gradient(160deg,#555c70,#3b4252);color:#f1e9df}
 .orbit{background:linear-gradient(160deg,#dce2db,#c7d1ca);color:#59665e}
@@ -49,6 +51,11 @@ header p{color:#e1e3e8;font-size:12px}
   text-align:center;
   width:100%;
   padding:0 8px;
+}
+
+.door-note{
+  font-size:11px;
+  opacity:.8;
 }
 
 .hotline{
