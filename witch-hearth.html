@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Witch Hearth 女巫爐邊 — Interstellar</title>
+<style>
+:root{--cream:#f5f0e7}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;background:radial-gradient(circle at 18% 18%,rgba(235,239,245,.75) 0 1px,transparent 2px),radial-gradient(circle at 78% 24%,rgba(245,239,230,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 62% 72%,rgba(211,218,232,.8) 0 1px,transparent 2px),radial-gradient(ellipse at 50% 25%,#aeb9ca 0%,#8995aa 42%,#68758d 75%,#566177 100%);background-attachment:fixed;color:#f2eee8;font-family:Georgia,"Noto Serif TC",serif;line-height:1.65}
+.zh{font-family:"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.top{max-width:620px;margin:0 auto;padding:18px 16px 0}
+.back{display:inline-block;padding:7px 15px;border:1px solid rgba(235,239,245,.55);border-radius:20px;color:#f5f1eb;background:rgba(230,235,243,.16);text-decoration:none;font-size:12px}
+header{text-align:center;padding:26px 16px 8px}
+h1{margin:0;font-size:30px;font-weight:normal;letter-spacing:3px}
+.sub{margin:4px 0 0;font-size:15px}
+header p{margin:6px 0 0;color:#e1e3e8;font-size:12px}
+
+.week{display:flex;flex-wrap:wrap;justify-content:center;gap:14px 10px;max-width:560px;margin:22px auto 0;padding:0 12px}
+.pl{position:relative;width:76px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:center;cursor:pointer}
+.pl:focus-visible{outline:2px solid #f5f1eb;outline-offset:4px;border-radius:14px}
+.orb{position:relative;display:block;width:58px;height:58px;margin:0 auto 6px;border-radius:50%;animation:fl 6s ease-in-out infinite alternate;transition:transform .25s,box-shadow .25s}
+.pl:nth-child(2n) .orb{animation-delay:-2s}.pl:nth-child(3n) .orb{animation-delay:-4s}
+@keyframes fl{to{transform:translateY(-6px)}}
+.orb::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 72% 76%,rgba(40,45,72,.38),transparent 62%)}
+.pl:hover .orb{transform:scale(1.08)}
+.pl[aria-pressed="true"] .orb{box-shadow:0 0 0 3px rgba(255,255,255,.75),0 0 22px 6px rgba(255,240,220,.35)}
+.pl b{display:block;font-weight:normal;font-size:12px;letter-spacing:1px}
+.pl small{display:block;font-size:11px;color:#dfe2e8}
+.today{position:absolute;left:50%;top:-14px;transform:translateX(-50%);padding:0 8px;border-radius:9px;background:#f4dfa8;color:#5d4a22;font-size:9px;letter-spacing:1px;white-space:nowrap}
+
+.p-sun{background:radial-gradient(circle at 35% 30%,#fff3cf,#f2c879 48%,#e0a05d);box-shadow:0 0 28px 8px rgba(242,200,121,.4)}
+.p-moon{background:radial-gradient(circle at 30% 34%,rgba(160,150,175,.32) 0 9%,transparent 10%),radial-gradient(circle at 63% 56%,rgba(160,150,175,.3) 0 12%,transparent 13%),radial-gradient(circle at 44% 76%,rgba(160,150,175,.26) 0 7%,transparent 8%),radial-gradient(circle at 35% 30%,#fffaf4,#e6dfe6 55%,#b9b3c2)}
+.p-mercury{background:radial-gradient(circle at 28% 36%,rgba(110,100,92,.3) 0 8%,transparent 9%),radial-gradient(circle at 64% 60%,rgba(110,100,92,.28) 0 11%,transparent 12%),radial-gradient(circle at 46% 22%,rgba(110,100,92,.24) 0 6%,transparent 7%),radial-gradient(circle at 35% 30%,#ddd5cb,#aaa097 55%,#7e766f)}
+.p-venus{background:repeating-linear-gradient(160deg,rgba(255,255,255,.16) 0 7%,transparent 7% 15%),radial-gradient(circle at 35% 30%,#fff1d4,#ecd09a 55%,#c9a56e)}
+.p-mars{background:radial-gradient(ellipse at 50% 5%,rgba(255,255,255,.9) 0 11%,transparent 12%),radial-gradient(circle at 36% 58%,rgba(120,60,45,.3) 0 12%,transparent 13%),radial-gradient(circle at 35% 30%,#f0c4aa,#c97b5f 55%,#8f4f3e)}
+.p-jupiter{background:radial-gradient(ellipse at 66% 62%,#c4684f 0 9%,transparent 10%),linear-gradient(180deg,#e9d5b6 0 12%,#c99a72 12% 24%,#f0e1c9 24% 38%,#b98260 38% 50%,#e9d5b6 50% 64%,#c48f68 64% 78%,#f0e1c9 78%)}
+.p-saturn{background:linear-gradient(180deg,#efdcae 0 20%,#d9bf86 20% 34%,#ecd9ac 34% 52%,#cfb27a 52% 66%,#ecdcb4 66%)}
+.p-saturn::before{content:"";position:absolute;z-index:1;left:-44%;right:-44%;top:33%;bottom:33%;border:3px solid rgba(232,215,170,.85);border-radius:50%;transform:rotate(-18deg)}
+
+.guide{max-width:560px;margin:26px auto 0;padding:20px 18px 22px;border:1px solid rgba(235,239,245,.3);border-radius:24px;background:rgba(40,48,70,.38);backdrop-filter:blur(6px);position:relative}
+.guide h2{margin:0 0 2px;font-size:21px;font-weight:normal;letter-spacing:1px;padding-right:70px}
+.guide .day{margin:0 0 14px;color:#dfe2e8;font-size:13px}
+.sec{margin:0 0 14px}.sec h3{margin:0 0 4px;font-size:12px;font-weight:normal;letter-spacing:2px;color:#f4dfa8;text-transform:uppercase}
+.sec h3 .zh{margin-left:6px;letter-spacing:1px}
+.sec p{margin:0;font-size:14px}.sec p.zh{margin-top:2px;color:#dfe2e8;font-size:13.5px}
+.candle-box{position:absolute;right:18px;top:16px;width:50px;text-align:center}
+.candle{position:relative;width:26px;height:64px;margin:0 auto}
+.wax{position:absolute;left:0;right:0;bottom:0;height:44px;border-radius:4px 4px 3px 3px;background:linear-gradient(90deg,rgba(0,0,0,.18),var(--c) 30%,var(--c) 70%,rgba(0,0,0,.2))}
+.wick{position:absolute;left:50%;bottom:44px;width:2px;height:7px;margin-left:-1px;background:#4a3f38}
+.flame{position:absolute;left:50%;bottom:50px;width:11px;height:19px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#fff7d6,#ffd37a 55%,#f2a65a);box-shadow:0 0 16px 5px rgba(255,200,110,.5);transform-origin:50% 100%;animation:fk 1.3s ease-in-out infinite alternate}
+@keyframes fk{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.92,1.1) rotate(2deg)}}
+.candle-box small{display:block;margin-top:4px;font-size:10px;line-height:1.3;color:#dfe2e8}
+.note{max-width:520px;margin:18px auto 34px;padding:0 16px;text-align:center;font-size:11px;color:#e1e3e8}.note span{display:block}
+@media(max-width:420px){.pl{width:68px}.orb{width:52px;height:52px}.guide{margin:24px 12px 0;padding:18px 14px 20px}.guide h2{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.orb,.flame{animation:none}}
+</style>
+</head>
+<body>
+<div class="top"><a class="back" href="index.html">← Interstellar</a></div>
+<header>
+  <h1>Witch Hearth</h1>
+  <div class="sub zh">女巫爐邊</div>
+  <p>Seven planets, seven days. Tap one to open its guide.<span class="zh"> 七日七星，撳一粒星球睇指南。</span></p>
+</header>
+
+<nav class="week" id="week" aria-label="Seven days of the week 一週七日"></nav>
+
+<section class="guide" id="guide" aria-live="polite"></section>
+
+<p class="note">A weekly guide to planetary magic, for fun and reflection. The herbs are symbolic: please check with a professional before using any herb in a tea or on your body, and never leave a burning candle unattended.<span class="zh">呢份一週行星魔法指南純屬文化參考同好玩。草藥只係象徵，用嚟泡茶或者用喺身上之前，請先問專業人士；點起蠟燭時亦唔好離開。</span></p>
+
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+
+  /* 週日 = 0 … 週六 = 6，按星期一至星期日排列 */
+  var DAYS = [
+    { d: 1, key: "moon", day: ["Monday", "星期一"], pl: ["Moon", "月亮"], candle: ["#f3efe8", "White", "白色"],
+      e: ["Intuition, dreams, emotions, cleansing, home and inner healing.", "直覺、夢境、情感、淨化、家庭與內在療癒。"],
+      g: ["Tarot or pendulum readings, keeping a dream journal, brewing a calming herbal tea, an energy-cleansing bath, or tidying family matters.", "進行塔羅或靈擺占卜、記錄夢境、製作草藥安神茶、泡澡淨化能量，或整理與家人相關的事務。"],
+      h: ["White, silver; mugwort, chamomile, jasmine.", "白色、銀色；艾草、洋甘菊、茉莉花。"] },
+    { d: 2, key: "mars", day: ["Tuesday", "星期二"], pl: ["Mars", "火星"], candle: ["#c9736a", "Red", "紅色"],
+      e: ["Courage, action, passion, protection, breaking deadlocks and competition.", "勇氣、行動力、熱情、防護、打破僵局與競爭。"],
+      g: ["Making a witch bottle to ward off ill-wishers or protect the home, starting a difficult task that needs determination, exercise, or standing up for your rights (negotiations, interviews).", "製作「防小人」或居家防護女巫瓶、開始需要決心的困難任務、運動健身，或為自己爭取權益（如談判、面試）。"],
+      h: ["Red, orange; black pepper, ginger, cinnamon, nettle.", "紅色、橘色；黑胡椒、生薑、肉桂、蕁麻。"] },
+    { d: 3, key: "mercury", day: ["Wednesday", "星期三"], pl: ["Mercury", "水星"], candle: ["#e9d576", "Yellow", "黃色"],
+      e: ["Communication, learning, wisdom, business deals, travel and inspiration.", "溝通、學習、智慧、商業交易、旅行與靈感。"],
+      g: ["Writing, signing contracts, learning a new skill, asking for a smooth exam or interview, preparing a travel charm, or clearing out electronics and cluttered thoughts.", "寫作、簽署合約、學習新技能、祈求考試或面試順利、為旅行準備平安符，或清理電子設備與雜亂思緒。"],
+      h: ["Yellow, light blue; lavender, mint, lemon balm, dill.", "黃色、淺藍色；薰衣草、薄荷、檸檬香蜂草、蒔蘿。"] },
+    { d: 4, key: "jupiter", day: ["Thursday", "星期四"], pl: ["Jupiter", "木星"], candle: ["#8fb08c", "Green", "綠色"],
+      e: ["Abundance, wealth, luck, expansion, career success and justice.", "豐盛、財富、幸運、擴張、事業成功與法律正義。"],
+      g: ["Making a money-luck charm bag, a wish ritual for money or a raise, financial planning, or sending out important résumés and business proposals.", "製作招財護身符袋、進行與金錢或加薪相關的許願儀式、投資理財規劃，或寄出重要履歷與商業提案。"],
+      h: ["Deep blue, purple, green; cinnamon, basil, clove, sage.", "深藍色、紫色、綠色；肉桂、羅勒（九層塔）、丁香、鼠尾草。"] },
+    { d: 5, key: "venus", day: ["Friday", "星期五"], pl: ["Venus", "金星"], candle: ["#e8a9b8", "Pink", "粉紅色"],
+      e: ["Love, popularity, beauty, art, harmony and self-love.", "愛情、人緣、美感、藝術、和諧與自我寵愛（Self-love）。"],
+      g: ["Casting a spell to attract romance or deepen a partnership, mending relationships, beauty care, decorating your home, or painting and making music.", "製作招桃花或增進伴侶感情的魔法、修補人際關係、進行美容護理、佈置居家美學，或從事繪畫與音樂創作。"],
+      h: ["Pink, emerald green; rose petals, hibiscus, apple, vanilla.", "粉紅色、翠綠色；玫瑰花瓣、芙蓉花、蘋果、香草。"] },
+    { d: 6, key: "saturn", day: ["Saturday", "星期六"], pl: ["Saturn", "土星"], candle: ["#3b3a40", "Black", "黑色"],
+      e: ["Boundaries, release, banishing, discipline, structure and long-term planning (traditionally the witch's busiest day).", "界線、釋放、驅邪、紀律、結構與長期規劃（也是傳統上「女巫最忙的一天」）。"],
+      g: ["A deep smoke-cleansing of your space, cutting ties with unhealthy relationships or bad habits, setting protective wards, discarding old things, or making a long-term self-discipline plan.", "進行深度的空間煙燻大掃除、切斷不健康的關係或壞習慣、建立防禦結界、丟棄舊物，或制定長期自律計畫。"],
+      h: ["Black, dark brown, dark grey; rosemary, myrrh, cypress, coarse sea salt.", "黑色、深棕色、深灰色；迷迭香、沒藥、柏樹、粗海鹽。"] },
+    { d: 0, key: "sun", day: ["Sunday", "星期日"], pl: ["Sun", "太陽"], candle: ["#d9b45c", "Gold", "金色"],
+      e: ["Vitality, confidence, health, honour, joy and personal power.", "生命力、自信、健康、榮耀、快樂與個人力量。"],
+      g: ["Charging crystals or yourself in the sunshine, a confidence and positivity ritual, a thankful review of the week's gains, meeting friends, or planning personal goals.", "曬太陽為水晶或自己充電、進行提升自信與正能量的儀式、感恩回顧本週收穫、與朋友聚會，或規劃個人目標。"],
+      h: ["Gold, bright yellow, orange; sunflower, calendula, St John's wort, bay leaf.", "金色、亮黃色、橘色；向日葵、金盞花、聖約翰草、月桂葉。"] }
+  ];
+
+  var week = $("week"), guide = $("guide"), today = new Date().getDay(), buttons = [];
+
+  DAYS.forEach(function (x, i) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "pl"; b.setAttribute("aria-pressed", "false");
+    b.setAttribute("aria-label", x.day[0] + " " + x.pl[0] + " " + x.day[1] + " " + x.pl[1]);
+    b.innerHTML = (x.d === today ? '<span class="today">TODAY 今日</span>' : "") +
+      '<span class="orb p-' + x.key + '"></span><b>' + x.day[0].slice(0, 3).toUpperCase() +
+      '</b><small class="zh">' + x.day[1] + "</small><small>" + x.pl[0] + " " + '<span class="zh">' + x.pl[1] + "</span></small>";
+    b.addEventListener("click", function () { show(i, true); });
+    week.appendChild(b); buttons.push(b);
+  });
+
+  function sec(title, zhTitle, pair) {
+    return '<div class="sec"><h3>' + title + '<span class="zh">' + zhTitle + "</span></h3><p>" + pair[0] + '</p><p class="zh">' + pair[1] + "</p></div>";
+  }
+
+  function show(i, scroll) {
+    var x = DAYS[i];
+    buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
+    guide.innerHTML =
+      '<div class="candle-box" style="--c:' + x.candle[0] + '"><div class="candle"><span class="flame"></span><span class="wick"></span><span class="wax"></span></div>' +
+      "<small>" + x.candle[1] + ' candle<br><span class="zh">' + x.candle[2] + "蠟燭</span></small></div>" +
+      "<h2>" + x.pl[0] + ' <span class="zh">' + x.pl[1] + "</span></h2>" +
+      '<p class="day">' + x.day[0] + ' <span class="zh">' + x.day[1] + "</span></p>" +
+      sec("Energy theme", "能量主題", x.e) + sec("Good for", "適合做的事", x.g) + sec("Colours &amp; herbs", "色彩與草藥", x.h);
+    if (scroll) guide.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }
+
+  show(DAYS.findIndex(function (x) { return x.d === today; }), false);
+})();
+</script>
+</body>
+</html>
