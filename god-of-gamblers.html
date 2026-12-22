@@ -2045,6 +2045,14 @@ function doSelfKong(option) {
   // 補牌之後可能又有得槓
   offerSelfKong();
 }
+
+// ===== 自動接駁：每次南家摸牌之後，檢查有冇得槓（唔使再改 drawSouthTile） =====
+const originalDrawSouthTile = drawSouthTile;
+drawSouthTile = function () {
+  originalDrawSouthTile.apply(this, arguments);
+  if (hasDrawn && !gameOver && !mustDiscardAfterCall) offerSelfKong();
+};
+
   
 // Initial hand display
 renderHand();
