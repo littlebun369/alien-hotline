@@ -8,7 +8,38 @@
 :root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487;--night:#4a5163;--night2:#3b4252;--rose:#c99a96}
 *{box-sizing:border-box}
 body{margin:0;min-height:100vh;background:radial-gradient(circle at 18% 18%,rgba(235,239,245,.75) 0 1px,transparent 2px),radial-gradient(circle at 78% 24%,rgba(245,239,230,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 62% 72%,rgba(211,218,232,.8) 0 1px,transparent 2px),radial-gradient(ellipse at 50% 25%,#aeb9ca 0%,#8995aa 42%,#68758d 75%,#566177 100%);background-attachment:fixed;color:#f2eee8;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate}
-body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(ellipse at 18% 25%,rgba(222,215,231,.38),transparent 38%),radial-gradient(ellipse at 78% 38%,rgba(184,197,218,.38),transparent 42%),radial-gradient(ellipse at 48% 78%,rgba(222,226,235,.28),transparent 40%),radial-gradient(circle at 12% 18%,#f5eee5 0 1px,transparent 2px),radial-gradient(circle at 32% 42%,#e9e5ee 0 1.5px,transparent 2.5px),radial-gradient(circle at 65% 16%,#f5eee5 0 1px,transparent 2px),radial-gradient(circle at 84% 68%,#e9e5ee 0 1.5px,transparent 2.5px),radial-gradient(circle at 52% 56%,#f5eee5 0 1px,transparent 2px);opacity:.95}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  z-index:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 25%,rgba(222,215,231,.38),transparent 38%),
+    radial-gradient(ellipse at 78% 38%,rgba(184,197,218,.38),transparent 42%),
+    radial-gradient(ellipse at 48% 78%,rgba(222,226,235,.28),transparent 40%),
+
+    /* Original Morandi stars */
+    radial-gradient(circle at 12% 18%,#f5eee5 0 1px,transparent 2px),
+    radial-gradient(circle at 32% 42%,#e9e5ee 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 65% 16%,#f5eee5 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 68%,#e9e5ee 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 52% 56%,#f5eee5 0 1px,transparent 2px),
+
+    /* Muted Royal Blue stars */
+    radial-gradient(circle at 23% 32%,#536b91 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 72% 19%,#536b91 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 43% 76%,#536b91 0 1px,transparent 2px),
+    radial-gradient(circle at 91% 43%,#536b91 0 1.5px,transparent 2.5px),
+
+    /* Deep Royal Blue accent stars */
+    radial-gradient(circle at 58% 31%,#40577c 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 16% 73%,#40577c 0 1px,transparent 2px);
+
+  opacity:.95;
+}
+
 body>*{position:relative;z-index:1}
 .top{width:100%;max-width:620px;padding:18px 16px 0}
 .corner-link{padding:7px 15px;border:1px solid rgba(235,239,245,.55);border-radius:20px;color:#f5f1eb;background:rgba(230,235,243,.16);text-decoration:none;font-size:12px}
