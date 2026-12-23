@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#596477">
+<title>A Little Queue — Intergalactic Public Services</title>
+<style>
+:root{
+  --cream:#f5f0e7;
+  --paper:#eee6d8;
+  --brown:#786b5e;
+  --brown-dark:#55483e;
+  --wood:#9b7558;
+  --wood-dark:#6f503e;
+  --wood-light:#c49b76;
+  --soft:#a19487;
+  --night:#4a5163;
+  --night2:#343d50;
+  --rose:#c99a96;
+  --sage:#b7c1b5;
+  --gold:#e5c68b;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  min-height:100vh;
+  color:#f2eee8;
+  font-family:Georgia,"Times New Roman",serif;
+  background:
+    radial-gradient(circle at 14% 15%,rgba(245,238,229,.85) 0 1px,transparent 2px),
+    radial-gradient(circle at 81% 23%,rgba(233,229,238,.8) 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 64% 72%,rgba(245,238,229,.7) 0 1px,transparent 2px),
+    radial-gradient(ellipse at 50% 20%,#aeb9ca 0%,#8995aa 40%,#68758d 76%,#566177 100%);
+  background-attachment:fixed;
+}
+body:before{
+  content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 18% 25%,rgba(222,215,231,.35),transparent 38%),
+    radial-gradient(ellipse at 78% 38%,rgba(184,197,218,.35),transparent 42%),
+    radial-gradient(ellipse at 48% 78%,rgba(222,226,235,.24),transparent 40%),
+    radial-gradient(circle at 12% 18%,#f5eee5 0 1px,transparent 2px),
+    radial-gradient(circle at 32% 42%,#e9e5ee 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 65% 16%,#f5eee5 0 1px,transparent 2px),
+    radial-gradient(circle at 84% 68%,#e9e5ee 0 1.5px,transparent 2.5px);
+  opacity:.9;
+}
+a{color:inherit}
+.page{width:min(100% - 28px,900px);margin:0 auto;padding-bottom:34px}
+.topbar{padding:18px 0 0;display:flex;justify-content:flex-start}
+.back-link{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:8px 15px;border:1px solid rgba(245,241,235,.48);
+  border-radius:24px;background:rgba(230,235,243,.14);
+  color:#f5f1eb;text-decoration:none;font-size:12px;
+  transition:background .2s ease,transform .2s ease;
+}
+.back-link:hover{background:rgba(230,235,243,.25);transform:translateY(-1px)}
+header{text-align:center;padding:25px 12px 20px}
+.eyebrow{font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e6e3df;margin:0 0 9px}
+h1{font-size:clamp(27px,5vw,39px);font-weight:normal;letter-spacing:4px;margin:0;color:#fff8ee}
+.subtitle{font-size:15px;letter-spacing:1px;margin:7px 0 0;color:#f0e8df}
+.tagline{font-family:Arial,sans-serif;font-size:12px;letter-spacing:.5px;color:#e7e6e7;margin:12px 0 0}
+.office-shell{
+  position:relative;overflow:hidden;border:1px solid rgba(255,255,255,.28);
+  border-radius:23px;padding:17px;
+  background:linear-gradient(145deg,rgba(242,235,224,.94),rgba(218,211,202,.94));
+  box-shadow:0 18px 45px rgba(42,43,55,.22),inset 0 1px rgba(255,255,255,.8);
+  color:var(--brown-dark);
+}
+.office-sign{
+  width:max-content;max-width:100%;margin:0 auto 15px;padding:8px 24px 9px;
+  text-align:center;border:2px solid #8b6a50;border-radius:4px;
+  background:linear-gradient(180deg,#e5d4bc,#d5bea2);
+  box-shadow:inset 0 0 0 3px rgba(255,255,255,.22),0 3px 7px rgba(69,48,34,.15);
+  color:#594536;
+}
+.office-sign strong{display:block;font-size:13px;letter-spacing:2px;font-weight:normal}
+.office-sign span{display:block;font:9px Arial,sans-serif;letter-spacing:1.8px;margin-top:4px}
+.room{
+  position:relative;min-height:450px;overflow:hidden;border:8px solid #9a7659;
+  border-bottom-width:12px;border-radius:5px;
+  background:
+    linear-gradient(90deg,rgba(100,70,50,.12) 1px,transparent 1px) 0 0/68px 100%,
+    linear-gradient(180deg,#d6c3ad 0%,#c6ad91 63%,#a17b5c 63%,#8a674d 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,255,255,.25),inset 0 8px 18px rgba(68,47,34,.12);
+}
+.wall-trim{position:absolute;left:0;right:0;top:0;height:12px;background:#eadcc9;box-shadow:0 2px 5px rgba(65,44,30,.16)}
+.wall-clock{
+  position:absolute;top:24px;left:5%;width:49px;height:49px;border-radius:50%;
+  border:5px solid #87684e;background:#f0e7d8;color:#5b4a3d;
+  box-shadow:0 3px 6px rgba(65,44,30,.18);
+}
+.wall-clock:before,.wall-clock:after{content:"";position:absolute;left:50%;top:9px;width:2px;background:#675344;transform-origin:bottom}
+.wall-clock:before{height:14px;transform:translateX(-50%) rotate(0deg)}
+.wall-clock:after{height:11px;transform:translateX(-50%) rotate(125deg)}
+.window{
+  position:absolute;top:31px;left:50%;transform:translateX(-50%);
+  width:min(49%,390px);height:185px;border:9px solid #806047;border-radius:5px;
+  background:
+    radial-gradient(circle at 23% 25%,#f7e7bc 0 1px,transparent 2px),
+    radial-gradient(circle at 67% 19%,#f5ead3 0 1.5px,transparent 2.5px),
+    radial-gradient(circle at 81% 66%,#f7e7bc 0 1px,transparent 2px),
+    radial-gradient(circle at 39% 74%,#e5e4ed 0 1px,transparent 2px),
+    radial-gradient(ellipse at 56% 48%,rgba(150,153,180,.55),transparent 35%),
+    linear-gradient(145deg,#18263e,#303d59 55%,#58627a);
+  box-shadow:0 4px 12px rgba(54,38,28,.25),inset 0 0 22px rgba(5,13,29,.4);
+}
+.window:before,.window:after{content:"";position:absolute;background:#806047;z-index:2}
+.window:before{width:7px;top:0;bottom:0;left:50%;transform:translateX(-50%)}
+.window:after{height:7px;left:0;right:0;top:51%}
+.window-moon{
+  position:absolute;width:45px;height:45px;right:16%;top:22%;
+  border-radius:50%;background:radial-gradient(circle at 35% 32%,#fff3d2,#d6c6ad 72%,#9b9bb0);
+  box-shadow:0 0 25px rgba(232,213,174,.28);
+}
+.window-planet{
+  position:absolute;width:28px;height:28px;left:18%;bottom:22%;
+  border-radius:50%;background:radial-gradient(circle at 30% 28%,#d8b7a0,#9d7884 70%,#675e79);
+  box-shadow:0 0 15px rgba(200,171,163,.18);
+}
+.window-label{
+  position:absolute;bottom:8px;left:0;right:0;text-align:center;
+  color:rgba(244,238,229,.66);font:8px Arial,sans-serif;letter-spacing:2px;z-index:3;
+}
+.shelf{
+  position:absolute;top:45px;width:17%;height:155px;padding:8px 7px 0;
+  background:linear-gradient(90deg,#76553f,#a17a59 45%,#76553f);
+  border:4px solid #79583f;box-shadow:0 4px 8px rgba(55,37,25,.18);
+}
+.shelf.left{left:3%}.shelf.right{right:3%}
+.shelf:before,.shelf:after{content:"";position:absolute;left:0;right:0;height:7px;background:#d0ad87;border-top:2px solid #79583f}
+.shelf:before{top:49%}.shelf:after{bottom:0}
+.folder-row{display:flex;align-items:flex-end;gap:4px;height:48%;padding-bottom:7px}
+.folder{height:39px;flex:1;min-width:0;border-radius:2px 2px 0 0;border:1px solid rgba(77,54,38,.3);background:#c4a17b;position:relative}
+.folder:nth-child(2){height:44px;background:#b9b8a5}
+.folder:nth-child(3){height:35px;background:#c89c91}
+.folder:nth-child(4){height:41px;background:#d8c8aa}
+.folder:before{content:"";position:absolute;top:5px;left:3px;right:3px;height:2px;background:rgba(87,64,47,.3)}
+.counter-area{
+  position:absolute;left:0;right:0;bottom:0;height:220px;
+  display:flex;align-items:flex-end;justify-content:center;
+}
+.counter-back{
+  position:absolute;left:15%;right:15%;bottom:65px;height:105px;
+  background:linear-gradient(90deg,#76543d,#a47b59 18%,#9a7050 82%,#6e4e39);
+  border:5px solid #79583f;border-bottom:0;
+  box-shadow:inset 0 0 0 2px rgba(231,198,160,.14),0 4px 10px rgba(60,39,25,.2);
+}
+.counter-back:before{
+  content:"";position:absolute;left:0;right:0;top:18px;height:2px;
+  background:rgba(230,199,164,.25);box-shadow:0 45px rgba(230,199,164,.16);
+}
+.desk{
+  position:relative;z-index:4;width:78%;height:88px;margin-bottom:0;
+  border:5px solid #694a36;border-bottom:0;border-radius:5px 5px 0 0;
+  background:linear-gradient(180deg,#c49a73 0%,#a47b59 12%,#936b4d 100%);
+  box-shadow:0 -4px 8px rgba(66,44,29,.14),inset 0 4px 0 rgba(245,221,190,.2);
+}
+.desk:before{
+  content:"";position:absolute;left:0;right:0;top:13px;height:3px;
+  background:rgba(82,55,37,.35);box-shadow:0 4px rgba(236,207,174,.13);
+}
+.desk-front{
+  position:absolute;left:5%;right:5%;top:24px;bottom:0;
+  border:1px solid rgba(75,49,32,.28);border-bottom:0;
+  background:repeating-linear-gradient(90deg,transparent 0 31%,rgba(73,48,33,.13) 31.5% 32%,transparent 32.5% 100%);
+}
+.reception-plate{
+  position:absolute;z-index:5;left:50%;top:34px;transform:translateX(-50%);
+  padding:5px 18px;border:1px solid #d6b98f;border-radius:2px;
+  background:linear-gradient(#e8d6b7,#c9ab82);color:#5d4937;
+  font:9px Arial,sans-serif;letter-spacing:2px;white-space:nowrap;
+  box-shadow:0 2px 3px rgba(60,39,25,.2);
+}
+.ticket-machine{
+  position:absolute;z-index:6;right:9%;bottom:73px;width:76px;height:106px;
+  border:4px solid #625b55;border-radius:9px 9px 5px 5px;
+  background:linear-gradient(145deg,#e8e2d8,#b9b1a7);
+  box-shadow:3px 5px 9px rgba(50,37,28,.28);
+}
+.machine-top{height:13px;background:#817a73;border-radius:3px 3px 0 0}
+.machine-screen{
+  margin:8px auto 5px;width:54px;padding:6px 2px;text-align:center;
+  background:#303c42;color:#c8e0c8;border:2px solid #77736d;
+  font:7px Arial,sans-serif;letter-spacing:.5px;
+}
+.machine-screen strong{display:block;font-size:15px;letter-spacing:1px;margin-top:3px}
+.machine-slot{width:34px;height:4px;margin:8px auto;background:#59544f;border-radius:4px}
+.machine-button{width:10px;height:10px;border-radius:50%;margin:6px auto;background:#b87970;border:1px solid #87584f}
+.ticket-caption{
+  position:absolute;right:7%;bottom:57px;color:#f1e6d8;
+  font:8px Arial,sans-serif;letter-spacing:1px;text-shadow:0 1px 3px #514032;
+}
+.desk-bell{
+  position:absolute;z-index:6;left:12%;bottom:76px;width:29px;height:23px;
+  border-radius:50% 50% 5px 5px;background:linear-gradient(145deg,#f4dfaa,#b78a4f);
+  border:1px solid #9b7442;box-shadow:0 3px 4px rgba(48,33,22,.25);
+}
+.desk-bell:before{content:"";position:absolute;width:9px;height:5px;left:9px;top:-5px;border-radius:5px;background:#d5b477}
+.lamp{
+  position:absolute;z-index:5;left:23%;bottom:77px;width:38px;height:62px;
+}
+.lamp:before{content:"";position:absolute;left:16px;bottom:0;width:6px;height:35px;background:#51483e;border-radius:3px}
+.lamp:after{
+  content:"";position:absolute;left:2px;top:0;width:34px;height:22px;
+  background:linear-gradient(145deg,#f3dfb1,#c49a60);clip-path:polygon(20% 0,80% 0,100% 100%,0 100%);
+  filter:drop-shadow(0 0 9px rgba(238,204,137,.5));
+}
+.lamp-base{position:absolute;left:8px;bottom:-1px;width:22px;height:5px;border-radius:50%;background:#51483e}
+.floor-shadow{position:absolute;left:10%;right:10%;bottom:0;height:12px;background:rgba(55,37,25,.18);filter:blur(5px)}
+.room-note{
+  position:absolute;left:50%;top:224px;transform:translateX(-50%);
+  color:rgba(83,65,51,.76);font:8px Arial,sans-serif;letter-spacing:2px;white-space:nowrap;
+}
+.service-intro{text-align:center;padding:28px 8px 12px}
+.service-intro h2{font-size:20px;font-weight:normal;letter-spacing:1.5px;margin:0;color:#fff8ee}
+.service-intro p{font:11px/1.6 Arial,sans-serif;color:#e5e4e6;margin:8px 0 0}
+.services{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:8px 0 0}
+.service-card{
+  min-height:160px;padding:20px 17px 17px;border-radius:17px;
+  border:1px solid rgba(255,255,255,.25);text-align:center;
+  box-shadow:0 7px 0 rgba(65,57,58,.1);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+}
+.service-card.waste{background:linear-gradient(155deg,rgba(82,88,103,.88),rgba(54,62,78,.9));color:#f3ece2}
+.service-card.star{background:linear-gradient(155deg,rgba(219,222,215,.94),rgba(188,199,190,.94));color:#536157}
+.service-icon{font-size:32px;line-height:1}
+.service-name{font-size:15px;letter-spacing:1px;line-height:1.35}
+.service-description{font:10px/1.5 Arial,sans-serif;opacity:.85}
+.service-status{font:8px Arial,sans-serif;letter-spacing:1.5px;text-transform:uppercase;opacity:.75;margin-top:3px}
+.footer{text-align:center;padding:28px 10px 5px;color:#e5e4e6;font:10px/1.7 Arial,sans-serif;letter-spacing:1px}
+.footer .small{font-size:9px;letter-spacing:.3px;opacity:.8}
+@media(max-width:620px){
+  .office-shell{padding:10px;border-radius:17px}
+  .room{min-height:390px;border-width:6px;border-bottom-width:9px}
+  .window{top:35px;width:47%;height:145px;border-width:7px}
+  .shelf{top:53px;width:18%;height:128px;padding-left:4px;padding-right:4px}
+  .shelf.left{left:2%}.shelf.right{right:2%}
+  .folder{height:32px}.folder:nth-child(2){height:37px}.folder:nth-child(3){height:29px}.folder:nth-child(4){height:34px}
+  .wall-clock{top:17px;left:4%;width:38px;height:38px;border-width:4px}
+  .wall-clock:before{top:7px;height:11px}.wall-clock:after{top:7px;height:9px}
+  .counter-area{height:195px}
+  .counter-back{left:9%;right:9%;bottom:53px;height:92px}
+  .desk{width:86%;height:75px}
+  .reception-plate{top:29px;font-size:8px;padding:4px 13px}
+  .ticket-machine{right:6%;bottom:62px;transform:scale(.84);transform-origin:bottom right}
+  .ticket-caption{right:4%;bottom:45px;font-size:7px}
+  .desk-bell{left:8%;bottom:65px;transform:scale(.85);transform-origin:bottom left}
+  .lamp{left:19%;bottom:65px;transform:scale(.85);transform-origin:bottom left}
+  .room-note{top:190px;font-size:7px;letter-spacing:1.3px}
+  .services{gap:10px}
+  .service-card{min-height:155px;padding:16px 10px}
+  .service-name{font-size:13px}
+}
+@media(max-width:390px){
+  .page{width:calc(100% - 18px)}
+  header{padding-top:22px}
+  .eyebrow{letter-spacing:2px}
+  .window{width:45%;height:130px}
+  .room{min-height:365px}
+  .shelf{height:112px}
+  .counter-area{height:180px}
+  .counter-back{bottom:48px;height:82px}
+  .desk{height:68px}
+  .room-note{top:174px}
+  .services{grid-template-columns:1fr}
+  .service-card{min-height:130px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*:before,*:after{transition:none!important;animation:none!important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <nav class="topbar" aria-label="Main navigation">
+    <a class="back-link" href="index.html">← Interstellar</a>
+  </nav>
+
+  <header>
+    <p class="eyebrow">Intergalactic Public Services</p>
+    <h1>A LITTLE QUEUE</h1>
+    <div class="subtitle">宇宙咁大，都要排隊。</div>
+    <p class="tagline">A little space for the things that matter.</p>
+  </header>
+
+  <main>
+    <section class="office-shell" aria-label="A Little Queue reception">
+      <div class="office-sign">
+        <strong>A LITTLE QUEUE</strong>
+        <span>INTERGALACTIC PUBLIC SERVICES</span>
+      </div>
+
+      <div class="room">
+        <div class="wall-trim"></div>
+        <div class="wall-clock" aria-hidden="true"></div>
+
+        <div class="shelf left" aria-hidden="true">
+          <div class="folder-row"><i class="folder"></i><i class="folder"></i><i class="folder"></i><i class="folder"></i></div>
+          <div class="folder-row"><i class="folder"></i><i class="folder"></i><i class="folder"></i><i class="folder"></i></div>
+        </div>
+
+        <div class="window" aria-label="A window looking out into a starry universe">
+          <div class="window-moon"></div>
+          <div class="window-planet"></div>
+          <div class="window-label">SOMEWHERE OUT THERE</div>
+        </div>
+
+        <div class="shelf right" aria-hidden="true">
+          <div class="folder-row"><i class="folder"></i><i class="folder"></i><i class="folder"></i><i class="folder"></i></div>
+          <div class="folder-row"><i class="folder"></i><i class="folder"></i><i class="folder"></i><i class="folder"></i></div>
+        </div>
+
+        <div class="room-note">PLEASE WAIT TO BE CALLED</div>
+
+        <div class="counter-area">
+          <div class="counter-back"></div>
+          <div class="lamp" aria-hidden="true"><div class="lamp-base"></div></div>
+          <div class="desk-bell" aria-hidden="true"></div>
+          <div class="ticket-machine" aria-label="Queue ticket machine">
+            <div class="machine-top"></div>
+            <div class="machine-screen">NOW SERVING<strong>001</strong></div>
+            <div class="machine-slot"></div>
+            <div class="machine-button"></div>
+          </div>
+          <div class="ticket-caption">TAKE A NUMBER</div>
+          <div class="desk">
+            <div class="desk-front"></div>
+            <div class="reception-plate">RECEPTION</div>
+          </div>
+          <div class="floor-shadow"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-intro" aria-labelledby="services-heading">
+      <h2 id="services-heading">How can we help today?</h2>
+      <p>Please choose a department. No appointment necessary.</p>
+    </section>
+
+    <section class="services" aria-label="Departments">
+      <article class="service-card waste">
+        <div class="service-icon" aria-hidden="true">🗑</div>
+        <div class="service-name">EMOTIONAL WASTE<br>MANAGEMENT</div>
+        <div class="service-description">Some things can be put down for a while.</div>
+        <div class="service-status">Department 01 · In preparation</div>
+      </article>
+
+      <article class="service-card star">
+        <div class="service-icon" aria-hidden="true">✦</div>
+        <div class="service-name">A LITTLE STAR<br>REGISTER</div>
+        <div class="service-description">A little place for someone or something that matters.</div>
+        <div class="service-status">Department 02 · In preparation</div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    PLEASE TAKE A NUMBER AND MAKE YOURSELF AT HOME.
+    <div class="small">A Little Queue · Interstellar</div>
+  </footer>
+</div>
+</body>
+</html>
