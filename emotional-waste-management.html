@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Emotional Waste Management — A Little Queue</title>
+<style>
+:root{
+  --paper:#f4efe6;--paper2:#e9e0d3;--ink:#51483f;--muted:#897d70;
+  --wood:#806b58;--wood-dark:#5e4d40;--sage:#aab1a0;--sage-dark:#7f8b7c;
+  --rose:#c6a39a;--line:#d7cbbb;--night:#252a35;--night2:#111720;
+  --gold:#d8c59a;--white:#fffdf8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Times New Roman",serif}
+.page{min-height:100vh;padding:28px 18px 50px;background:
+ radial-gradient(ellipse at 12% 8%,rgba(255,255,255,.7),transparent 32%),
+ linear-gradient(135deg,#f5f0e8,#e9e0d4)}
+.wrap{width:min(980px,100%);margin:auto}
+.back{display:inline-block;color:var(--wood-dark);text-decoration:none;font:600 13px Arial,sans-serif;letter-spacing:.04em;margin:0 0 20px}
+.back:hover{text-decoration:underline}
+header{text-align:center;margin-bottom:26px}
+.eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-dark)}
+h1{font-size:clamp(27px,5vw,43px);font-weight:normal;letter-spacing:.035em;margin:9px 0 7px}
+.subtitle{font:13px Arial,sans-serif;color:var(--muted);letter-spacing:.05em}
+.office-sign{display:inline-block;border:1px solid #b8a994;padding:8px 17px;margin-top:15px;background:#eee6d9;box-shadow:0 3px 0 rgba(90,70,50,.08)}
+.office-sign span{font:700 9px Arial,sans-serif;letter-spacing:.16em;color:#766655}
+.panel{background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:5px;box-shadow:0 9px 24px rgba(83,67,49,.07);padding:clamp(18px,4vw,30px);margin:18px 0}
+.panel h2{font-size:20px;font-weight:normal;margin:0 0 7px}
+.help{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:0 0 18px}
+.field-label{display:block;font:700 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#75685a;margin:0 0 12px}
+.options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.option{position:relative}
+.option input{position:absolute;opacity:0;pointer-events:none}
+.option label{display:block;height:100%;min-height:104px;border:1px solid var(--line);background:#f8f4ed;padding:15px 13px;cursor:pointer;transition:.18s}
+.option label:hover{border-color:var(--wood)}
+.option input:checked+label{border:2px solid var(--sage-dark);background:#edf0e8;padding:14px 12px;box-shadow:inset 0 0 0 2px rgba(127,139,124,.08)}
+.option strong{display:block;font:700 12px Arial,sans-serif;margin-bottom:7px;color:#5e554b}
+.option small{display:block;font:11px/1.45 Arial,sans-serif;color:var(--muted)}
+.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 14px}
+.check{display:flex;align-items:center;gap:9px;font:13px Arial,sans-serif;color:#5d554c;min-height:27px;cursor:pointer}
+.check input{accent-color:var(--sage-dark);width:15px;height:15px}
+textarea{width:100%;min-height:68px;resize:vertical;border:1px solid var(--line);background:#fbf8f2;padding:11px;font:13px Arial,sans-serif;color:var(--ink);border-radius:2px}
+.actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:22px}
+.sound{font:12px Arial,sans-serif;color:var(--muted);display:flex;align-items:center;gap:8px}
+.sound input{accent-color:var(--sage-dark)}
+button{border:0;cursor:pointer;font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;transition:.18s}
+.primary{background:var(--wood);color:#fffaf2;box-shadow:0 3px 0 var(--wood-dark)}
+.primary:hover{background:var(--wood-dark);transform:translateY(-1px)}
+.secondary{background:#e8e0d4;color:var(--wood-dark);border:1px solid #cbbda9}
+button:disabled{opacity:.45;cursor:not-allowed}
+.machine{background:linear-gradient(180deg,#e7ded0,#d9cbb9);border:1px solid #c5b49f;padding:18px;margin-top:20px;text-align:center}
+.machine-top{font:700 9px Arial,sans-serif;letter-spacing:.2em;color:#776957}
+.belt-scene{height:178px;position:relative;overflow:hidden;margin:12px auto 0;max-width:650px;background:linear-gradient(180deg,#303541 0%,#1b2029 72%,#131820 73%);border:7px solid #b6a58f;border-bottom-width:12px}
+.belt{position:absolute;bottom:16px;left:0;right:0;height:9px;background:repeating-linear-gradient(90deg,#827d77 0 18px,#514f4c 18px 24px);animation:beltMove .45s linear infinite paused}
+.rollers{position:absolute;bottom:0;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,#9e9385 0 22px,#756b60 22px 26px)}
+.blackhole{position:absolute;right:23px;top:27px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,#05070b 0 37%,#272c39 39% 43%,#0b0e16 58%,#4b4e59 61%,transparent 69%);box-shadow:0 0 18px rgba(0,0,0,.5)}
+.blackhole:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(220,213,195,.16)}
+.bag{position:absolute;z-index:2;left:15%;bottom:26px;width:62px;height:75px;background:linear-gradient(110deg,#292a2d,#08090b 60%,#343438);border-radius:8px 8px 13px 13px;box-shadow:inset 8px 0 10px rgba(255,255,255,.08),0 5px 9px #08090b;transform-origin:center bottom}
+.bag:before{content:"";position:absolute;left:15px;right:15px;top:-7px;height:14px;border:3px solid #111;border-bottom:0;border-radius:50% 50% 0 0}
+.bag:after{content:"";position:absolute;top:12px;left:9px;width:12px;height:40px;border-left:1px solid rgba(255,255,255,.13);transform:skew(-8deg)}
+.machine.processing .belt{animation-play-state:running}
+.machine.processing .bag{animation:travel 4.1s cubic-bezier(.55,.05,.8,.4) forwards}
+.machine.done .bag{opacity:0}
+@keyframes beltMove{to{background-position:42px 0}}
+@keyframes travel{
+  0%{left:15%;transform:scale(1);opacity:1}
+  64%{left:66%;transform:scale(.9);opacity:1}
+  83%{left:80%;transform:scale(.42);opacity:.8}
+  100%{left:84%;transform:scale(.02);opacity:0}
+}
+.machine-status{font:11px Arial,sans-serif;letter-spacing:.1em;color:#f0e7d9;margin-top:9px;min-height:14px}
+.receipt{display:none;background:#fffdf8;border:1px dashed #b7a995;padding:24px;max-width:560px;margin:24px auto 0;font-family:"Courier New",monospace;color:#4d4943;box-shadow:0 5px 15px rgba(60,50,40,.07)}
+.receipt.show{display:block}
+.receipt h3{text-align:center;font-size:15px;letter-spacing:.08em;margin:0 0 8px}
+.receipt .id{text-align:center;font-size:12px;margin-bottom:18px}
+.receipt p{font-size:12px;line-height:1.7;margin:5px 0}
+.receipt .rule{border-top:1px dashed #aaa;margin:14px 0}
+.receipt .thanks{text-align:center;font-size:10px;line-height:1.6;margin-top:18px}
+.receipt-actions{display:none;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
+.receipt-actions.show{display:flex}
+footer{text-align:center;font:10px Arial,sans-serif;letter-spacing:.15em;color:#918474;margin-top:28px}
+@media(max-width:650px){
+ .options{grid-template-columns:1fr}.option label{min-height:0;padding:13px}
+ .option input:checked+label{padding:12px}
+ .checks{grid-template-columns:repeat(2,1fr)}
+ .belt-scene{height:155px}.blackhole{width:86px;height:86px;right:13px;top:30px}
+ .bag{left:8%;width:54px;height:67px}
+ @keyframes travel{0%{left:8%;transform:scale(1);opacity:1}64%{left:60%;transform:scale(.9);opacity:1}83%{left:77%;transform:scale(.42);opacity:.8}100%{left:82%;transform:scale(.02);opacity:0}}
+}
+@media print{
+ body{background:white}.page{padding:0;background:white}.back,header,.panel,.machine,footer,.receipt-actions{display:none!important}
+ .receipt{display:block!important;box-shadow:none;border:1px dashed #777;margin:20px auto}
+}
+</style>
+</head>
+<body>
+<div class="page">
+<div class="wrap">
+<a class="back" href="a-little-queue.html">← A Little Queue</a>
+<header>
+  <div class="eyebrow">Intergalactic Public Services · Department 01</div>
+  <h1>Emotional Waste Management</h1>
+  <div class="subtitle">A little less to carry. No questions asked.</div>
+  <div class="office-sign"><span>OFFICIAL COLLECTION SERVICE · EST. SOMEWHERE</span></div>
+</header>
+
+<section class="panel">
+  <h2>What would you like collected?</h2>
+  <p class="help">Tick whatever applies. No explanation is required. You can leave this blank, too.</p>
+  <div class="checks" id="items">
+    <label class="check"><input type="checkbox" value="Worry"> Worry</label>
+    <label class="check"><input type="checkbox" value="Anxiety"> Anxiety</label>
+    <label class="check"><input type="checkbox" value="Anger"> Anger</label>
+    <label class="check"><input type="checkbox" value="Stress"> Stress</label>
+    <label class="check"><input type="checkbox" value="Frustration"> Frustration</label>
+    <label class="check"><input type="checkbox" value="Regret"> Regret</label>
+    <label class="check"><input type="checkbox" value="Overthinking"> Overthinking</label>
+    <label class="check"><input type="checkbox" value="Self-doubt"> Self-doubt</label>
+    <label class="check"><input type="checkbox" value="Too many things to do"> Too many things to do</label>
+    <label class="check"><input type="checkbox" value="Monday feelings"> Monday feelings</label>
+    <label class="check"><input type="checkbox" value="Miscellaneous"> Miscellaneous</label>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Choose your collection size</h2>
+  <p class="help">Please select the service that best matches today's load.</p>
+  <span class="field-label">Collection type</span>
+  <div class="options">
+    <div class="option">
+      <input type="radio" name="bag" id="standard" value="Standard Black Bag" checked>
+      <label for="standard"><strong>Standard Black Bag</strong><small>Daily amount · Standard collection</small></label>
+    </div>
+    <div class="option">
+      <input type="radio" name="bag" id="heavy" value="Heavy Duty Black Bag">
+      <label for="heavy"><strong>Heavy Duty Black Bag</strong><small>More than usual · Heavy collection</small></label>
+    </div>
+    <div class="option">
+      <input type="radio" name="bag" id="truck" value="Council Collection Truck">
+      <label for="truck"><strong>Council Collection Truck</strong><small>Overwhelming · Whole-universe amount</small></label>
+    </div>
+  </div>
+</section>
+
+<section class="panel">
+  <h2>Anything else?</h2>
+  <p class="help">Optional. A short note for the record, if you wish.</p>
+  <textarea id="note" maxlength="180" placeholder="No explanation needed..."></textarea>
+  <div class="actions">
+    <label class="sound"><input type="checkbox" id="soundToggle"> Sound effects</label>
+    <button class="primary" id="submitBtn" type="button">Seal my bag &amp; send it away</button>
+  </div>
+</section>
+
+<section class="machine" id="machine" aria-live="polite">
+  <div class="machine-top">COLLECTION &amp; DISPOSAL UNIT · PLEASE STAND CLEAR</div>
+  <div class="belt-scene">
+    <div class="blackhole"></div>
+    <div class="bag" id="bag"></div>
+    <div class="belt"></div><div class="rollers"></div>
+  </div>
+  <div class="machine-status" id="status">AWAITING COLLECTION</div>
+</section>
+
+<section class="receipt" id="receipt">
+  <h3>EMOTIONAL WASTE RECEIPT</h3>
+  <div class="id">EW-001</div>
+  <div class="rule"></div>
+  <p id="receiptItems">Items declared: 00</p>
+  <p id="receiptBag">Bag collection: Standard Black Bag</p>
+  <p>Processing destination: Unknown black hole</p>
+  <div class="rule"></div>
+  <p>Your bag has departed Earth.</p>
+  <p>Processing time: Unknown.</p>
+  <p>No refunds. No questions. No rush.</p>
+  <p id="receiptNote" style="display:none"></p>
+  <div class="thanks">THANK YOU FOR USING<br>INTERGALACTIC PUBLIC SERVICES</div>
+</section>
+<div class="receipt-actions" id="receiptActions">
+  <button class="secondary" id="printBtn" type="button">Print receipt</button>
+  <button class="secondary" id="downloadBtn" type="button">Download receipt</button>
+  <button class="secondary" id="resetBtn" type="button">New collection</button>
+</div>
+<footer>PLEASE TAKE A NUMBER AND MAKE YOURSELF AT HOME.</footer>
+</div>
+</div>
+<script>
+const machine=document.getElementById('machine');
+const statusText=document.getElementById('status');
+const receipt=document.getElementById('receipt');
+const receiptActions=document.getElementById('receiptActions');
+const soundToggle=document.getElementById('soundToggle');
+let audioCtx=null;
+function tone(freq,duration,type='sine',volume=.035){
+  if(!soundToggle.checked)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const osc=audioCtx.createOscillator(),gain=audioCtx.createGain();
+    osc.type=type;osc.frequency.value=freq;gain.gain.value=volume;
+    osc.connect(gain);gain.connect(audioCtx.destination);
+    osc.start();gain.gain.exponentialRampToValueAtTime(.001,audioCtx.currentTime+duration);
+    osc.stop(audioCtx.currentTime+duration);
+  }catch(e){}
+}
+function rustle(){
+  if(!soundToggle.checked)return;
+  try{
+    audioCtx=audioCtx||new (window.AudioContext||window.webkitAudioContext)();
+    const length=audioCtx.sampleRate*.16,buffer=audioCtx.createBuffer(1,length,audioCtx.sampleRate);
+    const data=buffer.getChannelData(0);
+    for(let i=0;i<length;i++)data[i]=(Math.random()*2-1)*Math.exp(-i/length*8);
+    const source=audioCtx.createBufferSource(),gain=audioCtx.createGain();
+    source.buffer=buffer;gain.gain.value=.12;source.connect(gain);gain.connect(audioCtx.destination);source.start();
+  }catch(e){}
+}
+document.getElementById('submitBtn').addEventListener('click',()=>{
+  if(machine.classList.contains('processing'))return;
+  const chosen=[...document.querySelectorAll('#items input:checked')].map(x=>x.value);
+  const bag=document.querySelector('input[name="bag"]:checked').value;
+  document.getElementById('receiptItems').textContent='Items declared: '+String(chosen.length).padStart(2,'0')+(chosen.length?' · '+chosen.join(', '):'');
+  document.getElementById('receiptBag').textContent='Bag collection: '+bag;
+  const note=document.getElementById('note').value.trim();
+  const noteLine=document.getElementById('receiptNote');
+  noteLine.style.display=note?'block':'none';
+  noteLine.textContent=note?'Note: '+note:'';
+  receipt.classList.remove('show');receiptActions.classList.remove('show');
+  machine.classList.remove('done');machine.classList.add('processing');
+  statusText.textContent='SEALING BAG · COLLECTION IN PROGRESS';
+  tone(180,.16,'square',.025);setTimeout(rustle,180);setTimeout(()=>tone(240,.22,'triangle',.025),450);
+  setTimeout(()=>{statusText.textContent='CONVEYOR IN MOTION';tone(110,.45,'sawtooth',.018)},800);
+  setTimeout(()=>{statusText.textContent='DISPOSAL IN PROGRESS'},2300);
+  setTimeout(()=>{
+    machine.classList.remove('processing');machine.classList.add('done');
+    statusText.textContent='COLLECTION COMPLETE · THANK YOU';
+    tone(660,.28,'sine',.04);setTimeout(()=>tone(880,.4,'sine',.035),170);
+    receipt.classList.add('show');receiptActions.classList.add('show');
+    receipt.scrollIntoView({behavior:'smooth',block:'center'});
+  },4200);
+});
+document.getElementById('printBtn').addEventListener('click',()=>window.print());
+document.getElementById('downloadBtn').addEventListener('click',()=>{
+  const text=[
+    'EMOTIONAL WASTE RECEIPT','EW-001','',
+    document.getElementById('receiptItems').textContent,
+    document.getElementById('receiptBag').textContent,
+    'Processing destination: Unknown black hole','',
+    'Your bag has departed Earth.','Processing time: Unknown.',
+    'No refunds. No questions. No rush.',
+    document.getElementById('receiptNote').textContent,'',
+    'THANK YOU FOR USING INTERGALACTIC PUBLIC SERVICES'
+  ].filter(Boolean).join('\n');
+  const blob=new Blob([text],{type:'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');
+  a.href=url;a.download='emotional-waste-receipt.txt';a.click();URL.revokeObjectURL(url);
+});
+document.getElementById('resetBtn').addEventListener('click',()=>{
+  document.querySelectorAll('#items input').forEach(x=>x.checked=false);
+  document.getElementById('standard').checked=true;
+  document.getElementById('note').value='';
+  receipt.classList.remove('show');receiptActions.classList.remove('show');
+  machine.classList.remove('done','processing');statusText.textContent='AWAITING COLLECTION';
+  document.getElementById('submitBtn').scrollIntoView({behavior:'smooth',block:'center'});
+});
+</script>
+</body>
+</html>
