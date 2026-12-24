@@ -348,7 +348,8 @@ document.getElementById('submitBtn').addEventListener('click',()=>{
   machine.classList.remove('done');machine.classList.add('processing');
   statusText.textContent='SEALING BAG · COLLECTION IN PROGRESS';
   tone(180,.16,'square',.025);setTimeout(rustle,180);setTimeout(()=>tone(240,.22,'triangle',.025),450);
-  setTimeout(()=>{statusText.textContent='CONVEYOR IN MOTION';tone(110,.45,'sawtooth',.018)},800);
+setTimeout(()=>{statusText.textContent='CONVEYOR IN MOTION';beltSound(3.4)},800);
+  
   setTimeout(()=>{statusText.textContent='DISPOSAL IN PROGRESS'},2300);
   setTimeout(()=>{
     machine.classList.remove('processing');machine.classList.add('done');
