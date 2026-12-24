@@ -231,6 +231,87 @@ const receipt=document.getElementById('receipt');
 const receiptActions=document.getElementById('receiptActions');
 const soundToggle=document.getElementById('soundToggle');
 let audioCtx=null;
+
+
+/* ===== 3. 傳送帶聲音：馬達 + 滾軸「得得」聲 + 愈近黑洞愈大嘅吸力聲 ===== */
+let noiseBuf = null, soundUnlocked = false;
+function unlockAudio() {
+  try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+  if (soundUnlocked) return; soundUnlocked = true;
+  try {
+    const n = 800, b = new Uint8Array(44 + n), v = new DataView(b.buffer);
+    const w = (o, t) => { for (let i = 0; i < t.length; i++) v.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); v.setUint32(4, 36 + n, true); w(8, 'WAVEfmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+    v.setUint32(24, 8000, true); v.setUint32(28, 8000, true); v.setUint16(32, 1, true); v.setUint16(34, 8, true); w(36, 'data'); v.setUint32(40, n, true);
+    b.fill(128, 44);
+    new Audio(URL.createObjectURL(new Blob([b], { type: 'audio/wav' }))).play().catch(() => {});
+  } catch (e) {}
+}
+soundToggle.addEventListener('change', () => { if (soundToggle.checked) { unlockAudio(); getCtx(); } });
+ 
+function getCtx() {
+  audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+function getNoise(c) {
+  if (!noiseBuf) {
+    const n = c.sampleRate; noiseBuf = c.createBuffer(1, n, n);
+    const d = noiseBuf.getChannelData(0); for (let i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
+  }
+  return noiseBuf;
+}
+function noiseNode(c, type, freq, q, gainValue, out) {
+  const s = c.createBufferSource(); s.buffer = getNoise(c); s.loop = true;
+  const f = c.createBiquadFilter(); f.type = type; f.frequency.value = freq; f.Q.value = q;
+  const g = c.createGain(); g.gain.value = gainValue;
+  s.connect(f); f.connect(g); g.connect(out);
+  return { s, f, g };
+}
+function beltClack(c, out, when) {
+  const s = c.createBufferSource(); s.buffer = getNoise(c);
+  const f = c.createBiquadFilter(); f.type = 'bandpass'; f.frequency.value = 700 + Math.random() * 500; f.Q.value = 1.4;
+  const g = c.createGain();
+  g.gain.setValueAtTime(0.0001, when); g.gain.exponentialRampToValueAtTime(0.12, when + 0.004); g.gain.exponentialRampToValueAtTime(0.0001, when + 0.05);
+  s.connect(f); f.connect(g); g.connect(out); s.start(when, Math.random() * 0.5); s.stop(when + 0.06);
+  const o = c.createOscillator(), og = c.createGain();
+  o.frequency.setValueAtTime(95, when); o.frequency.exponentialRampToValueAtTime(60, when + 0.05);
+  og.gain.setValueAtTime(0.0001, when); og.gain.exponentialRampToValueAtTime(0.06, when + 0.004); og.gain.exponentialRampToValueAtTime(0.0001, when + 0.06);
+  o.connect(og); og.connect(out); o.start(when); o.stop(when + 0.07);
+}
+function beltSound(dur) {
+  if (!soundToggle.checked) return;
+  try {
+    const c = getCtx(), t = c.currentTime, end = t + dur;
+    const out = c.createGain();
+    out.gain.setValueAtTime(0.0001, t); out.gain.linearRampToValueAtTime(1.7, t + 0.5);
+    out.gain.setValueAtTime(1.7, end - 0.4); out.gain.linearRampToValueAtTime(0.0001, end + 0.3);
+    out.connect(c.destination);
+ 
+    // 馬達：起動時音調慢慢升，之後穩定
+    const motor = c.createOscillator(), mf = c.createBiquadFilter(), mg = c.createGain();
+    motor.type = 'sawtooth'; motor.frequency.setValueAtTime(34, t); motor.frequency.exponentialRampToValueAtTime(58, t + 0.9);
+    mf.type = 'lowpass'; mf.frequency.value = 220; mg.gain.value = 0.05;
+    motor.connect(mf); mf.connect(mg); mg.connect(out); motor.start(t); motor.stop(end + 0.4);
+ 
+    // 皮帶滾動嘅低沉隆隆聲
+    const rumble = noiseNode(c, 'lowpass', 160, 0.7, 0.22, out); rumble.s.start(t); rumble.s.stop(end + 0.4);
+ 
+    // 皮帶接口經過滾軸：得、得、得
+    for (let x = 0.15; x < dur - 0.2; x += 0.11 + Math.random() * 0.025) beltClack(c, out, t + x);
+ 
+    // 近黑洞：吸力聲愈來愈大，最後「咚」一聲沉落去
+    const suc = noiseNode(c, 'bandpass', 250, 1.2, 0.0001, out);
+    suc.f.frequency.setValueAtTime(250, end - 2); suc.f.frequency.exponentialRampToValueAtTime(2200, end - 0.3);
+    suc.g.gain.setValueAtTime(0.0001, end - 2); suc.g.gain.exponentialRampToValueAtTime(0.2, end - 0.4); suc.g.gain.exponentialRampToValueAtTime(0.0001, end);
+    suc.s.start(end - 2); suc.s.stop(end + 0.1);
+    const th = c.createOscillator(), tg = c.createGain();
+    th.frequency.setValueAtTime(120, end - 0.35); th.frequency.exponentialRampToValueAtTime(38, end + 0.1);
+    tg.gain.setValueAtTime(0.0001, end - 0.35); tg.gain.exponentialRampToValueAtTime(0.25, end - 0.3); tg.gain.exponentialRampToValueAtTime(0.0001, end + 0.15);
+    th.connect(tg); tg.connect(out); th.start(end - 0.35); th.stop(end + 0.2);
+  } catch (e) {}
+}
+  
 function tone(freq,duration,type='sine',volume=.035){
   if(!soundToggle.checked)return;
   try{
