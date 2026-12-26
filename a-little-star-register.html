@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3a4358">
+<title>A Little Star Register 小小星星登記處 — A Little Queue</title>
+<style>
+:root{--cream:#f5f0e7;--paper:#f3ecdf;--ink:#55483e;--soft:#a19487;--wood:#9a7659;--gold:#f0d891;--night:#2c3447;--night2:#3f485f}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:#f2eee8;font-family:Georgia,"Noto Serif TC",serif;line-height:1.6;background:radial-gradient(ellipse at 50% 15%,#aeb9ca 0%,#8995aa 40%,#68758d 76%,#566177 100%);background-attachment:fixed}
+.zh{font-family:"PingFang HK","Noto Sans TC","Microsoft JhengHei",sans-serif}
+.page{width:min(100% - 24px,720px);margin:0 auto;padding:16px 0 34px}
+.back{display:inline-block;padding:7px 15px;border:1px solid rgba(245,241,235,.48);border-radius:22px;background:rgba(230,235,243,.14);color:#f5f1eb;text-decoration:none;font-size:12px}
+header{text-align:center;padding:20px 8px 14px}
+.eyebrow{margin:0 0 6px;font-size:10px;letter-spacing:3px;text-transform:uppercase;color:#e6e3df}
+h1{margin:0;font-size:clamp(24px,5vw,34px);font-weight:normal;letter-spacing:3px;color:#fff8ee}
+.sub{margin:5px 0 0;font-size:14px;color:#f0e8df}
+.tag{margin:9px 0 0;font:12px Arial,sans-serif;color:#e7e6e7}
+
+/* ===== 星空 ===== */
+.sky{position:relative;height:330px;overflow:hidden;border-radius:26px;border:1px solid rgba(255,255,255,.25);background:linear-gradient(180deg,#232b3d 0%,#2f384f 55%,#3f485f 100%);box-shadow:0 14px 34px rgba(30,36,52,.32)}
+.neb{position:absolute;border-radius:50%;filter:blur(26px);opacity:.5;animation:drift 26s ease-in-out infinite alternate}
+.neb.a{left:-10%;top:6%;width:60%;height:55%;background:radial-gradient(circle,rgba(176,160,196,.55),transparent 70%)}
+.neb.b{right:-12%;top:22%;width:62%;height:55%;background:radial-gradient(circle,rgba(200,170,172,.4),transparent 70%);animation-delay:-9s}
+.neb.c{left:25%;top:-10%;width:55%;height:45%;background:radial-gradient(circle,rgba(150,176,200,.4),transparent 70%);animation-delay:-16s}
+@keyframes drift{to{transform:translate(18px,10px) scale(1.06)}}
+.tw{position:absolute;border-radius:50%;background:#f6e9c2;animation:tw var(--d,3s) ease-in-out var(--dl,0s) infinite}
+@keyframes tw{0%,100%{opacity:.25}50%{opacity:1}}
+.hills{position:absolute;left:0;right:0;bottom:0;height:54px;background:#1f2636;clip-path:polygon(0 60%,10% 44%,24% 56%,38% 36%,52% 52%,66% 34%,80% 50%,92% 38%,100% 52%,100% 100%,0 100%)}
+.hills.back{height:72px;background:#283147;opacity:.9;clip-path:polygon(0 70%,14% 48%,30% 64%,46% 42%,62% 60%,78% 40%,92% 58%,100% 46%,100% 100%,0 100%)}
+.mark{position:absolute;width:30px;height:30px;margin:-15px 0 0 -15px;border:1px dashed rgba(240,216,145,.8);border-radius:50%;opacity:0;transition:opacity .5s,left .25s,top .25s;pointer-events:none}
+.mark.on{opacity:1;animation:mk 2s ease-in-out infinite}
+@keyframes mk{50%{transform:scale(1.25);opacity:.5}}
+.mystar{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;opacity:0;pointer-events:none;filter:drop-shadow(0 0 7px rgba(240,216,145,.85))}
+.mystar svg{display:block;width:100%;height:100%;overflow:visible}
+.mystar.settled{opacity:1;animation:glow 3.6s ease-in-out infinite}
+@keyframes glow{50%{filter:drop-shadow(0 0 14px rgba(240,216,145,1))}}
+.coord{position:absolute;top:50%;transform:translateY(-50%);width:max-content;max-width:170px;padding:5px 9px;border-radius:9px;background:rgba(24,30,44,.72);border:1px solid rgba(240,216,145,.35);color:#f4e6bd;font:10px/1.45 Arial,sans-serif;letter-spacing:.4px;opacity:0;transition:opacity 1.2s ease .5s}
+.coord.r{left:50px}.coord.l{right:50px;text-align:right}
+.mystar.settled .coord{opacity:1}
+.coord b{display:block;font-weight:normal;font-size:8px;letter-spacing:1.4px;color:#cdbf94}
+.spark{position:absolute;width:4px;height:4px;margin:-2px;border-radius:50%;background:#f6e3a6;box-shadow:0 0 6px 2px rgba(240,216,145,.7);animation:sp 1.2s ease-out forwards;pointer-events:none}
+@keyframes sp{to{opacity:0;transform:scale(.2) translateY(14px)}}
+
+/* ===== 儀式面板 ===== */
+.ritual,.cardwrap{margin-top:16px;padding:18px 16px 18px;border:1px solid #d9ccb8;border-radius:22px;background:linear-gradient(145deg,#f4ecde,#eadfcd);color:var(--ink);box-shadow:0 8px 0 rgba(60,50,45,.12),inset 0 0 0 3px rgba(255,255,255,.35)}
+.dots{display:flex;justify-content:center;gap:8px;margin:0 0 14px}
+.dots i{width:9px;height:9px;border-radius:50%;background:#d8cbb6;transition:background .3s,transform .3s}
+.dots i.on{background:#9a7659;transform:scale(1.25)}.dots i.done{background:#c4a77f}
+.step[hidden]{display:none}
+.step h2{margin:0 0 3px;font-size:19px;font-weight:normal;letter-spacing:1px}
+.step h2 small{font-size:12px;color:var(--soft);letter-spacing:.5px;margin-left:6px}
+.step p.help{margin:0 0 12px;font:12px/1.6 Arial,sans-serif;color:#8d7f70}
+input[type=text],textarea{width:100%;padding:11px 12px;border:1px solid #cdbda4;border-radius:12px;background:#fffaf2;color:var(--ink);font:15px Georgia,"Noto Serif TC",serif}
+textarea{min-height:76px;resize:vertical}
+.counter{margin-top:4px;text-align:right;font:10px Arial,sans-serif;color:var(--soft)}
+.symbols{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sym{padding:12px 4px 9px;border:1px solid #d3c5ac;border-radius:16px;background:#fffaf2;color:var(--ink);font:inherit;font-size:13px;cursor:pointer;transition:transform .15s}
+.sym svg{display:block;width:42px;height:42px;margin:0 auto 4px}
+.sym .zh{display:block;color:var(--soft);font-size:11px}
+.sym:hover{transform:translateY(-2px)}.sym[aria-pressed="true"]{border:2px solid #9a7659;background:#f6efe0;padding:11px 3px 8px}
+.found{margin-top:12px;padding:12px;border:1px dashed #c5b496;border-radius:12px;background:#faf4e8;font:13px/1.8 Arial,sans-serif;text-align:center;min-height:86px}
+.found .num{font:700 18px/1.3 "Courier New",monospace;letter-spacing:2px;color:#7a5e44}
+.found small{display:block;font-size:10px;color:#8d7f70;letter-spacing:.3px}
+.row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:16px}
+.btn{padding:10px 22px;border:1px solid #c4b194;border-radius:22px;background:#fffdf8;color:var(--ink);font:inherit;font-size:14px;box-shadow:0 3px 0 #d6c6b1;cursor:pointer}
+.btn:hover:not(:disabled){background:#f3eadc}.btn:disabled{opacity:.45;cursor:default}
+.btn.go{background:#9a7659;border-color:#7d5d44;color:#fff8ee;box-shadow:0 3px 0 #7d5d44}
+.btn .zh{margin-left:4px;color:inherit;opacity:.75}
+.btn:focus-visible,.sym:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid #7d5d44;outline-offset:2px}
+.cardwrap[hidden]{display:none}
+.cardwrap canvas{display:block;width:100%;max-width:420px;height:auto;margin:0 auto;border-radius:6px;box-shadow:0 10px 24px rgba(50,40,30,.3)}
+.note{max-width:560px;margin:18px auto 0;text-align:center;font:11px/1.7 Arial,sans-serif;color:#e5e4e6}
+.note span{display:block;opacity:.85}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="page">
+  <a class="back" href="a-little-queue.html">← A Little Queue</a>
+  <header>
+    <p class="eyebrow">Intergalactic Public Services · Department 02</p>
+    <h1>A Little Star Register</h1>
+    <div class="sub zh">小小星星登記處</div>
+    <p class="tag">A small place in the sky, kept for someone who matters.<span class="zh"> 喺大大個宇宙入面，為重要嘅人或事留一個位置。</span></p>
+  </header>
+
+  <section class="sky" id="sky" aria-label="A quiet night sky">
+    <div class="neb a"></div><div class="neb b"></div><div class="neb c"></div>
+    <div id="twinkles"></div>
+    <div class="hills back"></div><div class="hills"></div>
+    <div class="mark" id="mark"></div>
+    <div class="mystar" id="myStar"><span id="starIcon"></span><div class="coord r" id="coord"></div></div>
+  </section>
+
+  <section class="ritual" id="ritual" aria-label="Star ritual">
+    <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+
+    <div class="step" data-step="1">
+      <h2>1 · Who or what? <small class="zh">寫低佢嘅名</small></h2>
+      <p class="help">A name or a short title: a person, a pet, a memory, a wish. <span class="zh">一個名字或者簡短稱呼：一個人、一隻寵物、一段回憶、一個願望。</span></p>
+      <input type="text" id="name" maxlength="24" placeholder="e.g. Mochi / Grandma / Summer 2019" autocomplete="off">
+      <div class="counter"><span id="nameCount">0</span> / 24</div>
+    </div>
+
+    <div class="step" data-step="2" hidden>
+      <h2>2 · Choose a symbol <small class="zh">揀一個符號</small></h2>
+      <p class="help">How should this little star look? <span class="zh">呢粒小星想係咩模樣？</span></p>
+      <div class="symbols" id="symbols"></div>
+    </div>
+
+    <div class="step" data-step="3" hidden>
+      <h2>3 · A little message <small class="zh">一句細細聲嘅說話</small></h2>
+      <p class="help">One line, or leave it blank. <span class="zh">寫一句，亦可以留白。</span></p>
+      <textarea id="msg" maxlength="80" placeholder="Optional…"></textarea>
+      <div class="counter"><span id="msgCount">0</span> / 80</div>
+    </div>
+
+    <div class="step" data-step="4" hidden>
+      <h2>4 · Find a little space <small class="zh">搵一個小位置</small></h2>
+      <p class="help">We'll look for a quiet spot in the Little Sky. <span class="zh">幫你喺小小星空搵一個安靜嘅位置。</span></p>
+      <div class="found" id="found">Not found yet. 仲未搵。</div>
+      <div class="row" style="margin-top:12px"><button class="btn go" type="button" id="findBtn">Find a little space <span class="zh">搵位置</span></button></div>
+    </div>
+
+    <div class="step" data-step="5" hidden>
+      <h2>5 · Send your little star <small class="zh">送星星上天</small></h2>
+      <p class="help">It will rise slowly and stay at its coordinates. <span class="zh">佢會慢慢升上夜空，停喺自己嘅座標。</span></p>
+      <div class="row"><button class="btn go" type="button" id="sendBtn">Send your little star <span class="zh">送出</span></button></div>
+    </div>
+
+    <div class="row" id="nav"><button class="btn" type="button" id="backBtn">Back <span class="zh">返回</span></button><button class="btn go" type="button" id="nextBtn">Next <span class="zh">下一步</span></button></div>
+  </section>
+
+  <section class="cardwrap" id="cardWrap" hidden>
+    <canvas id="card" width="900" height="1200" aria-label="Your star card"></canvas>
+    <div class="row">
+      <button class="btn go" type="button" id="dlBtn">Download card <span class="zh">下載</span></button>
+      <button class="btn" type="button" id="shareBtn">Share <span class="zh">分享</span></button>
+      <button class="btn" type="button" id="linkBtn">Copy link <span class="zh">複製連結</span></button>
+    </div>
+    <div class="row" style="margin-top:10px"><button class="btn" type="button" id="againBtn">Register another <span class="zh">再登記一粒</span></button></div>
+    <p class="note" style="color:#8d7f70;margin-top:12px">The link carries your card inside the address itself, so anyone who has the link can see it. Nothing is stored on a server.<span class="zh">連結已經包含卡嘅內容，有連結嘅人都睇到。我哋冇將你嘅內容儲存喺伺服器。</span></p>
+  </section>
+
+  <p class="note">Virtual Coordinates belong to the Little Sky only. They are not real positions in space, and no real star is named, sold or owned here.<span class="zh">呢啲係「小小星空」嘅虛擬座標，唔係真正嘅天文位置；呢度亦冇命名、出售或者擁有任何真正嘅星體。</span></p>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var $ = function (id) { return document.getElementById(id); };
+  var SYMS = {
+    star:    { en: "Star",    zh: "星星", color: "#f0d891" },
+    flower:  { en: "Flower",  zh: "花",   color: "#e6bdb6" },
+    crystal: { en: "Crystal", zh: "水晶", color: "#bccfe3" }
+  };
+
+  /* ===== 符號（網頁用 SVG，卡片用 canvas） ===== */
+  function symbolSVG(type) {
+    var c = SYMS[type].color;
+    if (type === "star") return '<svg viewBox="0 0 100 100"><path d="M50 8L61 38L93 39L68 59L77 90L50 72L23 90L32 59L7 39L39 38Z" fill="' + c + '" stroke="#fff3cf" stroke-width="4" stroke-linejoin="round"/></svg>';
+    if (type === "flower") {
+      var p = ""; for (var i = 0; i < 5; i++) p += '<ellipse cx="50" cy="27" rx="13" ry="20" transform="rotate(' + i * 72 + ' 50 50)" fill="' + c + '" stroke="#fbe9e4" stroke-width="2.5"/>';
+      return '<svg viewBox="0 0 100 100">' + p + '<circle cx="50" cy="50" r="10" fill="#f0d891" stroke="#fff3cf" stroke-width="2.5"/></svg>';
+    }
+    return '<svg viewBox="0 0 100 100"><path d="M50 7L82 30V66L50 93L18 66V30Z" fill="' + c + '" stroke="#f1f6fb" stroke-width="3.5" stroke-linejoin="round"/><path d="M50 7L50 93M18 30L82 30M18 66L82 66M50 7L30 30L50 66L70 30Z" fill="none" stroke="#ffffff" stroke-opacity=".75" stroke-width="2"/></svg>';
+  }
+  function drawSymbol(ctx, type, x, y, size) {
+    var r = size / 2; ctx.save(); ctx.translate(x, y); ctx.lineJoin = "round";
+    ctx.shadowColor = "rgba(240,216,145,.9)"; ctx.shadowBlur = size * 0.35;
+    if (type === "star") {
+      ctx.beginPath(); for (var i = 0; i < 10; i++) { var a = -Math.PI / 2 + i * Math.PI / 5, rr = i % 2 ? r * 0.46 : r; ctx.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); }
+      ctx.closePath(); ctx.fillStyle = SYMS.star.color; ctx.fill(); ctx.lineWidth = size * 0.04; ctx.strokeStyle = "#fff3cf"; ctx.stroke();
+    } else if (type === "flower") {
+      for (var k = 0; k < 5; k++) { ctx.save(); ctx.rotate(k * 2 * Math.PI / 5); ctx.beginPath(); ctx.ellipse(0, -r * 0.5, r * 0.26, r * 0.4, 0, 0, 7); ctx.fillStyle = SYMS.flower.color; ctx.fill(); ctx.lineWidth = size * 0.025; ctx.strokeStyle = "#fbe9e4"; ctx.stroke(); ctx.restore(); }
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.2, 0, 7); ctx.fillStyle = "#f0d891"; ctx.fill(); ctx.strokeStyle = "#fff3cf"; ctx.stroke();
+    } else {
+      ctx.beginPath(); [[0, -1], [.64, -.54], [.64, .32], [0, .86], [-.64, .32], [-.64, -.54]].forEach(function (p) { ctx.lineTo(p[0] * r, p[1] * r); });
+      ctx.closePath(); ctx.fillStyle = SYMS.crystal.color; ctx.fill(); ctx.lineWidth = size * 0.035; ctx.strokeStyle = "#f1f6fb"; ctx.stroke();
+      ctx.shadowBlur = 0; ctx.strokeStyle = "rgba(255,255,255,.75)"; ctx.lineWidth = size * 0.02; ctx.beginPath(); ctx.moveTo(0, -r); ctx.lineTo(0, r * 0.86); ctx.moveTo(-.64 * r, -.54 * r); ctx.lineTo(.64 * r, -.54 * r); ctx.moveTo(-.64 * r, .32 * r); ctx.lineTo(.64 * r, .32 * r); ctx.stroke();
+    }
+    ctx.restore();
+  }
+
+  /* ===== 登記編號 → 固定座標（同一個編號永遠係同一個位置） ===== */
+  function seedFrom(str) { var h = 2166136261; for (var i = 0; i < str.length; i++) { h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  function rng(a) { return function () { a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  function coords(reg) {
+    var r = rng(seedFrom(reg)), x = r() * 360, y = r() * 100 - 50;
+    return {
+      x: x, y: y,
+      text: x.toFixed(2) + "° / " + (y >= 0 ? "+" : "−") + Math.abs(y).toFixed(2) + "°",
+      sector: "ABCDEFGHIJKL".charAt(Math.floor(x / 30)) + String(Math.floor((y + 50) / 10) + 1).padStart(2, "0"),
+      left: 10 + x / 360 * 80, top: 14 + (y + 50) / 100 * 44          /* 星空畫面入面嘅位置（%） */
+    };
+  }
+
+  /* ===== 星空底 ===== */
+  var sky = $("sky"), tws = $("twinkles");
+  for (var i = 0; i < 90; i++) {
+    var d = document.createElement("i"), s = Math.random() < 0.15 ? 3 : Math.random() < 0.5 ? 2 : 1.4;
+    d.className = "tw"; d.style.cssText = "left:" + (Math.random() * 100).toFixed(1) + "%;top:" + (Math.random() * 72).toFixed(1) + "%;width:" + s + "px;height:" + s + "px;--d:" + (2 + Math.random() * 4).toFixed(1) + "s;--dl:-" + (Math.random() * 5).toFixed(1) + "s";
+    tws.appendChild(d);
+  }
+
+  /* ===== 狀態與步驟 ===== */
+  var state = { n: "", s: "", m: "", r: "", d: "" }, step = 1, found = false, sent = false;
+  var steps = [].slice.call(document.querySelectorAll(".step")), dots = $("dots").children;
+  var nameEl = $("name"), msgEl = $("msg"), nextBtn = $("nextBtn"), backBtn = $("backBtn"), nav = $("nav");
+
+  var symBox = $("symbols");
+  Object.keys(SYMS).forEach(function (k) {
+    var b = document.createElement("button"); b.type = "button"; b.className = "sym"; b.dataset.k = k; b.setAttribute("aria-pressed", "false");
+    b.innerHTML = symbolSVG(k) + SYMS[k].en + '<span class="zh">' + SYMS[k].zh + "</span>";
+    b.addEventListener("click", function () { state.s = k; [].forEach.call(symBox.children, function (x) { x.setAttribute("aria-pressed", String(x === b)); }); update(); });
+    symBox.appendChild(b);
+  });
+
+  nameEl.addEventListener("input", function () { state.n = nameEl.value.trim(); $("nameCount").textContent = nameEl.value.length; update(); });
+  msgEl.addEventListener("input", function () { state.m = msgEl.value.trim(); $("msgCount").textContent = msgEl.value.length; });
+
+  function update() {
+    steps.forEach(function (el) { el.hidden = +el.dataset.step !== step; });
+    [].forEach.call(dots, function (d, i) { d.className = i + 1 === step ? "on" : i + 1 < step ? "done" : ""; });
+    backBtn.style.visibility = step > 1 && step < 6 ? "visible" : "hidden";
+    nextBtn.style.display = step === 5 ? "none" : "";
+    nextBtn.disabled = (step === 1 && !state.n) || (step === 2 && !state.s) || (step === 4 && !found);
+    if (step === 4 && found) nextBtn.innerHTML = 'Next <span class="zh">下一步</span>';
+  }
+  nextBtn.addEventListener("click", function () { if (step < 5) { step++; if (step === 5) $("mark").classList.add("on"); update(); } });
+  backBtn.addEventListener("click", function () { if (step > 1) { step--; if (step < 4) { $("mark").classList.remove("on"); } update(); } });
+
+  /* 4 · 搵位置：虛擬標記喺星空慢慢飄，然後停低 */
+  $("findBtn").addEventListener("click", function () {
+    var btn = this; btn.disabled = true; found = false; nextBtn.disabled = true;
+    state.r = "LS-" + String(Math.floor(Math.random() * 900000) + 100000);
+    var c = coords(state.r), mark = $("mark"), f = $("found"), t0 = Date.now();
+    mark.classList.add("on"); f.innerHTML = "Looking for a quiet spot… 搵緊安靜嘅位置…";
+    var wander = setInterval(function () { mark.style.left = (10 + Math.random() * 80) + "%"; mark.style.top = (14 + Math.random() * 44) + "%"; }, 260);
+    setTimeout(function () {
+      clearInterval(wander); mark.style.left = c.left + "%"; mark.style.top = c.top + "%";
+      f.innerHTML = '<small>Registration No. 登記編號</small><div class="num">' + state.r + '</div><small>Virtual Coordinates 虛擬座標</small>' + c.text + " · Sector " + c.sector +
+        '<small>Little Sky Grid · not a real astronomical position</small>';
+      found = true; btn.disabled = false; btn.innerHTML = 'Find another <span class="zh">再搵</span>'; update();
+    }, 1700);
+  });
+
+  /* 5 · 送星星：由夜空底部升上去，停喺座標，旁邊浮現座標 */
+  var star = $("myStar"), reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function place(reg, animate) {
+    var c = coords(reg.r);
+    $("starIcon").innerHTML = symbolSVG(reg.s);
+    $("coord").className = "coord " + (c.left > 58 ? "l" : "r");
+    $("coord").innerHTML = "<b>VIRTUAL COORDINATES</b>" + c.text + "<br>Sector " + c.sector + " · " + reg.r;
+    star.classList.remove("settled"); star.style.left = c.left + "%"; star.style.top = c.top + "%"; $("mark").classList.remove("on");
+    if (!animate || reduce || !star.animate) { star.style.opacity = ""; star.classList.add("settled"); return Promise.resolve(); }
+    var W = sky.clientWidth, H = sky.clientHeight, dx = W * 0.5 - W * c.left / 100, dy = H * 0.95 - H * c.top / 100;
+    var anim = star.animate([
+      { opacity: 0, transform: "translate(" + dx + "px," + dy + "px) scale(.35)" },
+      { opacity: 1, transform: "translate(" + dx * 0.55 + "px," + (dy * 0.5 - 14) + "px) scale(.8)", offset: .45 },
+      { opacity: 1, transform: "translate(0,0) scale(1)" }
+    ], { duration: 3600, easing: "cubic-bezier(.3,.1,.25,1)", fill: "forwards" });
+    var trail = setInterval(function () {
+      var a = star.getBoundingClientRect(), b = sky.getBoundingClientRect(), sp = document.createElement("i");
+      sp.className = "spark"; sp.style.left = (a.left + a.width / 2 - b.left) + "px"; sp.style.top = (a.top + a.height / 2 - b.top) + "px"; sky.appendChild(sp);
+      setTimeout(function () { sp.remove(); }, 1300);
+    }, 110);
+    return anim.finished.then(function () { clearInterval(trail); star.getAnimations().forEach(function (x) { x.cancel(); }); star.style.opacity = ""; star.classList.add("settled"); });
+  }
+  $("sendBtn").addEventListener("click", function () {
+    if (sent) return; sent = true; this.disabled = true;
+    state.d = new Date().toISOString().slice(0, 10);
+    var reg = { n: state.n, s: state.s, m: state.m, r: state.r, d: state.d };
+    place(reg, true).then(function () { setTimeout(function () { showCard(reg); }, 900); });
+  });
+
+  /* ===== 6 · 星星卡 ===== */
+  function wrap(ctx, text, maxW) {
+    var words = text.split(/(\s+)/), lines = [], cur = "";
+    var chars = /[\u3000-\u9fff\uff00-\uffef]/.test(text) && !/\s/.test(text) ? text.split("") : words;
+    chars.forEach(function (w) { var t = cur + w; if (ctx.measureText(t).width > maxW && cur) { lines.push(cur.trim()); cur = w; } else cur = t; });
+    if (cur.trim()) lines.push(cur.trim()); return lines;
+  }
+  function drawCard(reg) {
+    var cv = $("card"), ctx = cv.getContext("2d"), W = 900, H = 1200, c = coords(reg.r), R = rng(seedFrom(reg.r + "sky"));
+    ctx.clearRect(0, 0, W, H);
+    var g = ctx.createLinearGradient(0, 0, W, H); g.addColorStop(0, "#f6efe2"); g.addColorStop(1, "#eadfcb"); ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var r2 = rng(seedFrom(reg.r + "paper")); ctx.fillStyle = "rgba(150,125,95,.07)"; for (var i = 0; i < 900; i++) ctx.fillRect(r2() * W, r2() * H, 2, 2);
+    ctx.strokeStyle = "#9a7659"; ctx.lineWidth = 14; ctx.strokeRect(22, 22, W - 44, H - 44); ctx.lineWidth = 2; ctx.strokeStyle = "#c4a77f"; ctx.strokeRect(46, 46, W - 92, H - 92);
+    ctx.textAlign = "center"; ctx.fillStyle = "#6f5a47"; ctx.font = "26px Georgia,serif";
+    if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "6px"; ctx.fillText("A LITTLE STAR REGISTER", W / 2, 112); if (ctx.letterSpacing !== undefined) ctx.letterSpacing = "0px";
+    ctx.font = "22px 'PingFang HK','Noto Sans TC','Microsoft JhengHei',sans-serif"; ctx.fillStyle = "#9b8a77"; ctx.fillText("小小星星登記處", W / 2, 150);
+    var X = 90, Y = 190, SW = 720, SH = 460, sg = ctx.createLinearGradient(0, Y, 0, Y + SH); sg.addColorStop(0, "#232b3d"); sg.addColorStop(1, "#3f485f");
+    ctx.save(); ctx.beginPath(); ctx.roundRect ? ctx.roundRect(X, Y, SW, SH, 26) : ctx.rect(X, Y, SW, SH); ctx.clip(); ctx.fillStyle = sg; ctx.fillRect(X, Y, SW, SH);
+    [[X + 140, Y + 120, "rgba(176,160,196,.45)"], [X + 580, Y + 220, "rgba(200,170,172,.35)"]].forEach(function (n) { var rg = ctx.createRadialGradient(n[0], n[1], 0, n[0], n[1], 230); rg.addColorStop(0, n[2]); rg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = rg; ctx.fillRect(X, Y, SW, SH); });
+    for (var j = 0; j < 110; j++) { ctx.fillStyle = "rgba(246,233,194," + (0.35 + R() * 0.6).toFixed(2) + ")"; ctx.beginPath(); ctx.arc(X + R() * SW, Y + R() * SH * 0.9, R() < 0.12 ? 2.6 : 1.4, 0, 7); ctx.fill(); }
+    ctx.fillStyle = "#1f2636"; ctx.beginPath(); ctx.moveTo(X, Y + SH); ctx.lineTo(X, Y + SH - 50); [[.1, 74], [.24, 56], [.38, 84], [.52, 60], [.66, 88], [.8, 64], [.92, 80], [1, 62]].forEach(function (p) { ctx.lineTo(X + SW * p[0], Y + SH - p[1] + 20); }); ctx.lineTo(X + SW, Y + SH); ctx.fill();
+    var sx = X + SW * (c.left - 10) / 80 * 0.84 + SW * 0.08, sy = Y + SH * (c.top - 14) / 44 * 0.62 + SH * 0.12;
+    drawSymbol(ctx, reg.s, sx, sy, 62);
+    ctx.font = "17px Arial,sans-serif"; ctx.fillStyle = "#f4e6bd"; ctx.textAlign = sx > X + SW * 0.6 ? "right" : "left"; var lx = sx + (sx > X + SW * 0.6 ? -48 : 48);
+    ctx.fillText(c.text, lx, sy - 4); ctx.font = "13px Arial,sans-serif"; ctx.fillStyle = "#cdbf94"; ctx.fillText("Sector " + c.sector, lx, sy + 18);
+    ctx.restore(); ctx.textAlign = "center";
+
+    var name = reg.n, fs = 64; ctx.fillStyle = "#4a3d33"; do { ctx.font = fs + "px Georgia,'PingFang HK','Noto Serif TC',serif"; fs -= 2; } while (ctx.measureText(name).width > 700 && fs > 24);
+    ctx.fillText(name, W / 2, 760);
+    ctx.font = "24px Georgia,serif"; ctx.fillStyle = "#8d7a67"; ctx.fillText(SYMS[reg.s].en + "  ·  " + SYMS[reg.s].zh, W / 2, 806);
+    if (reg.m) { ctx.font = "italic 28px Georgia,'PingFang HK','Noto Serif TC',serif"; ctx.fillStyle = "#6f5a47"; wrap(ctx, reg.m, 640).slice(0, 4).forEach(function (l, k) { ctx.fillText(l, W / 2, 870 + k * 42); }); }
+    ctx.strokeStyle = "#c4a77f"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(190, 1000); ctx.lineTo(710, 1000); ctx.stroke();
+    ctx.font = "bold 26px 'Courier New',monospace"; ctx.fillStyle = "#6f5a47"; ctx.fillText(reg.r, W / 2, 1044);
+    ctx.font = "17px Arial,sans-serif"; ctx.fillStyle = "#8d7a67";
+    ctx.fillText("VIRTUAL COORDINATES  " + c.text + "  ·  SECTOR " + c.sector, W / 2, 1078);
+    var dt = new Date(reg.d + "T12:00:00"); ctx.fillText("Registered " + dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), W / 2, 1106);
+    ctx.font = "13px Arial,sans-serif"; ctx.fillStyle = "#a6968a"; ctx.fillText("A place in the Little Sky. Not a real astronomical position. No real star is named, sold or owned.", W / 2, 1146);
+  }
+  function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
+  function dec(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
+  function link(reg) { return location.href.split("#")[0] + "#c=" + enc(reg); }
+
+  var current = null;
+  function showCard(reg) {
+    current = reg; drawCard(reg); $("ritual").hidden = true; $("cardWrap").hidden = false;
+    try { history.replaceState(null, "", "#c=" + enc(reg)); } catch (e) {}
+    $("cardWrap").scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "nearest" });
+  }
+  function fileName() { return "little-star-" + current.r + ".png"; }
+  $("dlBtn").addEventListener("click", function () {
+    $("card").toBlob(function (b) { var a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = fileName(); document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(a.href); }, 1500); }, "image/png");
+  });
+  function copyLink() {
+    var l = link(current), done = function () { $("linkBtn").innerHTML = 'Copied! <span class="zh">已複製</span>'; setTimeout(function () { $("linkBtn").innerHTML = 'Copy link <span class="zh">複製連結</span>'; }, 1800); };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(l).then(done, function () { window.prompt("Copy this link:", l); }); else window.prompt("Copy this link:", l);
+  }
+  $("linkBtn").addEventListener("click", copyLink);
+  $("shareBtn").addEventListener("click", function () {
+    $("card").toBlob(function (b) {
+      var file = new File([b], fileName(), { type: "image/png" });
+      if (navigator.canShare && navigator.canShare({ files: [file] })) navigator.share({ files: [file], title: "A little star for " + current.n, text: "A little star, kept in the Little Sky." }).catch(function () {});
+      else if (navigator.share) navigator.share({ title: "A little star for " + current.n, url: link(current) }).catch(function () {});
+      else copyLink();
+    }, "image/png");
+  });
+  $("againBtn").addEventListener("click", function () { history.replaceState(null, "", location.pathname + location.search); location.reload(); });
+
+  /* ===== 用連結重開：同一個編號，座標唔變 ===== */
+  var m = /#c=([\w-]+)/.exec(location.hash);
+  if (m) { try { var reg = dec(m[1]); if (reg && reg.r && SYMS[reg.s]) { place(reg, false); showCard(reg); } } catch (e) {} }
+  update();
+})();
+</script>
+</body>
+</html>
