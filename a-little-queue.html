@@ -219,12 +219,22 @@ h1{font-size:clamp(27px,5vw,39px);font-weight:normal;letter-spacing:4px;margin:0
 .service-intro h2{font-size:20px;font-weight:normal;letter-spacing:1.5px;margin:0;color:#fff8ee}
 .service-intro p{font:11px/1.6 Arial,sans-serif;color:#e5e4e6;margin:8px 0 0}
 .services{display:grid;grid-template-columns:1fr 1fr;gap:15px;padding:8px 0 0}
+
 .service-card{
-  min-height:160px;padding:20px 17px 17px;border-radius:17px;
-  border:1px solid rgba(255,255,255,.25);text-align:center;
+  min-height:160px;
+  padding:20px 17px 17px;
+  border-radius:17px;
+  border:1px solid rgba(255,255,255,.25);
+  text-align:center;
+  text-decoration:none;
   box-shadow:0 7px 0 rgba(65,57,58,.1);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
 }
+  
 .service-card.waste{background:linear-gradient(155deg,rgba(82,88,103,.88),rgba(54,62,78,.9));color:#f3ece2}
 .service-card.star{background:linear-gradient(155deg,rgba(219,222,215,.94),rgba(188,199,190,.94));color:#536157}
 .service-icon{font-size:32px;line-height:1}
