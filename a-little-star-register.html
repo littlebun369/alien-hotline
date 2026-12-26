@@ -312,7 +312,7 @@ textarea{min-height:76px;resize:vertical}
     ctx.font = "17px Arial,sans-serif"; ctx.fillStyle = "#8d7a67";
     ctx.fillText("VIRTUAL COORDINATES  " + c.text + "  ·  SECTOR " + c.sector, W / 2, 1078);
     var dt = new Date(reg.d + "T12:00:00"); ctx.fillText("Registered " + dt.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" }), W / 2, 1106);
-    ctx.font = "13px Arial,sans-serif"; ctx.fillStyle = "#a6968a"; ctx.fillText("A place in the Little Sky. Not a real astronomical position. No real star is named, sold or owned.", W / 2, 1146);
+    ctx.font = "13px Arial,sans-serif"; ctx.fillStyle = "#a6968a"; ctx.fillText("Little Sky Grid · A personal constellation of memories.  The coordinates point to a real region of the sky..", W / 2, 1146);
   }
   function enc(o) { return btoa(unescape(encodeURIComponent(JSON.stringify(o)))).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, ""); }
   function dec(s) { s = s.replace(/-/g, "+").replace(/_/g, "/"); while (s.length % 4) s += "="; return JSON.parse(decodeURIComponent(escape(atob(s)))); }
