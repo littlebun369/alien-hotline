@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Witch's Hearth · A Quiet Botanical Observatory</title>
+
+<style>
+:root{
+  --cream:#eee8dc;
+  --wall:#d8d3c5;
+  --sage:#9ba99a;
+  --sage-dark:#657568;
+  --mauve:#b6a6aa;
+  --wood:#897565;
+  --ink:#514d48;
+  --gold:#d6b982;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  min-height:100vh;
+  color:var(--ink);
+  background:#c9c2b5;
+  font-family:Georgia,"Times New Roman",serif;
+}
+
+.page{
+  max-width:1050px;
+  margin:auto;
+  padding:24px 18px 40px;
+}
+
+.back{
+  display:inline-flex;
+  align-items:center;
+  padding:9px 18px;
+  border:1px solid rgba(83,78,69,.35);
+  border-radius:30px;
+  color:var(--ink);
+  text-decoration:none;
+  font:11px Arial,sans-serif;
+  letter-spacing:1px;
+  background:rgba(255,255,255,.25);
+}
+
+header{
+  text-align:center;
+  padding:25px 10px 22px;
+}
+
+.eyebrow{
+  font:10px Arial,sans-serif;
+  letter-spacing:3px;
+  color:#77776d;
+}
+
+h1{
+  margin:12px 0 7px;
+  font-size:clamp(27px,5vw,39px);
+  font-weight:normal;
+  letter-spacing:2px;
+}
+
+.subtitle{
+  font-size:13px;
+  color:#777268;
+  font-style:italic;
+}
+
+/* ROOM */
+
+.room{
+  position:relative;
+  min-height:590px;
+  overflow:hidden;
+  border:8px solid #b5aa99;
+  border-radius:5px;
+  background:
+    linear-gradient(
+      to bottom,
+      #d9d4c7 0%,
+      #d9d4c7 73%,
+      #a58f7b 73%,
+      #a58f7b 100%
+    );
+  box-shadow:0 16px 35px rgba(65,53,43,.18);
+}
+
+/* warm candle atmosphere */
+
+.room:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 58%,
+      rgba(239,205,139,.22),
+      transparent 55%),
+    radial-gradient(ellipse at 15% 35%,
+      rgba(237,197,132,.2),
+      transparent 35%);
+}
+
+.room-title{
+  position:absolute;
+  top:22px;
+  left:0;
+  right:0;
+  text-align:center;
+  font-size:12px;
+  letter-spacing:3px;
+  color:#77766b;
+}
+
+/* decorative shelf */
+
+.shelf{
+  position:absolute;
+  top:105px;
+  left:8%;
+  right:8%;
+  height:8px;
+  background:#927e6d;
+  border-radius:3px;
+  box-shadow:0 5px 7px rgba(70,55,42,.13);
+}
+
+.shelf-items{
+  position:absolute;
+  top:55px;
+  left:10%;
+  right:10%;
+  display:flex;
+  justify-content:space-around;
+  align-items:end;
+  height:50px;
+}
+
+.shelf-item{
+  text-align:center;
+  font-size:29px;
+  filter:saturate(.65);
+}
+
+.shelf-item small{
+  display:block;
+  margin-top:3px;
+  font:9px Arial,sans-serif;
+  letter-spacing:1px;
+  color:#706d63;
+}
+
+/* fixed room decorations */
+
+.decor{
+  position:absolute;
+  text-align:center;
+  color:#655f55;
+}
+
+.decor-icon{
+  display:block;
+  font-size:37px;
+  filter:saturate(.65);
+}
+
+.decor-label{
+  display:block;
+  margin-top:5px;
+  font:9px Arial,sans-serif;
+  letter-spacing:1px;
+  color:#6f6b61;
+}
+
+.flowers{left:5%;top:190px}
+.broom{right:6%;top:180px}
+.book{left:9%;bottom:60px}
+.stool{right:10%;bottom:58px}
+
+.candle{
+  position:absolute;
+  width:15px;
+  height:38px;
+  bottom:105px;
+  left:47%;
+  background:#e8ddc5;
+  border-radius:3px 3px 2px 2px;
+  box-shadow:0 0 25px rgba(239,191,105,.6);
+}
+
+.candle:before{
+  content:"";
+  position:absolute;
+  width:9px;
+  height:15px;
+  left:3px;
+  top:-15px;
+  background:#e4b66e;
+  border-radius:50% 50% 45% 45%;
+  box-shadow:0 0 18px #e6b76c;
+}
+
+.candle-label{
+  position:absolute;
+  left:calc(47% - 12px);
+  bottom:85px;
+  font:8px Arial,sans-serif;
+  letter-spacing:1px;
+  color:#756d5e;
+}
+
+/* TOKEN AREA */
+
+.tokens{
+  position:absolute;
+  left:50%;
+  bottom:38px;
+  transform:translateX(-50%);
+  width:72%;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+  align-items:end;
+}
+
+.token{
+  min-height:185px;
+  padding:15px 8px 13px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  text-decoration:none;
+  color:#514f48;
+  border:1px solid rgba(255,255,255,.55);
+  border-radius:13px;
+  background:rgba(239,234,222,.72);
+  box-shadow:0 7px 15px rgba(70,55,42,.12);
+  transition:transform .2s ease,background .2s ease;
+}
+
+.token:hover{
+  transform:translateY(-5px);
+  background:rgba(248,243,231,.92);
+}
+
+.token-icon{
+  display:block;
+  font-size:49px;
+  line-height:1.3;
+  margin-bottom:12px;
+  filter:saturate(.7);
+}
+
+.token-name{
+  font-size:12px;
+  letter-spacing:1.2px;
+}
+
+.token-sub{
+  margin-top:6px;
+  font:9px Arial,sans-serif;
+  color:#82796d;
+  letter-spacing:.5px;
+}
+
+.token-hint{
+  margin-top:10px;
+  font:8px Arial,sans-serif;
+  letter-spacing:1.5px;
+  color:#8b806f;
+}
+
+/* footer */
+
+.footer{
+  text-align:center;
+  padding:22px 10px 0;
+  color:#625e56;
+  font:10px/1.8 Arial,sans-serif;
+  letter-spacing:1px;
+}
+
+.footer .small{
+  font-size:9px;
+  letter-spacing:.5px;
+  opacity:.8;
+}
+
+/* mobile */
+
+@media(max-width:600px){
+  .page{padding:15px 10px 30px}
+
+  .room{
+    min-height:650px;
+    border-width:5px;
+  }
+
+  .room-title{
+    top:18px;
+    font-size:10px;
+    letter-spacing:2px;
+  }
+
+  .shelf{
+    top:100px;
+    left:5%;
+    right:5%;
+  }
+
+  .shelf-items{
+    top:55px;
+    left:5%;
+    right:5%;
+  }
+
+  .shelf-item{font-size:24px}
+  .shelf-item small{font-size:7px}
+
+  .flowers{left:3%;top:175px}
+  .broom{right:3%;top:175px}
+  .decor-icon{font-size:30px}
+  .decor-label{font-size:8px}
+
+  .book{left:4%;bottom:35px}
+  .stool{right:4%;bottom:35px}
+
+  .tokens{
+    width:88%;
+    bottom:115px;
+    gap:7px;
+  }
+
+  .token{
+    min-height:155px;
+    padding:10px 4px;
+  }
+
+  .token-icon{font-size:37px}
+  .token-name{font-size:10px;letter-spacing:.5px}
+  .token-sub{font-size:8px}
+  .token-hint{font-size:7px}
+
+  .candle{bottom:80px;left:48%}
+  .candle-label{left:calc(48% - 12px);bottom:62px}
+}
+</style>
+</head>
+
+<body>
+<div class="page">
+
+<a class="back" href="index.html">← Interstellar</a>
+
+<header>
+  <div class="eyebrow">A LITTLE CORNER · WITCH'S HEARTH</div>
+  <h1>Witch's Hearth</h1>
+  <div class="subtitle">
+    A quiet place for herbs, stars and little rituals.
+  </div>
+</header>
+
+<main class="room">
+
+  <div class="room-title">
+    THE BOTANICAL OBSERVATORY
+  </div>
+
+  <!-- Fixed shelf decorations -->
+  <div class="shelf"></div>
+
+  <div class="shelf-items">
+    <div class="shelf-item">
+      📚
+      <small>OLD BOOKS</small>
+    </div>
+    <div class="shelf-item">
+      🕯️
+      <small>CANDLE</small>
+    </div>
+    <div class="shelf-item">
+      🌿
+      <small>HERBS</small>
+    </div>
+    <div class="shelf-item">
+      🔮
+      <small>CRYSTAL</small>
+    </div>
+    <div class="shelf-item">
+      🪻
+      <small>BOTANICALS</small>
+    </div>
+  </div>
+
+  <!-- Fixed decorations -->
+  <div class="decor flowers">
+    <span class="decor-icon">💐</span>
+    <span class="decor-label">DRIED FLOWERS</span>
+  </div>
+
+  <div class="decor broom">
+    <span class="decor-icon">🧹</span>
+    <span class="decor-label">THE OLD BROOM</span>
+  </div>
+
+  <div class="decor book">
+    <span class="decor-icon">📖</span>
+    <span class="decor-label">ANCIENT BOOK</span>
+  </div>
+
+  <div class="decor stool">
+    <span class="decor-icon">🪑</span>
+    <span class="decor-label">WOODEN STOOL</span>
+  </div>
+
+  <div class="candle"></div>
+  <div class="candle-label">CANDLELIGHT</div>
+
+  <!-- Three replaceable token entrances -->
+  <div class="tokens">
+
+    <a class="token cauldron" href="#"
+       aria-label="Enter Cauldron">
+      <span class="token-icon">🫕</span>
+      <span class="token-name">CAULDRON</span>
+      <span class="token-sub">The brewing corner</span>
+      <span class="token-hint">ENTER →</span>
+    </a>
+
+    <a class="token herbal-jar" href="#"
+       aria-label="Enter Herbal Glass Jar">
+      <span class="token-icon">🫙</span>
+      <span class="token-name">HERBAL GLASS JAR</span>
+      <span class="token-sub">A little herbal cabinet</span>
+      <span class="token-hint">ENTER →</span>
+    </a>
+
+    <a class="token solar-system" href="#"
+       aria-label="Enter Solar System Model">
+      <span class="token-icon">🪐</span>
+      <span class="token-name">SOLAR SYSTEM</span>
+      <span class="token-sub">A miniature universe</span>
+      <span class="token-hint">ENTER →</span>
+    </a>
+
+  </div>
+</main>
+
+<div class="footer">
+  WITCH'S HEARTH · EST. SOMEWHERE
+  <div class="small">
+    A little room for curious things and quiet rituals.
+  </div>
+</div>
+
+</div>
+</body>
+</html>
