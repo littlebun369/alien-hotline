@@ -1,0 +1,489 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seaside Cottage | 東堤小築</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: #111a20;
+  color: #e5dfd4;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 24px 12px;
+}
+
+.cottage-page {
+  width: min(100%, 1000px);
+  text-align: center;
+}
+
+.scene {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 50% 45%, #66747a 0%, #39464b 48%, #202c31 100%);
+  border: 12px solid #30251f;
+  box-shadow: 0 0 35px #000a;
+}
+
+/* 木牆 */
+.wall {
+  position: absolute;
+  inset: 0 0 24%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      transparent 0 69px,
+      #171d20 70px,
+      #171d20 73px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      #665044 0 145px,
+      #49382f 146px,
+      #49382f 150px
+    );
+}
+
+.wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #0005, transparent 35%, #0003);
+}
+
+/* 地板 */
+.floor {
+  position: absolute;
+  bottom: 0;
+  height: 25%;
+  width: 100%;
+  background:
+    repeating-linear-gradient(
+      0deg,
+      #302820 0 5px,
+      #584436 6px 52px
+    );
+  border-top: 12px solid #241d19;
+}
+
+/* 窗戶 */
+.window {
+  position: absolute;
+  left: 9%;
+  top: 10%;
+  width: 31%;
+  height: 43%;
+  border: 13px solid #29221e;
+  background:
+    radial-gradient(ellipse at 70% 70%, #526a78, transparent 45%),
+    linear-gradient(#172d3d, #52616a);
+  box-shadow: 0 0 20px #7893a044;
+}
+
+.window::before,
+.window::after {
+  content: "";
+  position: absolute;
+  background: #30251f;
+}
+
+.window::before {
+  width: 9px;
+  height: 100%;
+  left: 50%;
+}
+
+.window::after {
+  height: 9px;
+  width: 100%;
+  top: 50%;
+}
+
+/* 窗外月光 */
+.moon {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: #d9d5c2;
+  top: 15%;
+  right: 16%;
+  box-shadow: 0 0 25px #d9d5c277;
+}
+
+/* 窗簾 */
+.curtain {
+  position: absolute;
+  top: 7%;
+  width: 18%;
+  height: 49%;
+  z-index: 3;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #301c27 0 13px,
+      #623744 14px 28px,
+      #472632 29px 40px
+    );
+  box-shadow: inset -12px 0 15px #170f18aa,
+              5px 8px 15px #0007;
+}
+
+.curtain.left {
+  left: 5%;
+  clip-path: polygon(0 0,100% 0,88% 100%,10% 100%);
+  transform-origin: top center;
+  animation: curtainMove 5s ease-in-out infinite alternate;
+}
+
+.curtain.right {
+  left: 29%;
+  clip-path: polygon(0 0,100% 0,90% 100%,14% 100%);
+  transform-origin: top center;
+  animation: curtainMove 6s ease-in-out infinite alternate-reverse;
+}
+
+@keyframes curtainMove {
+  from { transform: skewY(-1deg); }
+  to { transform: skewY(1deg); }
+}
+
+/* 電視櫃 */
+.tv-table {
+  position: absolute;
+  left: 43%;
+  top: 61%;
+  width: 35%;
+  height: 12%;
+  background: linear-gradient(#654a39, #30231d);
+  border: 5px solid #251b17;
+  box-shadow: 0 8px 12px #0008;
+}
+
+.tv-table::before,
+.tv-table::after {
+  content: "";
+  position: absolute;
+  bottom: -45px;
+  width: 12px;
+  height: 45px;
+  background: #251b17;
+}
+
+.tv-table::before { left: 12%; }
+.tv-table::after { right: 12%; }
+
+/* 舊電視 */
+.tv {
+  position: absolute;
+  z-index: 5;
+  left: 48%;
+  top: 34%;
+  width: 25%;
+  height: 29%;
+  border-radius: 18px 18px 12px 12px;
+  background: linear-gradient(145deg, #4d4a43, #191b1a 75%);
+  border: 7px solid #171817;
+  box-shadow: 0 0 18px #000b, inset 0 0 12px #aaa2;
+  padding: 5%;
+}
+
+.tv-screen {
+  position: relative;
+  width: 100%;
+  height: 78%;
+  overflow: hidden;
+  border-radius: 45% / 12%;
+  border: 5px solid #111;
+  background:
+    repeating-radial-gradient(circle, #b6c0c0 0 1px, #4e5b60 2px 3px);
+  animation: snow 0.18s steps(3) infinite;
+}
+
+.tv-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    0deg,
+    transparent 0 3px,
+    #ffffff22 4px,
+    transparent 5px
+  );
+}
+
+@keyframes snow {
+  0% { filter: contrast(1); }
+  50% { filter: contrast(1.8) brightness(1.3); }
+  100% { filter: contrast(1.2); }
+}
+
+.tv-knobs {
+  position: absolute;
+  right: 5%;
+  bottom: 8%;
+  display: flex;
+  gap: 5px;
+}
+
+.tv-knobs span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #aaa18a;
+  border: 2px solid #292724;
+}
+
+/* 乾井 */
+.well {
+  position: absolute;
+  z-index: 4;
+  left: 8%;
+  bottom: 16%;
+  width: 23%;
+  height: 24%;
+}
+
+.well-top {
+  position: absolute;
+  left: 5%;
+  top: 0;
+  width: 90%;
+  height: 30%;
+  border-radius: 50%;
+  background: #77736a;
+  border: 9px solid #343633;
+  box-shadow: inset 0 0 15px #111;
+}
+
+.well-body {
+  position: absolute;
+  top: 12%;
+  left: 12%;
+  width: 76%;
+  height: 75%;
+  background: repeating-linear-gradient(
+    0deg,
+    #625e55 0 17px,
+    #383a37 18px 21px
+  );
+  border-left: 8px solid #33342f;
+  border-right: 8px solid #33342f;
+}
+
+.well-hole {
+  position: absolute;
+  top: 6%;
+  left: 19%;
+  width: 62%;
+  height: 20%;
+  border-radius: 50%;
+  background: #10191d;
+}
+
+/* 警告牌 */
+.warning {
+  position: absolute;
+  z-index: 4;
+  right: 7%;
+  top: 12%;
+  width: 16%;
+  padding: 12px 5px;
+  background: #c2b28d;
+  color: #382d25;
+  border: 5px solid #40342b;
+  transform: rotate(3deg);
+  box-shadow: 3px 5px 8px #0008;
+  font-family: Arial, sans-serif;
+}
+
+.warning strong {
+  display: block;
+  font-size: clamp(18px, 3vw, 30px);
+}
+
+.warning small {
+  font-size: clamp(7px, 1.1vw, 11px);
+  letter-spacing: 1px;
+}
+
+/* 石仔 */
+.pebbles {
+  position: absolute;
+  z-index: 4;
+  bottom: 5%;
+  left: 37%;
+  display: flex;
+  gap: 9px;
+  align-items: end;
+}
+
+.pebbles span {
+  display: block;
+  width: 23px;
+  height: 13px;
+  border-radius: 50%;
+  background: #777b75;
+  box-shadow: inset -4px -3px 4px #3338;
+}
+
+.pebbles span:nth-child(2) {
+  width: 30px;
+  height: 17px;
+  background: #a09b89;
+}
+
+/* 發光藍色青蛙 */
+.frog {
+  position: absolute;
+  z-index: 6;
+  right: 13%;
+  bottom: 12%;
+  width: 54px;
+  height: 35px;
+  border-radius: 55% 55% 40% 40%;
+  background: #8bd9dc;
+  box-shadow: 0 0 12px #62dbe4,
+              0 0 28px #62dbe488;
+  animation: frogGlow 2.5s ease-in-out infinite alternate;
+}
+
+.frog::before,
+.frog::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 15px;
+  height: 15px;
+  border-radius: 50%;
+  background: #a5eeee;
+  box-shadow: 0 0 8px #8ce8e8;
+}
+
+.frog::before { left: 5px; }
+.frog::after { right: 5px; }
+
+@keyframes frogGlow {
+  from { opacity: .65; filter: brightness(.8); }
+  to { opacity: 1; filter: brightness(1.4); }
+}
+
+/* 燈光及氣氛 */
+.scene::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 55% 45%, transparent 35%, #0008 100%);
+}
+
+.caption {
+  margin: 20px 0 8px;
+  letter-spacing: 4px;
+  font-size: clamp(18px, 3vw, 26px);
+}
+
+.subtitle {
+  color: #9caeb0;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.back {
+  display: inline-block;
+  margin-top: 24px;
+  color: #b9c4c0;
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 2px;
+}
+
+.back:hover {
+  color: #fff;
+}
+
+@media (max-width: 600px) {
+  .scene {
+    border-width: 6px;
+  }
+  .tv {
+    border-width: 4px;
+  }
+  .well {
+    transform: scale(.8);
+    transform-origin: bottom left;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<main class="cottage-page">
+
+  <div class="scene">
+
+    <div class="wall"></div>
+    <div class="floor"></div>
+
+    <div class="window">
+      <div class="moon"></div>
+    </div>
+
+    <div class="curtain left"></div>
+    <div class="curtain right"></div>
+
+    <div class="warning">
+      <strong>18+</strong>
+      <small>ENTER AT YOUR OWN RISK</small>
+    </div>
+
+    <div class="well">
+      <div class="well-body"></div>
+      <div class="well-hole"></div>
+      <div class="well-top"></div>
+    </div>
+
+    <div class="tv-table"></div>
+
+    <div class="tv" title="Old television">
+      <div class="tv-screen"></div>
+      <div class="tv-knobs">
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+
+    <div class="pebbles">
+      <span></span>
+      <span></span>
+      <span></span>
+    </div>
+
+    <div class="frog"></div>
+
+  </div>
+
+  <div class="caption">東堤小築</div>
+  <div class="subtitle">SEASIDE COTTAGE · A LITTLE HORROR</div>
+
+  <a class="back" href="index.html">← BACK TO INTERSTELLAR</a>
+
+</main>
+
+</body>
+</html>
