@@ -509,12 +509,75 @@ body {
   <a class="back" href="index.html">← BACK TO INTERSTELLAR</a>
 
 </main>
+
 <script>
 const tvButton = document.getElementById("tvButton");
 
+let audioContext;
+let noiseSource;
+let noiseGain;
+let playing = false;
+
+function startTVNoise() {
+  audioContext = new (window.AudioContext || window.webkitAudioContext)();
+
+  const bufferSize = audioContext.sampleRate * 2;
+  const buffer = audioContext.createBuffer(
+    1,
+    bufferSize,
+    audioContext.sampleRate
+  );
+
+  const data = buffer.getChannelData(0);
+
+  for (let i = 0; i < bufferSize; i++) {
+    data[i] = (Math.random() * 2 - 1) * 0.7;
+  }
+
+  noiseSource = audioContext.createBufferSource();
+  noiseSource.buffer = buffer;
+  noiseSource.loop = true;
+
+  const filter = audioContext.createBiquadFilter();
+  filter.type = "bandpass";
+  filter.frequency.value = 1800;
+  filter.Q.value = 0.7;
+
+  noiseGain = audioContext.createGain();
+  noiseGain.gain.value = 0.025;
+
+  noiseSource.connect(filter);
+  filter.connect(noiseGain);
+  noiseGain.connect(audioContext.destination);
+
+  noiseSource.start();
+}
+
+function stopTVNoise() {
+  if (noiseSource) {
+    noiseSource.stop();
+    noiseSource.disconnect();
+    noiseSource = null;
+  }
+
+  if (audioContext) {
+    audioContext.close();
+    audioContext = null;
+  }
+}
+
 tvButton.addEventListener("click", () => {
-  tvButton.classList.toggle("active");
+  if (!playing) {
+    startTVNoise();
+    playing = true;
+    tvButton.classList.add("active");
+  } else {
+    stopTVNoise();
+    playing = false;
+    tvButton.classList.remove("active");
+  }
 });
 </script>
+
 </body>
 </html>
