@@ -44,22 +44,28 @@ header p{margin:6px 0 0;color:#e1e3e8;font-size:12px}
 .sec{margin:0 0 14px}.sec h3{margin:0 0 4px;font-size:12px;font-weight:normal;letter-spacing:2px;color:#f4dfa8;text-transform:uppercase}
 .sec h3 .zh{margin-left:6px;letter-spacing:1px}
 .sec p{margin:0;font-size:14px}.sec p.zh{margin-top:2px;color:#dfe2e8;font-size:13.5px}
-.candle-box{position:absolute;right:18px;top:16px;width:50px;text-align:center}
-.candle{position:relative;width:26px;height:64px;margin:0 auto}
-.wax{position:absolute;left:0;right:0;bottom:0;height:44px;border-radius:4px 4px 3px 3px;background:linear-gradient(90deg,rgba(0,0,0,.18),var(--c) 30%,var(--c) 70%,rgba(0,0,0,.2))}
-.wick{position:absolute;left:50%;bottom:44px;width:2px;height:7px;margin-left:-1px;background:#4a3f38}
-.flame{position:absolute;left:50%;bottom:50px;width:11px;height:19px;margin-left:-5.5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#fff7d6,#ffd37a 55%,#f2a65a);box-shadow:0 0 16px 5px rgba(255,200,110,.5);transform-origin:50% 100%;animation:fk 1.3s ease-in-out infinite alternate}
+.candle-box{position:absolute;right:16px;top:14px;width:58px;text-align:center}
+.candle{position:relative;width:46px;height:46px;margin:0 auto}
+.wax{position:absolute;left:5px;right:5px;bottom:12px;height:10px;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(255,244,214,.95),var(--c) 62%);box-shadow:inset 0 -2px 3px rgba(0,0,0,.16),0 0 14px 2px rgba(255,205,120,.3)}
+.cup{position:absolute;left:3px;right:3px;bottom:0;height:17px;background:linear-gradient(90deg,#9d9a94,#ebe9e4 30%,#d3d0c9 62%,#a4a19a);clip-path:polygon(0 0,100% 0,88% 100%,12% 100%)}
+.cup::after{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:rgba(255,255,255,.75)}
+.wick{position:absolute;left:50%;bottom:19px;width:2px;height:6px;margin-left:-1px;background:#4a3f38;border-radius:1px}
+.flame{position:absolute;left:50%;bottom:23px;width:10px;height:18px;margin-left:-5px;border-radius:50% 50% 50% 50%/62% 62% 38% 38%;background:radial-gradient(circle at 50% 72%,#fff7d6,#ffd37a 55%,#f2a65a);box-shadow:0 0 16px 6px rgba(255,200,110,.5);transform-origin:50% 100%;animation:fk 1.3s ease-in-out infinite alternate}
 @keyframes fk{from{transform:scale(1,1) rotate(-2deg)}to{transform:scale(.92,1.1) rotate(2deg)}}
 .candle-box small{display:block;margin-top:4px;font-size:10px;line-height:1.3;color:#dfe2e8}
+.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.petal{position:absolute;left:0;top:0;width:var(--s,22px);height:var(--s,22px);opacity:0;will-change:transform,opacity}
+.petal svg{display:block;width:100%;height:100%}
 .note{max-width:520px;margin:18px auto 34px;padding:0 16px;text-align:center;font-size:11px;color:#e1e3e8}.note span{display:block}
 @media(max-width:420px){.pl{width:68px}.orb{width:52px;height:52px}.guide{margin:24px 12px 0;padding:18px 14px 20px}.guide h2{font-size:19px}}
 @media(prefers-reduced-motion:reduce){.orb,.flame{animation:none}}
 </style>
 </head>
 <body>
+<div class="petals" id="petals" aria-hidden="true"></div>
 <div class="top"><a class="back" href="witch-hearth.html">
   ← Return to Witch's Hearth
-</a>
+</a></div>
 <header>
   <h1>Witch's Hearth</h1>
   <div class="sub zh">女巫爐邊</div>
@@ -108,6 +114,33 @@ header p{margin:6px 0 0;color:#e1e3e8;font-size:12px}
       h: ["Gold, bright yellow, orange; sunflower, calendula, St John's wort, bay leaf.", "金色、亮黃色、橘色；向日葵、金盞花、聖約翰草、月桂葉。"] }
   ];
 
+  /* 撳星球：飄落花瓣（玫瑰花瓣或藍鈴花） */
+  var PET = {
+    rose: function (c1, c2) { return '<svg viewBox="0 0 24 24"><path d="M12 2C19 4 23 11 17.500 19C14 23.500 8 22.500 6.500 18C3 11.500 6 4 12 2Z" fill="' + c1 + '"/><path d="M12 5C16 7 18 11 15.500 17" fill="none" stroke="' + c2 + '" stroke-width="1.400" stroke-linecap="round" opacity=".85"/></svg>'; },
+    bluebell: function (c1, c2) { return '<svg viewBox="0 0 24 24"><path d="M12 3C8.500 3 8 6.500 8 9.500C8 13.500 6 15 4.500 18.500C7 19.500 9 18 12 20.500C15 18 17 19.500 19.500 18.500C18 15 16 13.500 16 9.500C16 6.500 15.500 3 12 3Z" fill="' + c1 + '"/><path d="M9.800 8Q9.500 13 7.500 17.500M14.200 8Q14.500 13 16.500 17.500M12 4V19" fill="none" stroke="' + c2 + '" stroke-width=".9" opacity=".65"/></svg>'; }
+  };
+  var FLOWER = {
+    moon: ["bluebell", "#b8b4de", "#8f8bc0"], mars: ["rose", "#c9736a", "#e6a69d"], mercury: ["rose", "#efd98a", "#f6e8b5"],
+    jupiter: ["bluebell", "#8c92c9", "#6b72ad"], venus: ["rose", "#e8a9b8", "#f4cdd6"], saturn: ["rose", "#7b4a56", "#a97a86"], sun: ["rose", "#f0cc72", "#f8e3a8"]
+  };
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function burst(btn, key) {
+    var layer = $("petals"), f = FLOWER[key];
+    if (reduceMotion || !layer || !f || !btn.animate) return;
+    var r = btn.querySelector(".orb").getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (var i = 0; i < 20; i++) {
+      var p = document.createElement("span"), size = 14 + Math.random() * 14;
+      p.className = "petal"; p.style.setProperty("--s", size + "px"); p.innerHTML = PET[f[0]](f[1], f[2]); layer.appendChild(p);
+      var dx = (Math.random() * 2 - 1) * 150, dy = 200 + Math.random() * 340, up = -(30 + Math.random() * 60), rot = (Math.random() < 0.5 ? -1 : 1) * (180 + Math.random() * 540);
+      var a = p.animate([
+        { transform: "translate(" + x + "px," + y + "px) rotate(0deg) scale(.4)", opacity: 0 },
+        { transform: "translate(" + (x + dx * 0.3) + "px," + (y + up) + "px) rotate(" + rot * 0.3 + "deg) scale(1)", opacity: 1, offset: 0.14 },
+        { transform: "translate(" + (x + dx) + "px," + (y + dy) + "px) rotate(" + rot + "deg) scale(.9)", opacity: 0 }
+      ], { duration: 2600 + Math.random() * 2200, easing: "cubic-bezier(.3,.6,.4,1)", delay: Math.random() * 250, fill: "forwards" });
+      a.onfinish = (function (n) { return function () { n.remove(); }; })(p);
+    }
+  }
+
   var week = $("week"), guide = $("guide"), today = new Date().getDay(), buttons = [];
 
   DAYS.forEach(function (x, i) {
@@ -117,7 +150,7 @@ header p{margin:6px 0 0;color:#e1e3e8;font-size:12px}
     b.innerHTML = (x.d === today ? '<span class="today">TODAY 今日</span>' : "") +
       '<span class="orb p-' + x.key + '"></span><b>' + x.day[0].slice(0, 3).toUpperCase() +
       '</b><small class="zh">' + x.day[1] + "</small><small>" + x.pl[0] + " " + '<span class="zh">' + x.pl[1] + "</span></small>";
-    b.addEventListener("click", function () { show(i, true); });
+    b.addEventListener("click", function () { show(i, true); burst(b, x.key); });
     week.appendChild(b); buttons.push(b);
   });
 
@@ -129,7 +162,7 @@ header p{margin:6px 0 0;color:#e1e3e8;font-size:12px}
     var x = DAYS[i];
     buttons.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
     guide.innerHTML =
-      '<div class="candle-box" style="--c:' + x.candle[0] + '"><div class="candle"><span class="flame"></span><span class="wick"></span><span class="wax"></span></div>' +
+      '<div class="candle-box" style="--c:' + x.candle[0] + '"><div class="candle"><span class="wax"></span><span class="cup"></span><span class="wick"></span><span class="flame"></span></div>' +
       "<small>" + x.candle[1] + ' candle<br><span class="zh">' + x.candle[2] + "蠟燭</span></small></div>" +
       "<h2>" + x.pl[0] + ' <span class="zh">' + x.pl[1] + "</span></h2>" +
       '<p class="day">' + x.day[0] + ' <span class="zh">' + x.day[1] + "</span></p>" +
