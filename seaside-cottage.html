@@ -427,6 +427,31 @@ body {
     transform: scale(.8);
     transform-origin: bottom left;
   }
+
+.tv {
+  cursor: pointer;
+  font: inherit;
+  transition: filter .25s ease, transform .25s ease;
+}
+
+.tv:hover {
+  filter: brightness(1.2);
+  transform: scale(1.03);
+}
+
+.tv:focus-visible {
+  outline: 3px solid #8bd9dc;
+  outline-offset: 5px;
+}
+
+.tv-screen {
+  transition: box-shadow .3s ease;
+}
+
+.tv.active .tv-screen {
+  box-shadow: 0 0 18px #8bd9dc99;
+}
+  
 }
 </style>
 </head>
