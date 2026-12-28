@@ -668,5 +668,27 @@ tvButton.addEventListener("click", () => {
 });
 </script>
 
+<script>
+const visitor = document.getElementById("visitor");
+
+function showVisitor() {
+  visitor.classList.remove("appear");
+
+  void visitor.offsetWidth;
+
+  visitor.classList.add("appear");
+
+  setTimeout(() => {
+    visitor.classList.remove("appear");
+  }, 3100);
+
+  const nextAppearance = 15000 + Math.random() * 20000;
+
+  setTimeout(showVisitor, nextAppearance);
+}
+
+setTimeout(showVisitor, 5000 + Math.random() * 7000);
+</script>
+  
 </body>
 </html>
