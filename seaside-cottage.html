@@ -451,6 +451,89 @@ body {
 .tv.active .tv-screen {
   box-shadow: 0 0 18px #8bd9dc99;
 }
+
+
+/* ===== Window Visitor ===== */
+
+.window {
+  overflow: hidden;
+  position: absolute;
+}
+
+.visitor {
+  position: absolute;
+  z-index: 2;
+  bottom: 3%;
+  left: -65px;
+  width: 55px;
+  height: 88%;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.visitor.appear {
+  animation: visitorWalk 3s ease-in-out forwards;
+}
+
+.visitor-hair {
+  position: absolute;
+  top: 0;
+  left: 7px;
+  width: 43px;
+  height: 39px;
+  border-radius: 48%;
+  background:
+    radial-gradient(circle at 20% 30%, #17151a 0 8px, transparent 9px),
+    radial-gradient(circle at 75% 25%, #17151a 0 9px, transparent 10px),
+    radial-gradient(circle at 45% 65%, #17151a 0 15px, transparent 16px),
+    #17151a;
+  filter: drop-shadow(0 0 3px #000);
+}
+
+.visitor-face {
+  position: absolute;
+  top: 27px;
+  left: 20px;
+  width: 18px;
+  height: 23px;
+  border-radius: 45%;
+  background: #9a8177;
+  opacity: .7;
+}
+
+.visitor-dress {
+  position: absolute;
+  top: 45px;
+  left: 7px;
+  width: 44px;
+  height: 55px;
+  background: linear-gradient(90deg, #541d2a, #a13b49, #4b1725);
+  clip-path: polygon(30% 0, 70% 0, 100% 100%, 0 100%);
+  filter: drop-shadow(0 0 5px #8c293b);
+}
+
+@keyframes visitorWalk {
+  0% {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  15% {
+    opacity: .85;
+  }
+  50% {
+    opacity: .9;
+    transform: translateX(125px);
+  }
+  75% {
+    opacity: .85;
+    transform: translateX(155px);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(220px);
+  }
+}
+
   
 }
 </style>
