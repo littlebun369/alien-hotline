@@ -1075,9 +1075,7 @@ function runAiTurn(position, owner) {
     return null;
   }
 
-  const discardIndex = Math.floor(
-    Math.random() * playerHands[position].length
-  );
+ const discardIndex = aiPickDiscardIndex(playerHands[position]);
 
   const discardedTile = playerHands[position].splice(
     discardIndex, 1
