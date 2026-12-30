@@ -499,6 +499,13 @@ h1{font-size:clamp(25px,5vw,38px);font-weight:normal;letter-spacing:2px;margin:0
 .susu-win svg{display:block;width:100%;height:auto;filter:drop-shadow(0 4px 6px #0007)}
 .sw-meow{position:absolute;left:50%;top:-26px;transform:translateX(-50%) scale(.6);opacity:0;padding:3px 11px;border-radius:12px;background:#fffdf8;color:#4d4945;font:bold 13px Georgia,serif;white-space:nowrap;box-shadow:0 3px 8px #0006;transition:opacity .3s .45s,transform .3s .45s}
 .susu-win.up .sw-meow{opacity:1;transform:translateX(-50%) scale(1)}
+
+/* 已碰牌組：唔再用直排，牌面方向同手牌一致 */
+.ai-meld-display .meld-tile,
+.south-meld-tile {
+  writing-mode: horizontal-tb;
+  text-orientation: mixed;
+}
   
 </style>
 </head>
