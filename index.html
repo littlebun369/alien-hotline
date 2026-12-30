@@ -1,13 +1,43 @@
-<!DOCTYPE html> 
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Interstellar — A Little Corner</title>
 <style>
-:root{--cream:#f5f0e7;--brown:#786b5e;--soft:#a19487;--night:#4a5163;--night2:#3b4252;--rose:#c99a96}
+:root{
+  --bg: #f6f2eb;
+  --card: #fdfbf7;
+  --border: #dfd6cb;
+  --ink: #6d6155;
+  --muted: #938679;
+  --btn-sage: #e4e8de;
+  --btn-rose: #f0e1de;
+  --btn-blue: #dfe5ea;
+  --btn-sand: #eee5d8;
+  --btn-lilac: #e7e1eb;
+  --btn-mist: #dde6e4;
+}
+
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:radial-gradient(circle at 18% 18%,rgba(235,239,245,.75) 0 1px,transparent 2px),radial-gradient(circle at 78% 24%,rgba(245,239,230,.8) 0 1.5px,transparent 2.5px),radial-gradient(circle at 62% 72%,rgba(211,218,232,.8) 0 1px,transparent 2px),radial-gradient(ellipse at 50% 25%,#aeb9ca 0%,#8995aa 42%,#68758d 75%,#566177 100%);background-attachment:fixed;color:#f2eee8;font-family:Georgia,serif;display:flex;flex-direction:column;align-items:center;position:relative;isolation:isolate}
+
+body{
+  margin:0;
+  min-height:100vh;
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255,255,255,.75) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 78% 24%, rgba(212,202,190,.45) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 62% 72%, rgba(196,204,214,.4) 0 1.5px, transparent 2.5px),
+    radial-gradient(ellipse at 50% 0%, #f9f6f0 0%, #f4efe6 60%, #eee8dd 100%);
+  background-attachment:fixed;
+  color:var(--ink);
+  font-family:Georgia, serif;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  position:relative;
+  isolation:isolate;
+}
 
 body::before{
   content:"";
@@ -16,243 +46,301 @@ body::before{
   z-index:0;
   pointer-events:none;
   background:
-    radial-gradient(ellipse at 18% 25%,rgba(222,215,231,.38),transparent 38%),
-    radial-gradient(ellipse at 78% 38%,rgba(184,197,218,.38),transparent 42%),
-    radial-gradient(ellipse at 48% 78%,rgba(222,226,235,.28),transparent 40%),
-
-    /* Original Morandi stars */
-    radial-gradient(circle at 12% 18%,#f5eee5 0 1px,transparent 2px),
-    radial-gradient(circle at 32% 42%,#e9e5ee 0 1.5px,transparent 2.5px),
-    radial-gradient(circle at 65% 16%,#f5eee5 0 1px,transparent 2px),
-    radial-gradient(circle at 84% 68%,#e9e5ee 0 1.5px,transparent 2.5px),
-    radial-gradient(circle at 52% 56%,#f5eee5 0 1px,transparent 2px),
-
-    /* Muted Royal Blue stars */
-    radial-gradient(circle at 23% 32%,#536b91 0 1.5px,transparent 2.5px),
-    radial-gradient(circle at 72% 19%,#536b91 0 1.5px,transparent 2.5px),
-    radial-gradient(circle at 43% 76%,#536b91 0 1px,transparent 2px),
-    radial-gradient(circle at 91% 43%,#536b91 0 1.5px,transparent 2.5px),
-
-    /* Deep Royal Blue accent stars */
-    radial-gradient(circle at 58% 31%,#40577c 0 1.5px,transparent 2.5px),
-    radial-gradient(circle at 16% 73%,#40577c 0 1px,transparent 2px);
-
-  opacity:.95;
+    radial-gradient(ellipse at 18% 25%, rgba(222,215,231,.28), transparent 38%),
+    radial-gradient(ellipse at 78% 38%, rgba(184,197,218,.28), transparent 42%),
+    radial-gradient(ellipse at 48% 78%, rgba(222,226,235,.22), transparent 40%);
 }
 
 body>*{position:relative;z-index:1}
-.top{width:100%;max-width:620px;padding:18px 16px 0}
-.corner-link{padding:7px 15px;border:1px solid rgba(235,239,245,.55);border-radius:20px;color:#f5f1eb;background:rgba(230,235,243,.16);text-decoration:none;font-size:12px}
-header{text-align:center;padding:36px 16px 20px}
-h1{margin:0;font-size:32px;font-weight:normal;letter-spacing:3px}
-.subtitle{margin:5px 0;font-size:17px}
-header p{color:#e1e3e8;font-size:12px}
-.entrances{width:100%;max-width:520px;display:grid;grid-template-columns:1fr 1fr;gap:16px;padding:10px 16px}
-.door{min-height:230px;border-radius:20px;text-decoration:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;transition:transform .25s,box-shadow .25s;box-shadow:0 5px 0 rgba(80,70,65,.12) backdrop-filter:blur(8px);
--webkit-backdrop-filter:blur(8px);
-border:1px solid rgba(255,255,255,.22);}
-.door:hover{transform:translateY(-4px);box-shadow:0 9px 0 rgba(80,70,65,.10)}
-.hotline{background:linear-gradient(160deg,#555c70,#3b4252);color:#f1e9df}
-.orbit{background:linear-gradient(160deg,#dce2db,#c7d1ca);color:#59665e}
 
+.top{width:100%;max-width:680px;padding:18px 16px 0}
+.corner-link{
+  display:inline-block;
+  padding:7px 16px;
+  border:1px solid var(--border);
+  border-radius:20px;
+  color:var(--ink);
+  background:rgba(253,251,247,.85);
+  text-decoration:none;
+  font-size:12px;
+  transition:background .2s;
+}
+.corner-link:hover{background:#fff}
 
-.gamblers{
-  min-height:230px;
-  background:linear-gradient(160deg,#cdb9a5,#ad9885);
-  color:#4f453d;
+header{text-align:center;padding:34px 16px 22px}
+h1{margin:0;font-size:32px;font-weight:normal;letter-spacing:3px;color:var(--ink)}
+.subtitle{margin:6px 0;font-size:16px;color:var(--muted)}
+header p{color:var(--muted);font-size:12px;margin:6px 0 0}
+
+.entrances{
+  width:100%;
+  max-width:640px;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:20px;
+  padding:10px 18px 20px;
 }
 
-.witch{
-  min-height:230px;
-  background:linear-gradient(160deg,#c9c0ce,#aaa5b8);
-  color:#514b5c;
+.door{
+  background:var(--card);
+  border:1.5px solid var(--border);
+  border-radius:26px;
+  padding:26px 18px 22px;
+  min-height:290px;
+  text-decoration:none;
+  color:var(--ink);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:space-between;
+  text-align:center;
+  box-shadow:0 8px 24px rgba(109,97,85,.05);
+  transition:transform .25s ease, box-shadow .25s ease, border-color .25s ease;
 }
 
-.bureau{
-  min-height:230px;
-  background:linear-gradient(160deg,#c7c9b8,#a9ad9d);
-  color:#50594f;
+.door:hover{
+  transform:translateY(-4px);
+  box-shadow:0 14px 28px rgba(109,97,85,.09);
+  border-color:#cfc3b5;
 }
 
-.hotline{
-  background:linear-gradient(160deg,rgba(85,92,112,.32),rgba(59,66,82,.32));
-  color:#f1e9df;
+.illus{
+  width:128px;
+  height:92px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
 }
-
-.orbit{
-  background:linear-gradient(160deg,rgba(220,226,219,.32),rgba(199,209,202,.32));
-  color:#59665e;
-}
-
-/* Seaside Cottage — 東提小築 */
-.seaside{
-  min-height:230px;
-  background:linear-gradient(160deg,#9eafb0,#758b8d);
-  color:#f5f0e7;
-}
-
-.symbol{
-  font-size:48px;
-  line-height:1;
+.illus svg{
+  width:100%;
+  height:100%;
+  overflow:visible;
 }
 
 .door-name{
-  font-size:19px;
-  letter-spacing:2px;
-  text-align:center;
-  width:100%;
-  padding:0 8px;
+  font-size:20px;
+  letter-spacing:.6px;
+  color:var(--ink);
+  margin:4px 0 6px;
+}
+
+.door-zh{
+  font-size:13px;
+  color:var(--muted);
+  margin-bottom:8px;
+  letter-spacing:1.5px;
 }
 
 .door-note{
-  font-size:11px;
-  opacity:.8;
+  font-size:12px;
+  color:var(--muted);
+  line-height:1.55;
 }
+
+.pill{
+  margin-top:14px;
+  display:inline-block;
+  padding:8px 20px;
+  border-radius:999px;
+  font-size:12.5px;
+  color:var(--ink);
+  letter-spacing:.4px;
+}
+
+/* 莫蘭迪色膠囊按鈕配色 */
+.bureau .pill{background:var(--btn-blue)}
+.hotline .pill{background:var(--btn-rose)}
+.orbit .pill{background:var(--btn-sage)}
+.gamblers .pill{background:var(--btn-sand)}
+.witch .pill{background:var(--btn-lilac)}
+.seaside .pill{background:var(--btn-mist)}
 
 .footer{
-  margin:35px 16px 25px;
+  margin:24px 16px 32px;
   text-align:center;
   font-size:11px;
-  color:#e1e3e8;
+  color:var(--muted);
 }
 
-@media(max-width:380px){
-  .entrances{gap:10px}
-  .door{min-height:195px}
-  .door-name{font-size:16px}
+/* floating planets (Morandi soft tint) */
+.planet{
+  position:fixed;
+  z-index:0;
+  border-radius:50%;
+  pointer-events:none;
+  opacity:0;
+  animation:planetIn 1.8s ease forwards, planetFloat var(--d,9s) ease-in-out infinite alternate;
+  animation-delay:var(--in,0s),0s;
 }
-  
-.symbol{font-size:48px;line-height:1}
-.door-name{font-size:19px;letter-spacing:2px}
-.door-note{font-size:11px;opacity:.8}
-.footer{margin:35px 16px 25px;text-align:center;font-size:11px;color:#e1e3e8}
-@media(max-width:380px){
-  .entrances{gap:10px}
-  .door{min-height:195px}
-  .door-name{font-size:16px}
+@keyframes planetIn{to{opacity:.45}}
+@keyframes planetFloat{
+  from{transform:translate(0,0) rotate(0)}
+  to{transform:translate(var(--dx,8px),var(--dy,-14px)) rotate(var(--r,4deg))}
 }
-
-.door-name{
-  font-size:19px;
-  letter-spacing:2px;
-  text-align:center;
-  width:100%;
-  padding:0 8px;
-}
-
-.door-note{
-  font-size:11px;
-  opacity:.8;
-}
-
-.hotline{
-  background:linear-gradient(160deg,rgba(85,92,112,.32),rgba(59,66,82,.32));
-  color:#f1e9df;
+.p-sun{background:radial-gradient(circle at 35% 30%,#f7ecd1,#e9d1a6 55%,#d4b27c)}
+.p-moon{background:radial-gradient(circle at 35% 30%,#faf7f2,#e3dde3 58%,#c9c1ce)}
+.p-mercury{background:radial-gradient(circle at 35% 30%,#e4dcd2,#c4bab0 58%,#a69b90)}
+.p-venus{background:radial-gradient(circle at 35% 30%,#f6ebd5,#e6d2b0 58%,#cdb58f)}
+.p-mars{background:radial-gradient(circle at 35% 30%,#ebd0c0,#d4a38d 58%,#b3816c)}
+.p-jupiter{background:linear-gradient(180deg,#e9dcc7 0 22%,#d4b89c 22% 44%,#efe4d4 44% 66%,#caa98e 66% 100%)}
+.p-saturn{background:linear-gradient(180deg,#efe2c6 0 30%,#dcc79e 30% 62%,#e8d8b7 62% 100%)}
+.p-saturn::before{
+  content:"";
+  position:absolute;
+  z-index:1;
+  left:-44%;right:-44%;top:33%;bottom:33%;
+  border:calc(var(--s,100px) * .05) solid rgba(212,196,164,.75);
+  border-radius:50%;
+  transform:rotate(-18deg);
 }
 
-.orbit{
-  background:linear-gradient(160deg,rgba(220,226,219,.32),rgba(199,209,202,.32));
-  color:#59665e;
+@media(max-width:540px){
+  .entrances{grid-template-columns:1fr;max-width:340px}
+  .door{min-height:260px}
 }
-
-.gamblers{
-  min-height:230px;
-  background:linear-gradient(160deg,rgba(205,185,165,.32),rgba(173,152,133,.32));
-  color:#4f453d;
-}
-
-.witch{
-  min-height:230px;
-  background:linear-gradient(160deg,rgba(201,192,206,.32),rgba(170,165,184,.32));
-  color:#514b5c;
-} 
-.bureau{
-  min-height:230px;
-  background:linear-gradient(160deg,#c8b9a6,#a79582);
-  color:#51483f;
-}
-/* ===== floating planets (decoration only) ===== */
-.planet{position:fixed;z-index:0;border-radius:50%;pointer-events:none;opacity:0;animation:planetIn 1.8s ease forwards,planetFloat var(--d,9s) ease-in-out infinite alternate;animation-delay:var(--in,0s),0s}
-.planet::after{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 72% 76%,rgba(40,45,72,.38),transparent 62%)}
-@keyframes planetIn{to{opacity:.92}}
-@keyframes planetFloat{from{transform:translate(0,0) rotate(0)}to{transform:translate(var(--dx,8px),var(--dy,-14px)) rotate(var(--r,4deg))}}
-.p-sun{background:radial-gradient(circle at 35% 30%,#fff3cf,#f2c879 48%,#e0a05d);box-shadow:0 0 46px 14px rgba(242,200,121,.42)}
-.p-moon{background:radial-gradient(circle at 30% 34%,rgba(160,150,175,.32) 0 9%,transparent 10%),radial-gradient(circle at 63% 56%,rgba(160,150,175,.3) 0 12%,transparent 13%),radial-gradient(circle at 44% 76%,rgba(160,150,175,.26) 0 7%,transparent 8%),radial-gradient(circle at 35% 30%,#fffaf4,#e6dfe6 55%,#b9b3c2)}
-.p-mercury{background:radial-gradient(circle at 28% 36%,rgba(110,100,92,.3) 0 8%,transparent 9%),radial-gradient(circle at 64% 60%,rgba(110,100,92,.28) 0 11%,transparent 12%),radial-gradient(circle at 46% 22%,rgba(110,100,92,.24) 0 6%,transparent 7%),radial-gradient(circle at 35% 30%,#ddd5cb,#aaa097 55%,#7e766f)}
-.p-venus{background:repeating-linear-gradient(160deg,rgba(255,255,255,.16) 0 7%,transparent 7% 15%),radial-gradient(circle at 35% 30%,#fff1d4,#ecd09a 55%,#c9a56e)}
-.p-mars{background:radial-gradient(ellipse at 50% 5%,rgba(255,255,255,.9) 0 11%,transparent 12%),radial-gradient(circle at 36% 58%,rgba(120,60,45,.3) 0 12%,transparent 13%),radial-gradient(circle at 35% 30%,#f0c4aa,#c97b5f 55%,#8f4f3e)}
-.p-jupiter{background:radial-gradient(ellipse at 66% 62%,#c4684f 0 9%,transparent 10%),linear-gradient(180deg,#e9d5b6 0 12%,#c99a72 12% 24%,#f0e1c9 24% 38%,#b98260 38% 50%,#e9d5b6 50% 64%,#c48f68 64% 78%,#f0e1c9 78%)}
-.p-saturn{background:linear-gradient(180deg,#efdcae 0 20%,#d9bf86 20% 34%,#ecd9ac 34% 52%,#cfb27a 52% 66%,#ecdcb4 66%)}
-.p-saturn::before{content:"";position:absolute;z-index:1;left:-44%;right:-44%;top:33%;bottom:33%;border:calc(var(--s,100px) * .05) solid rgba(232,215,170,.85);border-radius:50%;transform:rotate(-18deg)}
 @media(prefers-reduced-motion:reduce){.planet{animation:planetIn 1s ease forwards}}
-
 </style>
 </head>
 <body>
-<div class="top"><a class="corner-link" href="https://littlebun369.github.io/a-little-corner/">← A Little Corner</a></div>
-<header><h1>Interstellar</h1><div class="subtitle">星際之間</div><p>Infinite planets. One cosmic connection.</p></header>
+
+<div class="top">
+  <a class="corner-link" href="https://littlebun369.github.io/a-little-corner/">← A Little Corner</a>
+</div>
+
+<header>
+  <h1>Interstellar</h1>
+  <div class="subtitle">星際之間</div>
+  <p>Infinite planets. One cosmic connection.</p>
+</header>
 
 <main class="entrances">
 
+  <!-- Alien Bureau -->
   <a class="door bureau" href="a-little-queue.html">
-    <div class="symbol">💠</div>
-    <div class="door-name">ALIEN BUREAU</div>
-    <div class="door-note">外星事務局</div>
-    <div class="door-note">A little queue</div>
+    <div class="illus">
+      <svg viewBox="0 0 120 88" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M60 12 L94 44 L60 76 L26 44 Z" fill="#dfe6ec" stroke="#96857b" stroke-width="2.5"/>
+        <path d="M60 24 L80 44 L60 64 L40 44 Z" fill="#f7f4ef" stroke="#8b9aa6" stroke-width="2"/>
+        <circle cx="60" cy="44" r="6" fill="#c9b8a8"/>
+        <path d="M22 24 h6 M25 21 v6 M92 60 h6 M95 57 v6" stroke="#a7a093" stroke-width="2"/>
+      </svg>
+    </div>
+    <div>
+      <div class="door-name">Alien Bureau</div>
+      <div class="door-zh">外星事務局</div>
+      <div class="door-note">A little queue.</div>
+    </div>
+    <span class="pill">Enter Room →</span>
   </a>
 
+  <!-- Hotline -->
   <a class="door hotline" href="hotline.html">
-    <div class="symbol">☎️</div>
-    <div class="door-name">HOTLINE</div>
-    <div class="door-note">A little conversation</div>
-    <div class="door-note">Trainee is on shift</div>
-    <div class="door-note">Deep space available</div>
+    <div class="illus">
+      <svg viewBox="0 0 120 88" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M32 62 h56 c4 0 6-3 5-7 l-5-22 c-1-4-4-6-8-6 H40 c-4 0-7 2-8 6 l-5 22 c-1 4 1 7 5 7 Z" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2.5"/>
+        <path d="M26 24 c10-11 58-11 68 0" stroke="#9c7e77" stroke-width="2.5"/>
+        <circle cx="60" cy="47" r="10" fill="#fdfbf7" stroke="#9c7e77" stroke-width="2"/>
+        <circle cx="60" cy="47" r="3" fill="#c4a69f"/>
+        <path d="M40 16 v-4 M80 16 v-4" stroke="#b0a496" stroke-width="2"/>
+      </svg>
+    </div>
+    <div>
+      <div class="door-name">Hotline</div>
+      <div class="door-note">A little conversation.<br>Trainee is on shift.</div>
+    </div>
+    <span class="pill">Enter Room →</span>
   </a>
 
+  <!-- Orbitoo -->
   <a class="door orbit" href="index-2.html">
-    <div class="symbol">🛎️</div>
-    <div class="door-name">ORBITOO</div>
-    <div class="door-note">A little feast</div>
-    <div class="door-note">Takeaways delivered</div>
-    <div class="door-note">Solar system only</div>
+    <div class="illus">
+      <svg viewBox="0 0 120 88" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M52 24 h16 M60 24 v6" stroke="#8f8176" stroke-width="2.5"/>
+        <path d="M26 58 c0-20 15-30 34-30 s34 10 34 30 Z" fill="#dfe5da" stroke="#8f8176" stroke-width="2.5"/>
+        <path d="M20 58 h80" stroke="#8f8176" stroke-width="3"/>
+        <path d="M28 65 h64" stroke="#b4afa1" stroke-width="2.5"/>
+        <path d="M44 40 c4-5 10-7 16-7" stroke="#fdfbf7" stroke-width="2.5"/>
+      </svg>
+    </div>
+    <div>
+      <div class="door-name">Orbitoo</div>
+      <div class="door-note">A little feast.<br>Solar system only.</div>
+    </div>
+    <span class="pill">Enter Room →</span>
   </a>
 
+  <!-- The God of Gamblers -->
   <a class="door gamblers" href="god-of-gamblers.html">
-    <div class="symbol">🎲</div>
-    <div class="door-name">THE GOD OF GAMBLERS</div>
-    <div class="door-note">A little order out of chaos</div>
-    <div class="door-note">IN PROCESS</div>
+    <div class="illus">
+      <svg viewBox="0 0 120 88" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="34" y="18" width="52" height="52" rx="12" fill="#f3eadf" stroke="#968473" stroke-width="2.5"/>
+        <circle cx="48" cy="32" r="3.5" fill="#968473"/>
+        <circle cx="60" cy="44" r="3.5" fill="#c79e8d"/>
+        <circle cx="72" cy="56" r="3.5" fill="#968473"/>
+        <path d="M22 30 h6 M25 27 v6 M92 52 h6 M95 49 v6" stroke="#b5a898" stroke-width="2"/>
+      </svg>
+    </div>
+    <div>
+      <div class="door-name">God of Gamblers</div>
+      <div class="door-note">A little order out of chaos.<br>In process.</div>
+    </div>
+    <span class="pill">Enter Room →</span>
   </a>
 
+  <!-- Witch's Hearth -->
   <a class="door witch" href="witch-hearth.html">
-    <div class="symbol">🐈‍⬛</div>
-    <div class="door-name">WITCH'S HEARTH</div>
-    <div class="door-note">A little trust</div>
-    <div class="door-note">IN PROCESS</div>
+    <div class="illus">
+      <svg viewBox="0 0 120 88" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <circle cx="60" cy="48" r="21" fill="#e5deea" stroke="#8d8294" stroke-width="2.5"/>
+        <path d="M44 34 l4-14 10 10 M76 34 l-4-14-10 10" fill="#e5deea" stroke="#8d8294" stroke-width="2.5"/>
+        <circle cx="53" cy="47" r="2.2" fill="#8d8294"/>
+        <circle cx="67" cy="47" r="2.2" fill="#8d8294"/>
+        <path d="M57 53 q3 3 6 0" stroke="#8d8294" stroke-width="2"/>
+        <path d="M38 50 h-8 M82 50 h8" stroke="#b3a8ba" stroke-width="2"/>
+      </svg>
+    </div>
+    <div>
+      <div class="door-name">Witch's Hearth</div>
+      <div class="door-note">A little trust.<br>In process.</div>
+    </div>
+    <span class="pill">Enter Room →</span>
   </a>
 
+  <!-- Seaside Cottage -->
   <a class="door seaside" href="seaside-cottage.html">
-    <div class="symbol">🔞</div>
-    <div class="door-name">SEASIDE COTTAGE</div>
-    <div class="door-note">東提小築</div>
-    <div class="door-note">A little horror</div>
-    <div class="door-note">IN PROCESS</div>
+    <div class="illus">
+      <svg viewBox="0 0 120 88" fill="none" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M26 44 L60 18 L94 44" fill="#d9e3e1" stroke="#7d8f8c" stroke-width="2.5"/>
+        <rect x="34" y="44" width="52" height="28" rx="4" fill="#fdfbf7" stroke="#7d8f8c" stroke-width="2.5"/>
+        <rect x="52" y="54" width="16" height="18" rx="2" fill="#d9e3e1" stroke="#7d8f8c" stroke-width="2"/>
+        <path d="M22 76 q12-5 24 0 t24 0 t24 0" stroke="#a6b6b3" stroke-width="2"/>
+      </svg>
+    </div>
+    <div>
+      <div class="door-name">Seaside Cottage</div>
+      <div class="door-zh">東提小築</div>
+      <div class="door-note">A little horror. In process.</div>
+    </div>
+    <span class="pill">Enter Room →</span>
   </a>
-  
+
 </main>
+
 <footer class="footer">A Little Corner · Interstellar</footer>
+
 <script>
-/* floating planets: 2 random ones each visit. Preview: add ?planets=saturn,mars to the address */
 (function () {
   var all = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn"];
   var q = new URLSearchParams(location.search).get("planets");
   var pick = q ? q.split(",") : all.slice().sort(function () { return Math.random() - 0.5; }).slice(0, 2);
   var flip = Math.random() < 0.5;
-  var slots = flip ? [{ top: "96px", left: "-36px" }, { bottom: "64px", right: "-40px" }]
-                   : [{ top: "96px", right: "-36px" }, { bottom: "64px", left: "-40px" }];
+  var slots = flip
+    ? [{ top: "96px", left: "-36px" }, { bottom: "64px", right: "-40px" }]
+    : [{ top: "96px", right: "-36px" }, { bottom: "64px", left: "-40px" }];
   pick.slice(0, 2).forEach(function (n, i) {
     var el = document.createElement("div");
-    el.className = "planet p-" + n; el.setAttribute("aria-hidden", "true");
+    el.className = "planet p-" + n;
+    el.setAttribute("aria-hidden", "true");
     var size = Math.round(Math.min(innerWidth * 0.3, i ? 96 : 124) * (0.85 + Math.random() * 0.3));
     if (n === "sun") size = Math.round(size * 0.85);
     el.style.width = el.style.height = size + "px";
