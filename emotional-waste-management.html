@@ -23,52 +23,106 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:Georgia,"Time
   align-items:center;
   justify-content:center;
   padding:9px 18px;
-  border:1px solid rgba(255,255,255,.35);
+  border:1px solid rgba(128,107,88,.28);
   border-radius:30px;
-  background:rgba(255,255,255,.12);
+  background:rgba(255,253,248,.65);
   color:inherit;
   text-decoration:none;
   font-size:11px;
   letter-spacing:1px;
   transition:background .2s ease, transform .2s ease;
 }
-
 .back:hover{
-  background:rgba(255,255,255,.22);
+  background:rgba(255,253,248,.95);
   transform:translateY(-1px);
+  text-decoration:underline;
 }
-  
-.back:hover{text-decoration:underline}
 header{text-align:center;margin-bottom:26px}
 .eyebrow{font:700 10px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:var(--sage-dark)}
 h1{font-size:clamp(27px,5vw,43px);font-weight:normal;letter-spacing:.035em;margin:9px 0 7px}
 .subtitle{font:13px Arial,sans-serif;color:var(--muted);letter-spacing:.05em}
 .office-sign{display:inline-block;border:1px solid #b8a994;padding:8px 17px;margin-top:15px;background:#eee6d9;box-shadow:0 3px 0 rgba(90,70,50,.08)}
 .office-sign span{font:700 9px Arial,sans-serif;letter-spacing:.16em;color:#766655}
-.panel{background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:5px;box-shadow:0 9px 24px rgba(83,67,49,.07);padding:clamp(18px,4vw,30px);margin:18px 0}
+.panel{background:rgba(255,253,248,.82);border:1px solid var(--line);border-radius:10px;box-shadow:0 9px 24px rgba(83,67,49,.06);padding:clamp(18px,4vw,30px);margin:18px 0}
 .panel h2{font-size:20px;font-weight:normal;margin:0 0 7px}
 .help{font:12px/1.6 Arial,sans-serif;color:var(--muted);margin:0 0 18px}
 .field-label{display:block;font:700 10px Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#75685a;margin:0 0 12px}
+
+/* ===== Morandi 簡筆小垃圾卡片（只改呢部分表單） ===== */
+.trash-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+.trash-item{position:relative}
+.trash-item input{position:absolute;opacity:0;pointer-events:none}
+.trash-item label{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  min-height:132px;
+  padding:14px 10px;
+  border-radius:16px;
+  border:1.5px solid #dfd6cb;
+  background:#fdfbf7;
+  cursor:pointer;
+  text-align:center;
+  transition:transform .2s ease, border-color .2s ease, background .2s ease, box-shadow .2s ease;
+}
+.trash-item label:hover{
+  transform:translateY(-2px);
+  border-color:#c6b8a7;
+  box-shadow:0 6px 14px rgba(83,67,49,.06);
+}
+.trash-item input:checked + label{
+  border-color:var(--sage-dark);
+  background:#eef2ea;
+  box-shadow:inset 0 0 0 1px rgba(127,139,124,.18), 0 4px 12px rgba(127,139,124,.12);
+}
+.trash-icon{
+  width:56px;
+  height:52px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:transform .2s ease;
+}
+.trash-item input:checked + label .trash-icon{
+  transform:scale(1.06) rotate(-4deg);
+}
+.trash-icon svg{width:100%;height:100%;overflow:visible}
+.trash-en{
+  font:700 12px Arial,sans-serif;
+  color:#5c5248;
+  line-height:1.2;
+}
+.trash-zh{
+  font:11px Arial,sans-serif;
+  color:var(--muted);
+}
+
 .options{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .option{position:relative}
 .option input{position:absolute;opacity:0;pointer-events:none}
-.option label{display:block;height:100%;min-height:104px;border:1px solid var(--line);background:#f8f4ed;padding:15px 13px;cursor:pointer;transition:.18s}
+.option label{display:block;height:100%;min-height:104px;border:1px solid var(--line);border-radius:10px;background:#f8f4ed;padding:15px 13px;cursor:pointer;transition:.18s}
 .option label:hover{border-color:var(--wood)}
 .option input:checked+label{border:2px solid var(--sage-dark);background:#edf0e8;padding:14px 12px;box-shadow:inset 0 0 0 2px rgba(127,139,124,.08)}
 .option strong{display:block;font:700 12px Arial,sans-serif;margin-bottom:7px;color:#5e554b}
 .option small{display:block;font:11px/1.45 Arial,sans-serif;color:var(--muted)}
-.checks{display:grid;grid-template-columns:repeat(3,1fr);gap:9px 14px}
-.check{display:flex;align-items:center;gap:9px;font:13px Arial,sans-serif;color:#5d554c;min-height:27px;cursor:pointer}
-.check input{accent-color:var(--sage-dark);width:15px;height:15px}
-textarea{width:100%;min-height:68px;resize:vertical;border:1px solid var(--line);background:#fbf8f2;padding:11px;font:13px Arial,sans-serif;color:var(--ink);border-radius:2px}
+
+textarea{width:100%;min-height:68px;resize:vertical;border:1px solid var(--line);background:#fbf8f2;padding:11px;font:13px Arial,sans-serif;color:var(--ink);border-radius:6px}
 .actions{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:22px}
 .sound{font:12px Arial,sans-serif;color:var(--muted);display:flex;align-items:center;gap:8px}
 .sound input{accent-color:var(--sage-dark)}
-button{border:0;cursor:pointer;font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;transition:.18s}
+button{border:0;cursor:pointer;font:700 11px Arial,sans-serif;letter-spacing:.12em;text-transform:uppercase;padding:14px 20px;border-radius:6px;transition:.18s}
 .primary{background:var(--wood);color:#fffaf2;box-shadow:0 3px 0 var(--wood-dark)}
 .primary:hover{background:var(--wood-dark);transform:translateY(-1px)}
 .secondary{background:#e8e0d4;color:var(--wood-dark);border:1px solid #cbbda9}
 button:disabled{opacity:.45;cursor:not-allowed}
+
+/* ===== 原有傳送帶、黑洞與垃圾袋（完全保留） ===== */
 .machine{background:linear-gradient(180deg,#e7ded0,#d9cbb9);border:1px solid #c5b49f;padding:18px;margin-top:20px;text-align:center}
 .machine-top{font:700 9px Arial,sans-serif;letter-spacing:.2em;color:#776957}
 .belt-scene{height:178px;position:relative;overflow:hidden;margin:12px auto 0;max-width:650px;background:linear-gradient(180deg,#303541 0%,#1b2029 72%,#131820 73%);border:7px solid #b6a58f;border-bottom-width:12px}
@@ -76,13 +130,14 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .rollers{position:absolute;bottom:0;left:0;right:0;height:16px;background:repeating-linear-gradient(90deg,#9e9385 0 22px,#756b60 22px 26px)}
 .blackhole{position:absolute;right:23px;top:27px;width:104px;height:104px;border-radius:50%;background:radial-gradient(circle,#05070b 0 37%,#272c39 39% 43%,#0b0e16 58%,#4b4e59 61%,transparent 69%);box-shadow:0 0 18px rgba(0,0,0,.5)}
 .blackhole:after{content:"";position:absolute;inset:12px;border-radius:50%;border:1px solid rgba(220,213,195,.16)}
-.bag{position:absolute;z-index:2;left:15%;bottom:26px;width:62px;height:75px;background:linear-gradient(110deg,#292a2d,#08090b 60%,#343438);border-radius:8px 8px 13px 13px;box-shadow:inset 8px 0 10px rgba(255,255,255,.08),0 5px 9px #08090b;transform-origin:center bottom}
-.bag:before{content:"";position:absolute;left:15px;right:15px;top:-7px;height:14px;border:3px solid #111;border-bottom:0;border-radius:50% 50% 0 0}
-.bag:after{content:"";position:absolute;top:12px;left:9px;width:12px;height:40px;border-left:1px solid rgba(255,255,255,.13);transform:skew(-8deg)}
+.bag{position:absolute;z-index:2;left:15%;bottom:26px;width:62px;height:75px;transform-origin:center bottom;background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.55))}
+.bag svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
 .machine.processing .belt{animation-play-state:running}
 .machine.processing .bag{animation:travel 4.1s cubic-bezier(.55,.05,.8,.4) forwards}
+.machine.processing .bag svg{animation:bagSway .8s ease-in-out infinite}
 .machine.done .bag{opacity:0}
 @keyframes beltMove{to{background-position:42px 0}}
+@keyframes bagSway{0%,100%{transform:rotate(-2.5deg) scale(1.02,.98)}50%{transform:rotate(2.5deg) scale(.98,1.03)}}
 @keyframes travel{
   0%{left:15%;transform:scale(1);opacity:1}
   64%{left:66%;transform:scale(.9);opacity:1}
@@ -100,30 +155,20 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .receipt-actions{display:none;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:15px}
 .receipt-actions.show{display:flex}
 footer{text-align:center;font:10px Arial,sans-serif;letter-spacing:.15em;color:#918474;margin-top:28px}
+
 @media(max-width:650px){
+ .trash-grid{grid-template-columns:repeat(2,1fr)}
  .options{grid-template-columns:1fr}.option label{min-height:0;padding:13px}
  .option input:checked+label{padding:12px}
- .checks{grid-template-columns:repeat(2,1fr)}
  .belt-scene{height:155px}.blackhole{width:86px;height:86px;right:13px;top:30px}
  .bag{left:8%;width:54px;height:67px}
  @keyframes travel{0%{left:8%;transform:scale(1);opacity:1}64%{left:60%;transform:scale(.9);opacity:1}83%{left:77%;transform:scale(.42);opacity:.8}100%{left:82%;transform:scale(.02);opacity:0}}
 }
+@media(prefers-reduced-motion:reduce){.bag svg{animation:none!important}}
 @media print{
  body{background:white}.page{padding:0;background:white}.back,header,.panel,.machine,footer,.receipt-actions{display:none!important}
  .receipt{display:block!important;box-shadow:none;border:1px dashed #777;margin:20px auto}
 }
-
-
-/* ===== 圓潤、自然脹起嘅黑色塑膠袋（疊喺舊 CSS 後面，唔會影響手機版尺寸） ===== */
-.bag{background:none;border-radius:0;box-shadow:none;filter:drop-shadow(0 5px 6px rgba(0,0,0,.55))}
-.bag:before,.bag:after{display:none}
-.bag svg{display:block;width:100%;height:100%;overflow:visible;transform-origin:50% 100%}
-.machine.processing .bag svg{animation:bagSway .8s ease-in-out infinite}
-@keyframes bagSway{0%,100%{transform:rotate(-2.5deg) scale(1.02,.98)}50%{transform:rotate(2.5deg) scale(.98,1.03)}}
-@media(prefers-reduced-motion:reduce){.bag svg{animation:none!important}}
- 
- 
-  
 </style>
 </head>
 <body>
@@ -139,19 +184,139 @@ footer{text-align:center;font:10px Arial,sans-serif;letter-spacing:.15em;color:#
 
 <section class="panel">
   <h2>What would you like collected?</h2>
-  <p class="help">Tick whatever applies. No explanation is required. You can leave this blank, too.</p>
-  <div class="checks" id="items">
-    <label class="check"><input type="checkbox" value="Worry"> Worry 擔心</label>
-    <label class="check"><input type="checkbox" value="Anxiety"> Anxiety 憂慮</label>
-    <label class="check"><input type="checkbox" value="Anger"> Anger 憤怒</label>
-    <label class="check"><input type="checkbox" value="Stress"> Stress 高壓</label>
-    <label class="check"><input type="checkbox" value="Frustration"> Frustration 沮喪</label>
-    <label class="check"><input type="checkbox" value="Regret"> Regret 後悔</label>
-    <label class="check"><input type="checkbox" value="Overthinking"> Overthinking 諗多咗</label>
-    <label class="check"><input type="checkbox" value="Self-doubt"> Self-doubt 自我懐疑</label>
-    <label class="check"><input type="checkbox" value="Too many things to do"> Too many things to do 到頂</label>
-    <label class="check"><input type="checkbox" value="Monday feelings"> Monday feelings 星期一侯群症</label>
-    <label class="check"><input type="checkbox" value="Miscellaneous"> Miscellaneous 其他</label>
+  <p class="help">Tap the little items you want to toss. No explanation is required.</p>
+  <div class="trash-grid" id="items">
+
+    <!-- Banana Peel -> Worry -->
+    <div class="trash-item">
+      <input type="checkbox" id="i-worry" value="Worry (Banana Peel)">
+      <label for="i-worry">
+        <div class="trash-icon">
+          <svg viewBox="0 0 60 54" fill="none" stroke="#8f8072" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M27 12 v-4 h6 v4" fill="#d9cab3"/>
+            <path d="M28 12 c-4 12 -14 20 -20 28 c8 2 15 -2 19 -11" fill="#f0e1be"/>
+            <path d="M32 12 c4 12 14 20 20 28 c-8 2 -15 -2 -19 -11" fill="#f0e1be"/>
+            <path d="M30 12 c-1 14 -3 24 0 32 c4 -8 2 -18 0 -32" fill="#e6d3a7"/>
+          </svg>
+        </div>
+        <span class="trash-en">Worry</span>
+        <span class="trash-zh">擔心</span>
+      </label>
+    </div>
+
+    <!-- Fish Bone -> Regret -->
+    <div class="trash-item">
+      <input type="checkbox" id="i-regret" value="Regret (Fish Bone)">
+      <label for="i-regret">
+        <div class="trash-icon">
+          <svg viewBox="0 0 60 54" fill="none" stroke="#8f8072" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 27 h34"/>
+            <path d="M14 27 l-7 -8 v16 z" fill="#dfe5ea"/>
+            <path d="M46 27 c2 -6 8 -6 10 0 c-2 6 -8 6 -10 0 z" fill="#dfe5ea"/>
+            <path d="M23 18 v18 M30 15 v24 M37 18 v18"/>
+            <circle cx="51" cy="26" r="1.2" fill="#8f8072"/>
+          </svg>
+        </div>
+        <span class="trash-en">Regret</span>
+        <span class="trash-zh">後悔</span>
+      </label>
+    </div>
+
+    <!-- Flat Milk Carton -> Stress -->
+    <div class="trash-item">
+      <input type="checkbox" id="i-stress" value="Stress (Flat Milk Carton)">
+      <label for="i-stress">
+        <div class="trash-icon">
+          <svg viewBox="0 0 60 54" fill="none" stroke="#8f8072" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 16 l8 -8 h8 l8 8 v28 h-24 z" fill="#eef2f4"/>
+            <path d="M18 16 h24 M26 8 l4 8 l4 -8"/>
+            <path d="M18 30 l24 -4" stroke="#b9c6cf"/>
+            <rect x="24" y="34" width="12" height="5" rx="1" fill="#d5e0e6" stroke="none"/>
+          </svg>
+        </div>
+        <span class="trash-en">Stress</span>
+        <span class="trash-zh">高壓</span>
+      </label>
+    </div>
+
+    <!-- Crumpled Paper -> Overthinking -->
+    <div class="trash-item">
+      <input type="checkbox" id="i-overthinking" value="Overthinking (Paper Ball)">
+      <label for="i-overthinking">
+        <div class="trash-icon">
+          <svg viewBox="0 0 60 54" fill="none" stroke="#8f8072" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 24 l7 -10 l14 2 l8 10 l-5 14 l-15 4 l-11 -9 z" fill="#f3ede3"/>
+            <path d="M23 14 l5 12 l-12 -2 M28 26 l12 10 M28 26 l9 -10 M25 44 l3 -18"/>
+          </svg>
+        </div>
+        <span class="trash-en">Overthinking</span>
+        <span class="trash-zh">諗多咗</span>
+      </label>
+    </div>
+
+    <!-- Tangled String -> Anxiety -->
+    <div class="trash-item">
+      <input type="checkbox" id="i-anxiety" value="Anxiety (Tangled String)">
+      <label for="i-anxiety">
+        <div class="trash-icon">
+          <svg viewBox="0 0 60 54" fill="none" stroke="#9b7f78" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M14 34 c-2 -14 14 -24 22 -14 c8 10 -12 22 -16 10 c-4 -12 20 -18 26 -4 c4 10 -6 18 -14 14"/>
+          </svg>
+        </div>
+        <span class="trash-en">Anxiety</span>
+        <span class="trash-zh">憂慮</span>
+      </label>
+    </div>
+
+    <!-- Empty Tin Can -> Self-doubt -->
+    <div class="trash-item">
+      <input type="checkbox" id="i-selfdoubt" value="Self-doubt (Empty Tin)">
+      <label for="i-selfdoubt">
+        <div class="trash-icon">
+          <svg viewBox="0 0 60 54" fill="none" stroke="#8f8072" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="18" y="16" width="24" height="28" rx="3" fill="#e5e1dc"/>
+            <ellipse cx="30" cy="16" rx="12" ry="4" fill="#d4cfc8"/>
+            <path d="M18 26 h24 M18 34 h24" stroke="#b5ada4"/>
+            <path d="M24 12 l3 -4" stroke="#a69b90"/>
+          </svg>
+        </div>
+        <span class="trash-en">Self-doubt</span>
+        <span class="trash-zh">自我懷疑</span>
+      </label>
+    </div>
+
+    <!-- Broken Cup -> Frustration -->
+    <div class="trash-item">
+      <input type="checkbox" id="i-frustration" value="Frustration (Cracked Cup)">
+      <label for="i-frustration">
+        <div class="trash-icon">
+          <svg viewBox="0 0 60 54" fill="none" stroke="#8f8072" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M16 18 h24 v18 c0 6 -4 10 -12 10 s-12 -4 -12 -10 z" fill="#f0dfd9"/>
+            <path d="M40 22 h5 c4 0 5 3 5 6 s-1 6 -5 6 h-5"/>
+            <path d="M27 18 l-3 8 l5 5 l-2 7" stroke="#9e7b72"/>
+          </svg>
+        </div>
+        <span class="trash-en">Frustration</span>
+        <span class="trash-zh">沮喪</span>
+      </label>
+    </div>
+
+    <!-- Little Trash Can -> Miscellaneous -->
+    <div class="trash-item">
+      <input type="checkbox" id="i-misc" value="Miscellaneous (Trash Can)">
+      <label for="i-misc">
+        <div class="trash-icon">
+          <svg viewBox="0 0 60 54" fill="none" stroke="#8f8072" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 18 h24 l-3 26 h-18 z" fill="#dfe4da"/>
+            <path d="M15 18 h30 M24 14 h12"/>
+            <path d="M26 24 v14 M34 24 v14" stroke="#9aa393"/>
+          </svg>
+        </div>
+        <span class="trash-en">Miscellaneous</span>
+        <span class="trash-zh">其他</span>
+      </label>
+    </div>
+
   </div>
 </section>
 
@@ -189,34 +354,27 @@ footer{text-align:center;font:10px Arial,sans-serif;letter-spacing:.15em;color:#
   <div class="machine-top">COLLECTION &amp; DISPOSAL UNIT · PLEASE STAND CLEAR</div>
   <div class="belt-scene">
     <div class="blackhole"></div>
-
-
-<div class="bag" id="bag">
-  <svg viewBox="0 0 100 120" aria-hidden="true">
-    <defs>
-      <radialGradient id="bagG" cx=".36" cy=".34" r=".85"><stop offset="0" stop-color="#43454d"/><stop offset=".5" stop-color="#1a1b20"/><stop offset="1" stop-color="#07080a"/></radialGradient>
-      <filter id="bagBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
-    </defs>
-    <!-- 袋身：自然脹起 -->
-    <path d="M52 34C26 38 6 60 9 84C12 106 30 117 52 116C76 115 95 102 92 80C90 58 74 38 52 34Z" fill="url(#bagG)" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/>
-    <!-- 袋口扭埋打結 -->
-    <path d="M46 24C36 9 24 11 22 19C29 18 38 22 46 28Z" fill="#17181c" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
-    <path d="M57 24C67 7 80 9 80 18C72 18 63 22 56 28Z" fill="#17181c" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
-    <path d="M43 22C45 11 57 11 59 22C59 30 56 35 52 38C47 35 43 30 43 22Z" fill="#101114" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
-    <path d="M45 19q7 4 13 0M44.500 25q7 4 14 0M47 31q5 3 10 0" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.100" stroke-linecap="round"/>
-    <!-- 塑膠皺摺 -->
-    <g fill="none" stroke-linecap="round">
-      <path d="M20 62C27 70 22 83 16 91M35 50C42 62 35 79 31 97M70 53C65 66 72 80 77 97M84 70C80 80 85 92 81 101M44 93C51 101 59 103 67 98M26 48C30 54 29 60 25 64" stroke="rgba(0,0,0,.65)" stroke-width="2.200"/>
-      <path d="M21 61C28 69 23 82 17 90M36 49C43 61 36 78 32 96M71 52C66 65 73 79 78 96M85 69C81 79 86 91 82 100M45 92C52 100 60 102 68 97" stroke="rgba(255,255,255,.13)" stroke-width="1"/>
-    </g>
-    <!-- 反光 -->
-    <ellipse cx="33" cy="68" rx="7" ry="19" transform="rotate(-16 33 68)" fill="#fff" opacity=".2" filter="url(#bagBlur)"/>
-    <path d="M24 60C22 70 22 78 25 86" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.200" stroke-linecap="round"/>
-    <path d="M78 60C82 70 82 78 79 84" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1.700" stroke-linecap="round"/>
-    <path d="M30 108C42 114 62 114 75 105" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.500" stroke-linecap="round"/>
-  </svg>
-</div>
-    
+    <div class="bag" id="bag">
+      <svg viewBox="0 0 100 120" aria-hidden="true">
+        <defs>
+          <radialGradient id="bagG" cx=".36" cy=".34" r=".85"><stop offset="0" stop-color="#43454d"/><stop offset=".5" stop-color="#1a1b20"/><stop offset="1" stop-color="#07080a"/></radialGradient>
+          <filter id="bagBlur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2.2"/></filter>
+        </defs>
+        <path d="M52 34C26 38 6 60 9 84C12 106 30 117 52 116C76 115 95 102 92 80C90 58 74 38 52 34Z" fill="url(#bagG)" stroke="rgba(255,255,255,.14)" stroke-width="1.2"/>
+        <path d="M46 24C36 9 24 11 22 19C29 18 38 22 46 28Z" fill="#17181c" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+        <path d="M57 24C67 7 80 9 80 18C72 18 63 22 56 28Z" fill="#17181c" stroke="rgba(255,255,255,.18)" stroke-width="1"/>
+        <path d="M43 22C45 11 57 11 59 22C59 30 56 35 52 38C47 35 43 30 43 22Z" fill="#101114" stroke="rgba(255,255,255,.2)" stroke-width="1"/>
+        <path d="M45 19q7 4 13 0M44.500 25q7 4 14 0M47 31q5 3 10 0" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.100" stroke-linecap="round"/>
+        <g fill="none" stroke-linecap="round">
+          <path d="M20 62C27 70 22 83 16 91M35 50C42 62 35 79 31 97M70 53C65 66 72 80 77 97M84 70C80 80 85 92 81 101M44 93C51 101 59 103 67 98M26 48C30 54 29 60 25 64" stroke="rgba(0,0,0,.65)" stroke-width="2.200"/>
+          <path d="M21 61C28 69 23 82 17 90M36 49C43 61 36 78 32 96M71 52C66 65 73 79 78 96M85 69C81 79 86 91 82 100M45 92C52 100 60 102 68 97" stroke="rgba(255,255,255,.13)" stroke-width="1"/>
+        </g>
+        <ellipse cx="33" cy="68" rx="7" ry="19" transform="rotate(-16 33 68)" fill="#fff" opacity=".2" filter="url(#bagBlur)"/>
+        <path d="M24 60C22 70 22 78 25 86" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="2.200" stroke-linecap="round"/>
+        <path d="M78 60C82 70 82 78 79 84" fill="none" stroke="rgba(255,255,255,.24)" stroke-width="1.700" stroke-linecap="round"/>
+        <path d="M30 108C42 114 62 114 75 105" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="1.500" stroke-linecap="round"/>
+      </svg>
+    </div>
     <div class="belt"></div><div class="rollers"></div>
   </div>
   <div class="machine-status" id="status">AWAITING COLLECTION</div>
@@ -252,8 +410,6 @@ const receiptActions=document.getElementById('receiptActions');
 const soundToggle=document.getElementById('soundToggle');
 let audioCtx=null;
 
-
-/* ===== 3. 傳送帶聲音：馬達 + 滾軸「得得」聲 + 愈近黑洞愈大嘅吸力聲 ===== */
 let noiseBuf = null, soundUnlocked = false;
 function unlockAudio() {
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
@@ -268,7 +424,7 @@ function unlockAudio() {
   } catch (e) {}
 }
 soundToggle.addEventListener('change', () => { if (soundToggle.checked) { unlockAudio(); getCtx(); } });
- 
+
 function getCtx() {
   audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
   if (audioCtx.state === 'suspended') audioCtx.resume();
@@ -307,20 +463,12 @@ function beltSound(dur) {
     out.gain.setValueAtTime(0.0001, t); out.gain.linearRampToValueAtTime(1.7, t + 0.5);
     out.gain.setValueAtTime(1.7, end - 0.4); out.gain.linearRampToValueAtTime(0.0001, end + 0.3);
     out.connect(c.destination);
- 
-    // 馬達：起動時音調慢慢升，之後穩定
     const motor = c.createOscillator(), mf = c.createBiquadFilter(), mg = c.createGain();
     motor.type = 'sawtooth'; motor.frequency.setValueAtTime(34, t); motor.frequency.exponentialRampToValueAtTime(58, t + 0.9);
     mf.type = 'lowpass'; mf.frequency.value = 220; mg.gain.value = 0.05;
     motor.connect(mf); mf.connect(mg); mg.connect(out); motor.start(t); motor.stop(end + 0.4);
- 
-    // 皮帶滾動嘅低沉隆隆聲
     const rumble = noiseNode(c, 'lowpass', 160, 0.7, 0.22, out); rumble.s.start(t); rumble.s.stop(end + 0.4);
- 
-    // 皮帶接口經過滾軸：得、得、得
     for (let x = 0.15; x < dur - 0.2; x += 0.11 + Math.random() * 0.025) beltClack(c, out, t + x);
- 
-    // 近黑洞：吸力聲愈來愈大，最後「咚」一聲沉落去
     const suc = noiseNode(c, 'bandpass', 250, 1.2, 0.0001, out);
     suc.f.frequency.setValueAtTime(250, end - 2); suc.f.frequency.exponentialRampToValueAtTime(2200, end - 0.3);
     suc.g.gain.setValueAtTime(0.0001, end - 2); suc.g.gain.exponentialRampToValueAtTime(0.2, end - 0.4); suc.g.gain.exponentialRampToValueAtTime(0.0001, end);
@@ -331,7 +479,6 @@ function beltSound(dur) {
     th.connect(tg); tg.connect(out); th.start(end - 0.35); th.stop(end + 0.2);
   } catch (e) {}
 }
-  
 function tone(freq,duration,type='sine',volume=.035){
   if(!soundToggle.checked)return;
   try{
@@ -368,8 +515,7 @@ document.getElementById('submitBtn').addEventListener('click',()=>{
   machine.classList.remove('done');machine.classList.add('processing');
   statusText.textContent='SEALING BAG · COLLECTION IN PROGRESS';
   tone(180,.16,'square',.025);setTimeout(rustle,180);setTimeout(()=>tone(240,.22,'triangle',.025),450);
-setTimeout(()=>{statusText.textContent='CONVEYOR IN MOTION';beltSound(3.4)},800);
-  
+  setTimeout(()=>{statusText.textContent='CONVEYOR IN MOTION';beltSound(3.4)},800);
   setTimeout(()=>{statusText.textContent='DISPOSAL IN PROGRESS'},2300);
   setTimeout(()=>{
     machine.classList.remove('processing');machine.classList.add('done');
