@@ -1684,7 +1684,7 @@ const discardIndex = aiPickDiscardIndex(hand);
 // End the Mahjong game
 function finishMahjongGame(message, buttonText) {
   gameOver = true;
-playMahjongSound("win");
+playMahjongSound(message.indexOf("你輸了") !== -1 ? "lose" : "win");
   turnMessage.textContent = message;
   if (message.indexOf("你贏了") !== -1) showSouthWinEffects();
 
