@@ -1029,7 +1029,31 @@ function showRandomTableTalk(owner, tileName) {
     tableBubble.style.display = "block";
   }
 }
+function aiPickDiscardIndex(hand) {
+  const pick = list => list[Math.floor(Math.random() * list.length)];
+  if (Math.random() < 0.10) return Math.floor(Math.random() * hand.length);
+ 
+  const counts = {};
+  hand.forEach(t => { counts[t] = (counts[t] || 0) + 1; });
+ 
+  const singles = [], pairs = [];
+  hand.forEach((t, i) => {
+    if (counts[t] === 1) singles.push(i);
+    else if (counts[t] === 2) pairs.push(i);
+  });
+ 
+  if (singles.length) return pick(singles);
+ 
+  const pairTiles = new Set(pairs.map(i => hand[i]));
+  if (pairTiles.size >= 2) return pick(pairs);
+ 
+  return Math.floor(Math.random() * hand.length);
+}
 
+
+
+
+  
 function runAiTurn(position, owner) {
   if (gameOver || dealDeck.length === 0) return null;
 
