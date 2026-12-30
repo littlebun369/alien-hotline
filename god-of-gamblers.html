@@ -1774,9 +1774,7 @@ function processNextAiTurn() {
       ) {
         showPongPrompt(
           discardedTile,
-          current.position === "east"
-            ? startAiTurns
-            : processNextAiTurn
+          processNextAiTurn
         );
         return;
       }
@@ -1806,9 +1804,7 @@ function processNextAiTurn() {
       if (canSouthPong(lastDiscardedTile)) {
         showPongPrompt(
           lastDiscardedTile,
-          current.position === "east"
-            ? startAiTurns
-            : processNextAiTurn
+          processNextAiTurn
         );
         return;
       }
@@ -1853,9 +1849,7 @@ function processNextAiTurn() {
   ) {
     showPongPrompt(
       discardedTile,
-      current.position === "east"
-        ? startAiTurns
-        : processNextAiTurn
+     processNextAiTurn
     );
     return;
   }
