@@ -1578,9 +1578,7 @@ function runAiKong(position, owner, tileName) {
   }
 
   // Discard one tile after replacement draw
-  const discardIndex = Math.floor(
-    Math.random() * hand.length
-  );
+ const discardIndex = aiPickDiscardIndex(hand);
 
   const discardedTile = hand.splice(
     discardIndex, 1
@@ -1629,9 +1627,7 @@ addPongNotice(owner);
   // After Pong, AI immediately discards one tile.
   if (hand.length === 0) return false;
 
-  const discardIndex = Math.floor(
-    Math.random() * hand.length
-  );
+const discardIndex = aiPickDiscardIndex(hand);
 
   const discardedTile = hand.splice(
     discardIndex, 1
