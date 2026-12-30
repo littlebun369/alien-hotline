@@ -2209,9 +2209,7 @@ drawButton.addEventListener("click", function () {
 
   // East's opening discard, only once
   if (eastOpeningDiscardPending) {
-    const eastIndex = Math.floor(
-      Math.random() * playerHands.east.length
-    );
+    const eastIndex = aiPickDiscardIndex(playerHands.east);
 
     const eastDiscard = playerHands.east.splice(
       eastIndex, 1
