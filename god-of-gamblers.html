@@ -854,6 +854,26 @@ function renderTileFace(element, tileName) {
   const number = numbers[symbol];
   const suit = tileName.slice(1);
 
+// 萬子：上面數字（藍），下面「萬」（紅）
+  if (number && suit === "萬") {
+    element.style.color = "";
+    element.style.fontWeight = "";
+    const face = document.createElement("div");
+    face.style.cssText =
+      "display:flex;flex-direction:column;align-items:center;" +
+      "justify-content:center;width:100%;height:100%;line-height:1.1;";
+    const top = document.createElement("span");
+    top.textContent = symbol;
+    top.style.cssText = "color:#2f5f8f;font-weight:bold;";
+    const bottom = document.createElement("span");
+    bottom.textContent = "萬";
+    bottom.style.cssText = "color:#b44335;font-size:.9em;font-weight:bold;";
+    face.appendChild(top);
+    face.appendChild(bottom);
+    element.appendChild(face);
+    return;
+  }
+  
   // 萬子及字牌保留文字
  if (!number || (suit !== "筒" && suit !== "索")) {
 
