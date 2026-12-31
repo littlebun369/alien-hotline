@@ -324,14 +324,14 @@
   <!-- Header -->
   <header class="relative z-10 text-center pt-5 sm:pt-7 px-4">
     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fdfbf7]/20 border border-[#fdfbf7]/35 backdrop-blur-sm text-[#faf6ef] text-xs sm:text-sm font-medium mb-2">
-      <span>🐾 12 Zodiac Cats · 星空貓貓營火</span>
+      <span>🐾 Starry Camp · 星空營火</span>
     </div>
     <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide text-[#faf6ef] drop-shadow-[0_2px_10px_rgba(20,35,70,0.45)]">
       Meow Campfire
       <span class="block text-lg sm:text-xl md:text-2xl font-medium opacity-95 mt-0.5">營火晚會</span>
     </h1>
     <p class="text-xs sm:text-sm text-[#dce6f7] mt-1">
-      BBQ Playground · 點擊營火烤棉花糖，點擊貓貓召喚守護神 ✨
+      BBQ Playground · 點擊營火烤棉花糖，召喚守護神 
     </p>
   </header>
 
@@ -497,7 +497,7 @@
       <!-- 3 Protection Tokens -->
       <div class="mt-4">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-          <h3 class="text-sm font-bold text-[#5e5650]">🎁 Protection Tokens / 護身信物</h3>
+          <h3 class="text-sm font-bold text-[#5e5650]">Protection Tokens / 護身信物</h3>
           <span id="modal-token-meaning" class="text-[11px] sm:text-xs font-medium text-[#7a6d62] bg-[#e6e0d8] px-2.5 py-0.5 rounded-full"></span>
         </div>
         <div id="tokens-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3"></div>
@@ -979,7 +979,7 @@
     function initCampfireInteraction() {
       const fireBtn = document.getElementById('campfire-btn');
       const sparksLayer = document.getElementById('sparks-layer');
-      const puffs = ['✨', '🍡', '🔥', '☁️', '💛'];
+      const puffs = ['✨', '☄️', '🔥', '☁️', '💛'];
 
       fireBtn.addEventListener('click', () => {
         for (let i = 0; i < 6; i++) {
@@ -1022,7 +1022,7 @@
       const badge = document.getElementById('modal-element-badge');
       badge.textContent = found.element;
       badge.style.backgroundColor = found.elementColor;
-      document.getElementById('modal-ruler').textContent = `Campfire Guardian / 營火守護貓貓 · ${found.zh}`;
+      document.getElementById('modal-ruler').textContent = `Guardian / 守護貓 · ${found.zh}`;
 
       // Populate Blessing Bubble
       document.getElementById('modal-core-title').textContent = found.coreTitle;
