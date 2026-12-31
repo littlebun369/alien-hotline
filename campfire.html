@@ -419,7 +419,7 @@
         <div id="quick-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-1"></div>
       </div>
       <p class="text-center text-[11px] text-[#dce6f7]/80 mt-2">
-        12 Zodiac Signs × 6 Guardian Systems (Egypt・Greece・Angels・China・India・Japan) / 十二星座 × 六大體系守護神
+        Guardian Systems / 守護神
       </p>
     </div>
   </footer>
@@ -453,7 +453,7 @@
       <div class="relative mt-4 bg-[#fdfbf7] border-2 border-[#dfd7cc] rounded-2xl p-3.5 sm:p-4">
         <div class="absolute -top-2.5 left-7 w-4 h-4 bg-[#fdfbf7] border-l-2 border-t-2 border-[#dfd7cc] rotate-45"></div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
-          <span class="text-xs font-bold text-[#9c7e77] bg-[#ecd5d0]/60 px-2 py-0.5 rounded-full">✨ Core Energy / 共通核心能量</span>
+          <span class="text-xs font-bold text-[#9c7e77] bg-[#ecd5d0]/60 px-2 py-0.5 rounded-full">✨ Core Energy / 核心能量</span>
           <span id="modal-core-title" class="text-sm sm:text-base font-bold text-[#3d405b]"></span>
         </div>
         <p id="modal-core-desc" class="text-xs sm:text-sm leading-relaxed text-[#5e5650]"></p>
@@ -463,7 +463,7 @@
       <!-- 6 Systems Tabs & Guardian Card (Alien Bureau / Hotline / Orbitoo style) -->
       <div class="mt-4">
         <div class="flex items-center justify-between mb-2">
-          <h3 class="text-sm font-bold text-[#5e5650]">🕊️ 6-System Guardians / 六大體系守護神</h3>
+          <h3 class="text-sm font-bold text-[#5e5650]">🕊️ 6-System Guardians / 守護神</h3>
           <span class="text-[11px] text-[#8f8176]">Switch tab / 點擊頁籤切換</span>
         </div>
         <div id="system-tabs" class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 mb-3"></div>
@@ -481,7 +481,7 @@
       <!-- 3 Protection Tokens (Alien Bureau / Hotline / Orbitoo style doorway cards) -->
       <div class="mt-4">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-          <h3 class="text-sm font-bold text-[#5e5650]">🔮 3 Protection Tokens / 專屬三件護身信物</h3>
+          <h3 class="text-sm font-bold text-[#5e5650]">Protection Tokens / 護身信物</h3>
           <span id="modal-token-meaning" class="text-[11px] sm:text-xs font-medium text-[#7a6d62] bg-[#e6e0d8] px-2.5 py-0.5 rounded-full"></span>
         </div>
         <div id="tokens-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3"></div>
@@ -507,7 +507,7 @@
      * ===================================================================== */
     const ZODIAC_DATA = [
       {
-        id: 'aries', name: 'Aries', zh: '牡羊座', emoji: '🔥', symbol: '♈',
+        id: 'aries', name: 'Aries', zh: '牡羊座', 
         element: 'Fire / Mars · 火象 / 火星', elementColor: '#c98a7a',
         fur: '#fffdf8', border: '#c8c0b5', patch: '#c98a7a',
         whisper: '“Step forward bravely with the light of dawn!” / 「帶著第一道曙光的勇氣，一起無畏開創吧！」',
@@ -529,7 +529,7 @@
         tokenMeaning: 'Decisiveness & warding / 象徵決斷力、開路與驅邪'
       },
       {
-        id: 'taurus', name: 'Taurus', zh: '金牛座', emoji: '🌍', symbol: '♉',
+        id: 'taurus', name: 'Taurus', zh: '金牛座', 
         element: 'Earth / Venus · 土象 / 金星', elementColor: '#8f9e8c',
         fur: '#f7f3ea', border: '#c4baaa', patch: '#8f9e8c',
         whisper: '“The earth holds every effort you plant.” / 「大地會穩穩接住你累積的每一份努力。」',
@@ -551,7 +551,7 @@
         tokenMeaning: 'Wealth stability & calm heart / 象徵財富穩定、心輪平靜'
       },
       {
-        id: 'gemini', name: 'Gemini', zh: '雙子座', emoji: '🌬️', symbol: '♊',
+        id: 'gemini', name: 'Gemini', zh: '雙子座', 
         element: 'Air / Mercury · 風象 / 水星', elementColor: '#8b9aa6',
         fur: '#f2f5f7', border: '#b8c0c7', patch: '#8b9aa6',
         whisper: '“May your ideas flow like the night breeze.” / 「願你的靈感永遠像晚風一樣自由流動！」',
@@ -573,7 +573,7 @@
         tokenMeaning: 'Clear mind & safe travel / 象徵智慧開啟、旅途與溝通平安'
       },
       {
-        id: 'cancer', name: 'Cancer', zh: '巨蟹座', emoji: '💧', symbol: '♋',
+        id: 'cancer', name: 'Cancer', zh: '巨蟹座', 
         element: 'Water / Moon · 水象 / 月亮', elementColor: '#88a1a1',
         fur: '#f5f7f6', border: '#b8c4c2', patch: '#88a1a1',
         whisper: '“No matter the tide, this camp is always your safe harbor.” / 「不管外面潮汐怎麼變化，這裡永遠是最安心的避風港。」',
@@ -595,7 +595,7 @@
         tokenMeaning: 'Emotional healing & home / 象徵情緒療癒、家庭守護'
       },
       {
-        id: 'leo', name: 'Leo', zh: '獅子座', emoji: '🔥', symbol: '♌',
+        id: 'leo', name: 'Leo', zh: '獅子座', 
         element: 'Fire / Sun · 火象 / 太陽', elementColor: '#c9a373',
         fur: '#fffaf2', border: '#cfbfa6', patch: '#4d4945',
         whisper: '“You are already a shining little sun—lift your chin and glow!” / 「抬起頭，讓自信的光芒照亮大家！」',
@@ -617,7 +617,7 @@
         tokenMeaning: 'Radiant aura & positivity / 象徵正能量氣場、驅散陰霾'
       },
       {
-        id: 'virgo', name: 'Virgo', zh: '處女座', emoji: '🌍', symbol: '♍',
+        id: 'virgo', name: 'Virgo', zh: '處女座', 
         element: 'Earth / Mercury · 土象 / 水星', elementColor: '#8d9e8a',
         fur: '#f6f7f2', border: '#c0c4b7', patch: '#a3b39a',
         whisper: '“Be gentle with yourself.” / 「別給自己太大壓力，身心平安最重要喔。」',
@@ -639,7 +639,7 @@
         tokenMeaning: 'Clear thoughts & wellness / 象徵思緒清明、身心健康'
       },
       {
-        id: 'libra', name: 'Libra', zh: '天秤座', emoji: '🌬️', symbol: '♎',
+        id: 'libra', name: 'Libra', zh: '天秤座', 
         element: 'Air / Venus · 風象 / 金星', elementColor: '#a89ab5',
         fur: '#f7f3f7', border: '#c4bcc9', patch: '#a89ab5',
         whisper: '“May your heart stay balanced.” / 「願你的人際與內心永遠平衡溫柔。」',
@@ -661,7 +661,7 @@
         tokenMeaning: 'Harmony & fairness / 象徵人際和諧、公正與好人緣'
       },
       {
-        id: 'scorpio', name: 'Scorpio', zh: '天蠍座', emoji: '💧', symbol: '♏',
+        id: 'scorpio', name: 'Scorpio', zh: '天蠍座', 
         element: 'Water / Pluto·Mars · 水象 / 冥王・火星', elementColor: '#8d8ca8',
         fur: '#f2f1f5', border: '#b8b6c4', patch: '#4d4945',
         whisper: '“Every rebirth makes you glow.” / 「每次蛻變都會讓你更閃亮。」',
@@ -683,7 +683,7 @@
         tokenMeaning: 'Renewal & deep insight / 象徵危機轉化、防小人與深層洞察'
       },
       {
-        id: 'sagittarius', name: 'Sagittarius', zh: '射手座', emoji: '🔥', symbol: '♐',
+        id: 'sagittarius', name: 'Sagittarius', zh: '射手座', 
         element: 'Fire / Jupiter · 火象 / 木星', elementColor: '#b58d84',
         fur: '#faf5f0', border: '#c9bdb3', patch: '#b58d84',
         whisper: '“Good fortune always travels with you!” / 「好運會一直陪你遠行的！」',
@@ -705,7 +705,7 @@
         tokenMeaning: 'Good luck & safe travel / 象徵好運擴張、遠行平安'
       },
       {
-        id: 'capricorn', name: 'Capricorn', zh: '摩羯座', emoji: '🌍', symbol: '♑',
+        id: 'capricorn', name: 'Capricorn', zh: '摩羯座', 
         element: 'Earth / Saturn · 土象 / 土星', elementColor: '#8d9b8e',
         fur: '#f5f4f0', border: '#c2bfb8', patch: '#7d7873',
         whisper: '“Time is preparing quiet rewards for you.” / 「時間一定會替你的毅力準備驚喜。」',
@@ -727,7 +727,7 @@
         tokenMeaning: 'Resilience & steady growth / 象徵事業穩固、抗壓與累積'
       },
       {
-        id: 'aquarius', name: 'Aquarius', zh: '水瓶座', emoji: '🌬️', symbol: '♒',
+        id: 'aquarius', name: 'Aquarius', zh: '水瓶座', 
         element: 'Air / Uranus·Saturn · 風象 / 天王・土星', elementColor: '#7f9eb8',
         fur: '#f0f5fa', border: '#b6c5d4', patch: '#7f9eb8',
         whisper: '“Sparked—stay brightly independent!” / 「願你永遠保有獨立又閃亮的靈魂！」',
@@ -749,7 +749,7 @@
         tokenMeaning: 'Fresh sparks & clarity / 象徵靈感迸發、獨立清醒'
       },
       {
-        id: 'pisces', name: 'Pisces', zh: '雙魚座', emoji: '💧', symbol: '♓',
+        id: 'pisces', name: 'Pisces', zh: '雙魚座', 
         element: 'Water / Neptune·Jupiter · 水象 / 海王・木星', elementColor: '#8aa9c2',
         fur: '#f3f7fa', border: '#b8c8d4', patch: '#8aa9c2',
         whisper: '“Trust your gentle intuition.” / 「溫柔的直覺會一直牽著你的手往前走。」',
