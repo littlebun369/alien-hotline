@@ -105,13 +105,14 @@
     }
     .cb-susu .s-patch {
       position: absolute;
-      top: 1px;
-      right: 7px;
-      width: 14px;
-      height: 10px;
+      top: -2px;
+      right: 4px;
+      width: 22px;
+      height: 16px;
       background: var(--cat-patch, #4d4945);
       border-radius: 50%;
-      transform: rotate(-20deg);
+      transform: rotate(-16deg);
+      box-shadow: inset 0 -1px 2px rgba(0, 0, 0, 0.12);
     }
     .cb-susu .s-eye {
       position: absolute;
@@ -143,6 +144,8 @@
       opacity: 0.6;
     }
     .cb-susu .s-bl { left: 7px; }
+    .cb-susu .s-br { right: 7px; }
+
     /* Minimal soft collar + zodiac tag below head (Black & White) */
     .s-collar-wrap {
       position: relative;
@@ -161,8 +164,8 @@
     }
     .s-tag {
       margin-top: -4px;
-      width: 19px;
-      height: 19px;
+      width: 20px;
+      height: 20px;
       border-radius: 50%;
       background: #ffffff;
       border: 1.5px solid #000000;
@@ -173,7 +176,8 @@
       font-size: 10px;
       font-weight: 700;
       font-family: 'Quicksand', sans-serif;
-      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.18);
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.22);
+      font-variant-emoji: text;
     }
 
     /* Gentle bob animation for cats */
@@ -223,8 +227,8 @@
     .campfire-glow { animation: glowPulse 2.8s ease-in-out infinite; }
 
     @keyframes swaySkewer {
-      0%, 100% { transform: rotate(-3deg); }
-      50% { transform: rotate(4deg); }
+      0%, 100% { transform: translate(-50%, -50%) rotate(-3deg); }
+      50% { transform: translate(-50%, -50%) rotate(4deg); }
     }
     .skewer-sway { animation: swaySkewer 3.2s ease-in-out infinite; transform-origin: bottom center; }
 
@@ -242,7 +246,7 @@
       z-index: 40;
     }
 
-    /* Alien Bureau / Hotline / Orbitoo style rounded soft illustration cards */
+    /* Rounded soft illustration cards */
     .illus-card {
       background: #fdfbf7;
       border: 2px solid #dfd7cc;
@@ -280,10 +284,27 @@
 
   <!-- Sky Decor Layer -->
   <div id="sky-layer" class="fixed inset-0 pointer-events-none overflow-hidden z-0">
-    <!-- Soft Crescent Moon -->
-    <svg class="absolute top-6 right-6 sm:top-8 sm:right-12 w-16 h-16 sm:w-20 sm:h-20 drop-shadow-[0_0_18px_rgba(248,238,210,0.65)]" viewBox="0 0 100 100" fill="none">
-      <path d="M62 14a36 36 0 1 0 24 62 30 30 0 1 1-24-62z" fill="#f7eed8" stroke="#e4d6b8" stroke-width="1.5"/>
-    </svg>
+    <!-- Random Fireworks Canvas Layer -->
+    <canvas id="fireworks-canvas" class="absolute inset-0 w-full h-full pointer-events-none"></canvas>
+
+    <!-- Soft Full Pink Moon -->
+    <div class="absolute top-5 right-6 sm:top-7 sm:right-12 w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-[radial-gradient(circle,rgba(247,205,216,0.55)_0%,rgba(242,182,198,0.18)_55%,rgba(242,182,198,0)_75%)] flex items-center justify-center">
+      <svg class="w-14 h-14 sm:w-[72px] sm:h-[72px] drop-shadow-[0_0_22px_rgba(247,196,212,0.85)]" viewBox="0 0 100 100" fill="none">
+        <defs>
+          <radialGradient id="pinkMoonGrad" cx="38%" cy="34%" r="68%">
+            <stop offset="0%" stop-color="#fdebf0"/>
+            <stop offset="55%" stop-color="#f7cdd8"/>
+            <stop offset="100%" stop-color="#ea9fb5"/>
+          </radialGradient>
+        </defs>
+        <circle cx="50" cy="50" r="42" fill="url(#pinkMoonGrad)" stroke="#f2b6c6" stroke-width="1.5"/>
+        <!-- Subtle soft pink craters -->
+        <circle cx="34" cy="38" r="7" fill="#e69bb1" opacity="0.32"/>
+        <circle cx="62" cy="32" r="5" fill="#e69bb1" opacity="0.26"/>
+        <circle cx="56" cy="60" r="9" fill="#e69bb1" opacity="0.24"/>
+        <circle cx="36" cy="66" r="4" fill="#e69bb1" opacity="0.22"/>
+      </svg>
+    </div>
 
     <!-- Drifting Morandi Clouds -->
     <svg class="cloud absolute top-14 left-4 sm:left-16 w-28 sm:w-36 opacity-30" viewBox="0 0 140 50">
@@ -303,14 +324,14 @@
   <!-- Header -->
   <header class="relative z-10 text-center pt-5 sm:pt-7 px-4">
     <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#fdfbf7]/20 border border-[#fdfbf7]/35 backdrop-blur-sm text-[#faf6ef] text-xs sm:text-sm font-medium mb-2">
-     
+      <span>🐾 12 Zodiac Cats · 星空貓貓營火</span>
     </div>
     <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide text-[#faf6ef] drop-shadow-[0_2px_10px_rgba(20,35,70,0.45)]">
       Meow Campfire
       <span class="block text-lg sm:text-xl md:text-2xl font-medium opacity-95 mt-0.5">營火晚會</span>
     </h1>
     <p class="text-xs sm:text-sm text-[#dce6f7] mt-1">
-      BBQ Playground · 
+      BBQ Playground · 點擊營火烤棉花糖，點擊貓貓召喚守護神 ✨
     </p>
   </header>
 
@@ -329,7 +350,7 @@
       <!-- Decorative Floating Cotton Candy Skewer (Left of Campfire) -->
       <div
         aria-hidden="true"
-        class="skewer-sway absolute left-[28%] top-[52%] -translate-x-1/2 -translate-y-1/2 w-10 h-14 sm:w-12 sm:h-16 z-10 pointer-events-none"
+        class="skewer-sway absolute left-[28%] top-[52%] w-10 h-14 sm:w-12 sm:h-16 z-10 pointer-events-none"
       >
         <svg viewBox="0 0 60 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <line x1="30" y1="84" x2="30" y2="42" stroke="#b09c88" stroke-width="3.5"/>
@@ -341,7 +362,7 @@
       <!-- Decorative Floating Marshmallow Skewer (Right of Campfire) -->
       <div
         aria-hidden="true"
-        class="skewer-sway absolute left-[72%] top-[50%] -translate-x-1/2 -translate-y-1/2 w-10 h-14 sm:w-12 sm:h-16 z-10 pointer-events-none"
+        class="skewer-sway absolute left-[72%] top-[50%] w-10 h-14 sm:w-12 sm:h-16 z-10 pointer-events-none"
         style="animation-delay: -1.6s;"
       >
         <svg viewBox="0 0 60 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -360,7 +381,7 @@
       >
         <div class="campfire-glow absolute inset-[-22%] rounded-full bg-[radial-gradient(circle,rgba(244,192,132,0.72)_0%,rgba(220,148,112,0.28)_42%,rgba(220,148,112,0)_72%)] pointer-events-none"></div>
 
-        <!-- Hand-drawn rounded line campfire matching Alien Bureau / Orbitoo vibe -->
+        <!-- Hand-drawn rounded line campfire -->
         <svg class="relative w-full h-full drop-shadow-[0_6px_14px_rgba(30,25,35,0.28)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95" viewBox="0 0 180 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <!-- Stones -->
           <ellipse cx="90" cy="138" rx="52" ry="18" fill="#a89e92" opacity="0.32" />
@@ -412,16 +433,11 @@
     </div>
   </main>
 
-  <!-- Bottom Quick-Select Bar -->
+  <!-- Minimal Clean Footer -->
   <footer class="relative z-10 pb-5 px-3">
-    <div class="max-w-4xl mx-auto">
-      <div class="bg-[#fdfbf7]/18 backdrop-blur-md border border-[#fdfbf7]/30 rounded-2xl p-2 shadow-lg">
-        <div id="quick-bar" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-1"></div>
-      </div>
-      <p class="text-center text-[11px] text-[#dce6f7]/80 mt-2">
-        Guardian Systems / 守護神
-      </p>
-    </div>
+    <p class="text-center text-[11px] sm:text-xs text-[#dce6f7]/85">
+      Guardian Systems / 守護神 · Click any cat around the campfire to view
+    </p>
   </footer>
 
   <!-- Guardian Summoning Modal -->
@@ -460,7 +476,7 @@
         <p id="modal-cat-whisper" class="text-xs text-[#8f8176] italic mt-2 pt-2 border-t border-dashed border-[#dfd7cc]"></p>
       </div>
 
-      <!-- 6 Systems Tabs & Guardian Card (Alien Bureau / Hotline / Orbitoo style) -->
+      <!-- 6 Systems Tabs & Guardian Card -->
       <div class="mt-4">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-sm font-bold text-[#5e5650]">🕊️ 6-System Guardians / 守護神</h3>
@@ -478,10 +494,10 @@
         </div>
       </div>
 
-      <!-- 3 Protection Tokens (Alien Bureau / Hotline / Orbitoo style doorway cards) -->
+      <!-- 3 Protection Tokens -->
       <div class="mt-4">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
-          <h3 class="text-sm font-bold text-[#5e5650]">Protection Tokens / 護身信物</h3>
+          <h3 class="text-sm font-bold text-[#5e5650]">🎁 Protection Tokens / 護身信物</h3>
           <span id="modal-token-meaning" class="text-[11px] sm:text-xs font-medium text-[#7a6d62] bg-[#e6e0d8] px-2.5 py-0.5 rounded-full"></span>
         </div>
         <div id="tokens-grid" class="grid grid-cols-3 gap-2.5 sm:gap-3"></div>
@@ -503,36 +519,63 @@
     ];
 
     /* =====================================================================
-     * 2. Complete 12 Zodiac Data (Bilingual EN / 中文)
+     * 2. Hand-Drawn SVG Icons for Guardians & Protection Tokens
+     * ===================================================================== */
+    const SVG_ICONS = {
+      isis: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#8f8176" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40 C22 22, 34 24, 40 36 C46 24, 58 22, 68 40 C56 46, 46 44, 40 38 C34 44, 24 46, 12 40 Z" fill="#f3d49b"/><circle cx="40" cy="24" r="6" fill="#e8a58c"/><path d="M40 38 L40 62"/></svg>`,
+      sword: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#6b625b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12 L46 44 L40 50 L34 44 Z" fill="#dfe6ec"/><line x1="26" y1="48" x2="54" y2="48" stroke="#c8a57a" stroke-width="4"/><line x1="40" y1="48" x2="40" y2="66" stroke="#8f8176" stroke-width="4"/><circle cx="40" cy="68" r="3" fill="#c8a57a"/></svg>`,
+      spear: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#6b625b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="40" y1="24" x2="40" y2="70" stroke="#a68a6d" stroke-width="3.5"/><path d="M40 10 L48 26 L40 30 L32 26 Z" fill="#dfe6ec"/></svg>`,
+      flame: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#9c7e77" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 14 C24 34, 20 48, 26 60 C32 68, 48 68, 54 60 C60 48, 56 34, 40 14 Z" fill="#e8a58c"/><path d="M40 32 C32 42, 30 50, 34 58 C37 62, 43 62, 46 58 C50 50, 48 42, 40 32 Z" fill="#f3d49b"/></svg>`,
+      lotus: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#9c7e77" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M40 18 C32 30, 32 46, 40 54 C48 46, 48 30, 40 18 Z" fill="#f7cdd8"/><path d="M40 54 C28 50, 18 40, 18 28 C28 30, 36 40, 40 54 Z" fill="#ecd5d0"/><path d="M40 54 C52 50, 62 40, 62 28 C52 30, 44 40, 40 54 Z" fill="#ecd5d0"/><path d="M22 58 Q40 66 58 58" stroke="#8f9e8c" stroke-width="3"/></svg>`,
+      gem: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#6d8268" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="40,14 60,30 52,62 28,62 20,30" fill="#cfe0c8"/><polyline points="20,30 40,36 60,30"/><line x1="40" y1="36" x2="40" y2="62"/></svg>`,
+      cornucopia: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#8f8176" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 52 C20 34, 42 20, 60 22 C54 34, 44 50, 26 56 Z" fill="#f3d49b"/><circle cx="24" cy="54" r="8" fill="#ecd5d0"/><circle cx="30" cy="48" r="5" fill="#cfe0c8"/></svg>`,
+      key: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#8f8176" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="28" cy="40" r="12" fill="#f3d49b"/><circle cx="28" cy="40" r="4" fill="#fdfbf7"/><line x1="40" y1="40" x2="66" y2="40"/><line x1="56" y1="40" x2="56" y2="50"/><line x1="63" y1="40" x2="63" y2="48"/></svg>`,
+      caduceus: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#7c8b99" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="40" y1="16" x2="40" y2="66" stroke-width="3"/><circle cx="40" cy="14" r="4" fill="#f3d49b"/><path d="M26 24 Q40 34 54 24" stroke="#8b9aa6"/><path d="M30 40 Q40 32 50 40 Q40 48 30 56" /></svg>`,
+      quill: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#7c8b99" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M58 16 C40 18, 28 34, 24 58 C38 54, 54 40, 58 16 Z" fill="#dfe6ec"/><line x1="20" y1="64" x2="56" y2="18"/></svg>`,
+      moon: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#88a1a1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M48 16 A24 24 0 1 0 64 52 A18 18 0 1 1 48 16 Z" fill="#dfe6ec"/></svg>`,
+      chalice: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#88a1a1" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20 H56 L50 42 A10 10 0 0 1 30 42 Z" fill="#e0ecec"/><line x1="40" y1="52" x2="40" y2="64"/><line x1="28" y1="64" x2="52" y2="64"/></svg>`,
+      pearl: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#b8c4c2" stroke-width="2.4"><circle cx="40" cy="40" r="18" fill="#fdfbf7"/><path d="M32 32 A12 12 0 0 1 46 28" stroke="#dfe6ec" stroke-width="3" stroke-linecap="round"/></svg>`,
+      sun: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#c9a373" stroke-width="2.6" stroke-linecap="round"><circle cx="40" cy="40" r="14" fill="#f3d49b"/><line x1="40" y1="12" x2="40" y2="20"/><line x1="40" y1="60" x2="40" y2="68"/><line x1="12" y1="40" x2="20" y2="40"/><line x1="60" y1="40" x2="68" y2="40"/><line x1="20" y1="20" x2="26" y2="26"/><line x1="54" y1="54" x2="60" y2="60"/><line x1="60" y1="20" x2="54" y2="26"/><line x1="26" y1="54" x2="20" y2="60"/></svg>`,
+      gold: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#b09468" stroke-width="2.4" stroke-linejoin="round"><polygon points="20,56 30,36 50,36 60,56" fill="#f3d49b"/><polygon points="26,36 33,24 47,24 54,36" fill="#fae6b8"/></svg>`,
+      lion: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#9c7e77" stroke-width="2.4" stroke-linecap="round"><circle cx="40" cy="40" r="22" fill="#e8a58c"/><circle cx="40" cy="42" r="14" fill="#f7f1e6"/><circle cx="35" cy="40" r="2" fill="#4d4945"/><circle cx="45" cy="40" r="2" fill="#4d4945"/><path d="M37 46 L40 49 L43 46" /></svg>`,
+      wheat: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#b09468" stroke-width="2.4" stroke-linecap="round"><line x1="40" y1="68" x2="40" y2="16"/><ellipse cx="32" cy="28" rx="6" ry="4" transform="rotate(-30 32 28)" fill="#f3d49b"/><ellipse cx="48" cy="28" rx="6" ry="4" transform="rotate(30 48 28)" fill="#f3d49b"/><ellipse cx="32" cy="42" rx="6" ry="4" transform="rotate(-30 32 42)" fill="#f3d49b"/><ellipse cx="48" cy="42" rx="6" ry="4" transform="rotate(30 48 42)" fill="#f3d49b"/></svg>`,
+      herb: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#6d8268" stroke-width="2.4" stroke-linecap="round"><path d="M24 60 Q40 44 56 20"/><ellipse cx="36" cy="36" rx="10" ry="5" transform="rotate(-25 36 36)" fill="#cfe0c8"/><ellipse cx="46" cy="44" rx="10" ry="5" transform="rotate(25 46 44)" fill="#cfe0c8"/></svg>`,
+      scale: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#7a6d62" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="40" y1="16" x2="40" y2="62"/><line x1="26" y1="62" x2="54" y2="62"/><line x1="20" y1="26" x2="60" y2="26"/><path d="M14 42 H26 L20 26 Z" fill="#dfd8e6"/><path d="M54 42 H66 L60 26 Z" fill="#dfd8e6"/></svg>`,
+      mirror: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#8b9aa6" stroke-width="2.6"><circle cx="40" cy="32" r="16" fill="#dfe6ec"/><line x1="40" y1="48" x2="40" y2="66"/><line x1="32" y1="66" x2="48" y2="66"/></svg>`,
+      feather: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#8f8176" stroke-width="2.4" stroke-linecap="round"><path d="M54 18 C36 18, 22 36, 22 60 C38 56, 54 42, 54 18 Z" fill="#dfd8e6"/><line x1="20" y1="64" x2="52" y2="20"/></svg>`,
+      star: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#c9a373" stroke-width="2.4" stroke-linejoin="round"><polygon points="40,14 47,31 66,33 52,46 56,64 40,54 24,64 28,46 14,33 33,31" fill="#f3d49b"/></svg>`
+    };
+
+    /* =====================================================================
+     * 3. Complete 12 Zodiac Data (Distinct Head Mark Colors + B&W Symbols)
      * ===================================================================== */
     const ZODIAC_DATA = [
-   {
-  id: 'aries', name: 'Aries', zh: '牡羊座', 
-  element: 'Fire / Mars · 火象 / 火星', elementColor: '#c98a7a',
-  fur: '#fffdf8', border: '#c8c0b5', patch: '#c98a7a',
-  whisper: '“Step forward with the light of dawn.” / 「帶著曙光的勇氣向前邁進。」',
-  coreTitle: 'Courage & New Beginnings / 勇氣與開創',
-  coreDesc: 'Focuses on bold action, cutting through hesitation, and protecting others. / 強調果敢行動、破除猶豫與守護他人。',
-  guardians: {
-    egypt:  { name: 'Isis / 伊西斯', svg: 'isis', note: 'Winged goddess bringing gentle strength. / 展開雙翼，帶來溫柔而堅定的力量。' },
-    greece: { name: 'Ares / 阿瑞斯', svg: 'sword', note: 'God of war clearing the path ahead. / 勇猛戰神，為你開闢前方道路。' },
-    angel:  { name: 'Camael & Michael / 沙姆埃爾・米迦勒', svg: 'sword', note: 'Archangels cutting away doubt with light. / 以光之劍斬斷猶豫，守護新的開始。' },
-    china:  { name: 'Manjushri & Mahasthamaprapta / 文殊・勢至菩薩', svg: 'flame', note: 'Wisdom and light guiding your way. / 以智慧與光明照亮前路。' },
-    india:  { name: 'Skanda / 室建陀', svg: 'spear', note: 'Protector with a spear blocking negativity. / 手持長矛，驅散阻礙與負能量。' },
-    japan:  { name: 'Monju & Seishi / 文殊・勢至菩薩', svg: 'flame', note: 'Calm protection for clear judgment. / 沉著庇佑，帶來清晰的判斷力。' }
-  },
-  tokens: [
-    { label: 'Sword / 寶劍', icon: 'sword', tint: '#dfe6ec' },
-    { label: 'Spear / 長矛', icon: 'spear', tint: '#e6e0d8' },
-    { label: 'Flame / 火焰', icon: 'flame', tint: '#ecd5d0' }
-  ],
-  tokenMeaning: 'Decisiveness & protection / 象徵決斷與守護'
-},
-  
-     {
-        id: 'taurus', name: 'Taurus', zh: '金牛座', 
+      {
+        id: 'aries', name: 'Aries', zh: '牡羊座', symbol: '♈︎',
+        element: 'Fire / Mars · 火象 / 火星', elementColor: '#c98a7a',
+        fur: '#fffdf8', border: '#c8c0b5', patch: '#d97a66',
+        whisper: '“Step forward with the light of dawn.” / 「帶著曙光的勇氣向前邁進。」',
+        coreTitle: 'Courage & New Beginnings / 勇氣與開創',
+        coreDesc: 'Focuses on bold action, cutting through hesitation, and protecting others. / 強調果敢行動、破除猶豫與守護他人。',
+        guardians: {
+          egypt:  { name: 'Isis / 伊西斯', svg: 'isis', note: 'Winged goddess bringing gentle strength. / 展開雙翼，帶來溫柔而堅定的力量。' },
+          greece: { name: 'Ares / 阿瑞斯', svg: 'sword', note: 'God of war clearing the path ahead. / 勇猛戰神，為你開闢前方道路。' },
+          angel:  { name: 'Camael & Michael / 沙姆埃爾・米迦勒', svg: 'sword', note: 'Archangels cutting away doubt with light. / 以光之劍斬斷猶豫，守護新的開始。' },
+          china:  { name: 'Manjushri & Mahasthamaprapta / 文殊・勢至菩薩', svg: 'flame', note: 'Wisdom and light guiding your way. / 以智慧與光明照亮前路。' },
+          india:  { name: 'Skanda / 室建陀', svg: 'spear', note: 'Protector with a spear blocking negativity. / 手持長矛，驅散阻礙與負能量。' },
+          japan:  { name: 'Monju & Seishi / 文殊・勢至菩薩', svg: 'flame', note: 'Calm protection for clear judgment. / 沉著庇佑，帶來清晰的判斷力。' }
+        },
+        tokens: [
+          { label: 'Sword / 寶劍', icon: 'sword', tint: '#dfe6ec' },
+          { label: 'Spear / 長矛', icon: 'spear', tint: '#e6e0d8' },
+          { label: 'Flame / 火焰', icon: 'flame', tint: '#ecd5d0' }
+        ],
+        tokenMeaning: 'Decisiveness & protection / 象徵決斷與守護'
+      },
+      {
+        id: 'taurus', name: 'Taurus', zh: '金牛座', symbol: '♉︎',
         element: 'Earth / Venus · 土象 / 金星', elementColor: '#8f9e8c',
-        fur: '#f7f3ea', border: '#c4baaa', patch: '#8f9e8c',
+        fur: '#f7f3ea', border: '#c4baaa', patch: '#7b9c76',
         whisper: '“The earth holds every effort you plant.” / 「大地會穩穩接住你的每一份努力。」',
         coreTitle: 'Abundance, Stability & Beauty / 豐盛、穩定與美感',
         coreDesc: 'Focuses on steady rewards, sensory calm, and lasting wealth. / 強調穩健累積、感官和諧與踏實豐盛。',
@@ -552,9 +595,9 @@
         tokenMeaning: 'Wealth stability & calm heart / 象徵財富穩定與內心平靜'
       },
       {
-        id: 'gemini', name: 'Gemini', zh: '雙子座', 
+        id: 'gemini', name: 'Gemini', zh: '雙子座', symbol: '♊︎',
         element: 'Air / Mercury · 風象 / 水星', elementColor: '#8b9aa6',
-        fur: '#f2f5f7', border: '#b8c0c7', patch: '#8b9aa6',
+        fur: '#f2f5f7', border: '#b8c0c7', patch: '#6c98b5',
         whisper: '“May your ideas flow like the night breeze.” / 「願你的靈感像晚風一樣自由流動。」',
         coreTitle: 'Wisdom, Bridges & Agility / 智慧傳遞、橋樑與靈活',
         coreDesc: 'Highlights clear thinking, smooth communication, and helpful connections. / 強調思維清晰、順暢溝通與跨界連結。',
@@ -574,9 +617,9 @@
         tokenMeaning: 'Clear mind & safe travel / 象徵思緒清晰與旅途順暢'
       },
       {
-        id: 'cancer', name: 'Cancer', zh: '巨蟹座', 
+        id: 'cancer', name: 'Cancer', zh: '巨蟹座', symbol: '♋︎',
         element: 'Water / Moon · 水象 / 月亮', elementColor: '#88a1a1',
-        fur: '#f5f7f6', border: '#b8c4c2', patch: '#88a1a1',
+        fur: '#f5f7f6', border: '#b8c4c2', patch: '#5f9ea0',
         whisper: '“This camp is always your safe harbor.” / 「這裡永遠是你安心的避風港。」',
         coreTitle: 'Shelter, Intuition & Home / 庇護、直覺與家園',
         coreDesc: 'Centers on gentle care, emotional safety, and family warmth. / 圍繞溫柔守護、安全感與家庭溫暖。',
@@ -596,9 +639,9 @@
         tokenMeaning: 'Emotional calm & home / 象徵情緒安穩與家庭守護'
       },
       {
-        id: 'leo', name: 'Leo', zh: '獅子座', 
+        id: 'leo', name: 'Leo', zh: '獅子座', symbol: '♌︎',
         element: 'Fire / Sun · 火象 / 太陽', elementColor: '#c9a373',
-        fur: '#fffaf2', border: '#cfbfa6', patch: '#4d4945',
+        fur: '#fffaf2', border: '#cfbfa6', patch: '#d9a441',
         whisper: '“Lift your chin and let your light shine.” / 「抬起頭，讓自信的光芒發亮。」',
         coreTitle: 'Radiance, Creation & Leadership / 光明、創造與領導',
         coreDesc: 'Focuses on warm confidence, creative spark, and bright energy. / 強調自信發光、創造力與溫暖氣場。',
@@ -618,9 +661,9 @@
         tokenMeaning: 'Bright aura & positivity / 象徵正能量氣場與明亮自信'
       },
       {
-        id: 'virgo', name: 'Virgo', zh: '處女座', 
+        id: 'virgo', name: 'Virgo', zh: '處女座', symbol: '♍︎',
         element: 'Earth / Mercury · 土象 / 水星', elementColor: '#8d9e8a',
-        fur: '#f6f7f2', border: '#c0c4b7', patch: '#a3b39a',
+        fur: '#f6f7f2', border: '#c0c4b7', patch: '#9eb078',
         whisper: '“Be gentle with yourself.” / 「對自己溫柔一點，平安最重要。」',
         coreTitle: 'Order, Craft & Healing / 秩序、技藝與療癒',
         coreDesc: 'Focuses on careful craft, mental clarity, and restorative balance. / 強調細膩技藝、思緒清晰與身心平衡。',
@@ -640,9 +683,9 @@
         tokenMeaning: 'Clear thoughts & wellness / 象徵思緒清明與身心健康'
       },
       {
-        id: 'libra', name: 'Libra', zh: '天秤座', 
+        id: 'libra', name: 'Libra', zh: '天秤座', symbol: '♎︎',
         element: 'Air / Venus · 風象 / 金星', elementColor: '#a89ab5',
-        fur: '#f7f3f7', border: '#c4bcc9', patch: '#a89ab5',
+        fur: '#f7f3f7', border: '#c4bcc9', patch: '#b48ead',
         whisper: '“May your heart stay balanced.” / 「願你的人際與內心保持平衡溫柔。」',
         coreTitle: 'Balance, Harmony & Art / 平衡、和諧與藝術',
         coreDesc: 'Focuses on fairness, inner calm, and graceful relationships. / 強調公平、內心平靜與和諧關係。',
@@ -655,479 +698,350 @@
           japan:  { name: 'Amida Nyorai / 阿彌陀如來', svg: 'feather', note: 'Clear compassion reflecting mutual respect. / 澄明慈悲，照見善意與互相尊重。' }
         },
         tokens: [
-          { label: 'Scales / 天秤', icon: 'scale', tint: '#e6e0d8' },
-          { label: 'Feather / 真理之羽', icon: 'feather', tint: '#dfd8e6' },
-          { label: 'Mirror / 鏡子', icon: 'mirror', tint: '#dfe6ec' }
+          { label: 'Scale / 天秤', icon: 'scale', tint: '#dfd8e6' },
+          { label: 'Mirror / 明鏡', icon: 'mirror', tint: '#dfe6ec' },
+          { label: 'Feather / 羽毛', icon: 'feather', tint: '#f7f4ef' }
         ],
-        tokenMeaning: 'Harmony & fairness / 象徵人際和諧、公正與好人緣'
+        tokenMeaning: 'Harmony & fairness / 象徵平衡和諧與好人緣'
       },
       {
-        id: 'scorpio', name: 'Scorpio', zh: '天蠍座', 
-        element: 'Water / Pluto·Mars · 水象 / 冥王・火星', elementColor: '#8d8ca8',
-        fur: '#f2f1f5', border: '#b8b6c4', patch: '#4d4945',
-        whisper: '“Every rebirth makes you glow.” / 「每次蛻變都會讓你更閃亮。」',
-        coreTitle: 'Rebirth, Insight & Renewal / 蛻變、洞察與重生',
-        coreDesc: 'Focuses on moving through change, deep insight, and fresh renewal. / 強調穿越低谷、深度洞察與迎來新生。',
+        id: 'scorpio', name: 'Scorpio', zh: '天蠍座', symbol: '♏︎',
+        element: 'Water / Pluto · 水象 / 冥王星', elementColor: '#8d7a8a',
+        fur: '#f5f2f5', border: '#bfb6bf', patch: '#7a5c75',
+        whisper: '“Your quiet strength shines deepest at night.” / 「你安靜的韌性，在夜裡最為閃耀。」',
+        coreTitle: 'Transformation & Insight / 蛻變與洞察',
+        coreDesc: 'Centers on deep resilience, inner truth, and protective intuition. / 強調深層韌性、洞察力與自我蛻變。',
         guardians: {
-          egypt:  { name: 'Osiris / 歐西里斯', svg: 'phoenix', note: 'Lord of rebirth guiding you toward renewal. / 重生之神，引導走向更豐盛的新生。' },
-          greece: { name: 'Hades / 黑帝斯', svg: 'obsidian', note: 'Quiet strength shielding you and revealing truth. / 深邃守護，隔絕紛擾、看清真相。' },
-          angel:  { name: 'Jeremiel & Azrael / 耶利米爾・愛瑟瑞爾', svg: 'obsidian', note: 'Gentle angels easing transition toward peace. / 溫柔天使，陪伴放下過去、輕盈前行。' },
-          china:  { name: 'Amitabha / 阿彌陀佛', svg: 'lotus_lamp', note: 'A lotus lantern glowing peacefully in the dark. / 慈悲蓮燈在黑暗中發光，帶來安定。' },
-          india:  { name: 'Kali & Shiva / 迦梨女神・濕婆', svg: 'phoenix', note: 'Transformative power turning change into growth. / 轉化力量，把挑戰化為蛻變契機。' },
-          japan:  { name: 'Amida Nyorai / 阿彌陀如來', svg: 'lotus_lamp', note: 'Deep compassion clarifying your intuition. / 深邃庇佑，讓直覺與洞察更清明。' }
+          egypt:  { name: 'Anubis & Isis / 阿努比斯・伊西斯', svg: 'key', note: 'Guardians guiding safe renewal and insight. / 守護靈魂蛻變，帶來清晰直覺。' },
+          greece: { name: 'Hades & Persephone / 黑帝斯・泊瑟芬', svg: 'gem', note: 'Depth and rebirth turning trials into strength. / 走過深處，迎來更堅韌的重生。' },
+          angel:  { name: 'Azrael / 阿茲拉爾', svg: 'feather', note: 'Gentle transition angel bringing calm closure. / 溫柔陪伴轉換，撫平內心起伏。' },
+          china:  { name: 'Avalokiteshvara / 觀音菩薩', svg: 'chalice', note: 'Deep compassion soothing unspoken worries. / 慈悲聆聽，化解深層不安。' },
+          india:  { name: 'Shiva / 濕婆', svg: 'flame', note: 'Transforming energy clearing old burdens. / 淨化舊有煩惱，迎來新生力量。' },
+          japan:  { name: 'Kannon Bosatsu / 觀音菩薩', svg: 'lotus', note: 'Quiet protection keeping your heart steady. / 沉靜庇佑，守護內心平靜與力量。' }
         },
         tokens: [
-          { label: 'Phoenix / 鳳凰', icon: 'phoenix', tint: '#ecd5d0' },
-          { label: 'Obsidian / 黑曜石', icon: 'obsidian', tint: '#dfe6ec' },
-          { label: 'Lotus Lamp / 蓮花燈', icon: 'lotus_lamp', tint: '#f7f1e6' }
+          { label: 'Chalice / 淨瓶', icon: 'chalice', tint: '#dfd8e6' },
+          { label: 'Obsidian / 黑曜石', icon: 'gem', tint: '#e6e0d8' },
+          { label: 'Flame / 蛻變之火', icon: 'flame', tint: '#ecd5d0' }
         ],
-        tokenMeaning: 'Renewal & deep insight / 象徵蛻變重生與深層洞察'
+        tokenMeaning: 'Protection & renewal / 象徵守護直覺與蛻變重生'
       },
       {
-        id: 'sagittarius', name: 'Sagittarius', zh: '射手座', 
-        element: 'Fire / Jupiter · 火象 / 木星', elementColor: '#b58d84',
-        fur: '#faf5f0', border: '#c9bdb3', patch: '#b58d84',
-        whisper: '“Good fortune travels with you.” / 「好運會一直陪你遠行。」',
-        coreTitle: 'Expansion, Luck & Journeys / 擴張、好運與遠行',
-        coreDesc: 'Focuses on wider horizons, optimism, and safe journeys. / 強調開闊視野、樂觀好運與旅途平安。',
+        id: 'sagittarius', name: 'Sagittarius', zh: '射手座', symbol: '♐︎',
+        element: 'Fire / Jupiter · 火象 / 木星', elementColor: '#b58d7a',
+        fur: '#fffaf5', border: '#cfbfb2', patch: '#c97c5d',
+        whisper: '“Aim for the brightest star and enjoy the ride.” / 「朝著最亮的星星出發，享受這趟旅程。」',
+        coreTitle: 'Freedom, Vision & Joy / 自由、遠見與樂觀',
+        coreDesc: 'Focuses on curiosity, expansion, and joyful discovery. / 強調好奇探索、開闊視野與樂觀行動。',
         guardians: {
-          egypt:  { name: 'Osiris & Horus / 歐西里斯・荷魯斯', svg: 'compass', note: 'Far-seeing gaze pointing toward wider horizons. / 開闊視野，指引走向更遼闊的天地。' },
-          greece: { name: 'Zeus / 宙斯', svg: 'bolt', note: 'King of gods blessing luck and safe travel. / 眾神之王，祝福好運與遠行平安。' },
-          angel:  { name: 'Raguel / 拉貴爾', svg: 'bow', note: 'Archangel of harmony filling trips with kindness. / 和諧天使，讓旅程充滿善意與好緣分。' },
-          china:  { name: 'Thousand-Armed Guanyin / 千手觀音', svg: 'compass', note: 'Boundless compassion guiding every path. / 慈悲庇佑，陪伴走過每一段路。' },
-          india:  { name: 'Brihaspati / 祈禱主 (木星神)', svg: 'bolt', note: 'Wise teacher expanding fortune and clarity. / 智慧導師，擴張好運與清晰視野。' },
-          japan:  { name: 'Senju Kannon / 千手觀音', svg: 'compass', note: 'Warm protection blessing every journey home. / 溫柔護佑，祝福每次出發與平安歸來。' }
+          egypt:  { name: 'Horus / 荷魯斯', svg: 'sun', note: 'High-flying falcon broadening your horizon. / 翱翔天際的鷹眼，帶來寬廣視野。' },
+          greece: { name: 'Zeus / 宙斯', svg: 'star', note: 'Sky king blessing luck and grand journeys. / 祝福幸運與壯闊旅程。' },
+          angel:  { name: 'Zadkiel / 薩德基爾', svg: 'feather', note: 'Angel of freedom uplifting hope and learning. / 自由與希望天使，啟發探索精神。' },
+          china:  { name: 'Manjushri / 文殊菩薩', svg: 'quill', note: 'Wisdom lighting up distant paths. / 智慧指引，照亮遠方的道路。' },
+          india:  { name: 'Brihaspati / 木星神', svg: 'gold', note: 'Teacher of fortune blessing growth. / 幸運導師，帶來成長與遠見。' },
+          japan:  { name: 'Monju Bosatsu / 文殊菩薩', svg: 'star', note: 'Bright insight guiding bold dreams. / 明亮智慧，守護每一場勇敢的冒險。' }
         },
         tokens: [
-          { label: 'Bow / 弓箭', icon: 'bow', tint: '#e6e0d8' },
-          { label: 'Lightning / 雷電', icon: 'bolt', tint: '#f7f1e6' },
-          { label: 'Compass / 轉經輪羅盤', icon: 'compass', tint: '#dfe6ec' }
+          { label: 'Star / 北極星', icon: 'star', tint: '#f7f1e6' },
+          { label: 'Quill / 旅程羽筆', icon: 'quill', tint: '#dfe6ec' },
+          { label: 'Feather / 自由之羽', icon: 'feather', tint: '#ecd5d0' }
         ],
-        tokenMeaning: 'Good luck & safe travel / 象徵好運擴張與遠行平安'
+        tokenMeaning: 'Safe journeys & luck / 象徵旅途平安與開闊好運'
       },
       {
-        id: 'capricorn', name: 'Capricorn', zh: '摩羯座', 
-        element: 'Earth / Saturn · 土象 / 土星', elementColor: '#8d9b8e',
-        fur: '#f5f4f0', border: '#c2bfb8', patch: '#7d7873',
-        whisper: '“Time prepares quiet rewards for you.” / 「時間會替你的毅力準備驚喜。」',
-        coreTitle: 'Time, Discipline & Foundations / 時間、毅力與根基',
-        coreDesc: 'Focuses on patience, steady effort, and lasting foundations. / 強調耐心、穩健累積與長遠根基。',
+        id: 'capricorn', name: 'Capricorn', zh: '摩羯座', symbol: '♑︎',
+        element: 'Earth / Saturn · 土象 / 土星', elementColor: '#848f82',
+        fur: '#f5f4f0', border: '#b8b5ab', patch: '#5c6b5a',
+        whisper: '“One steady step reaches any summit.” / 「一步一腳印，總會抵達屬於你的山頂。」',
+        coreTitle: 'Endurance & Mastery / 毅力與成就',
+        coreDesc: 'Highlights discipline, patient building, and lasting trust. / 強調耐心築夢、穩健累積與可靠力量。',
         guardians: {
-          egypt:  { name: 'Isis & Hapi / 伊西斯・哈皮', svg: 'mountain', note: 'Steady nourishment supporting your foundations. / 滋養力量，守護一步一腳印的基礎。' },
-          greece: { name: 'Cronus & Pan / 克洛諾斯・潘', svg: 'hourglass', note: 'Time honors patience and deepens your roots. / 時間見證累積，化努力為厚實底蘊。' },
-          angel:  { name: 'Azrael & Haniel / 愛瑟瑞爾・漢尼爾', svg: 'mountain', note: 'Quiet comfort bringing resilience under pressure. / 沉靜陪伴，帶來抗壓與穩健步伐。' },
-          china:  { name: 'Akasagarbha / 虛空藏菩薩', svg: 'orb', note: 'Endless treasury blessing steady mastery. / 無盡智慧與寶藏，守護穩步成就。' },
-          india:  { name: 'Shani / 沙尼 (土星神)', svg: 'hourglass', note: 'Guardian of discipline strengthening your path. / 鍛鍊紀律與耐心，讓步伐更穩固。' },
-          japan:  { name: 'Kokuzo Bosatsu / 虛空藏菩薩', svg: 'orb', note: 'Deep wisdom guiding your climb upward. / 厚實智慧，陪伴安穩登上下一座高峰。' }
+          egypt:  { name: 'Ptah / 卜塔', svg: 'gem', note: 'Master builder shaping visions into reality. / 工藝與創造之神，將藍圖化為現實。' },
+          greece: { name: 'Chronos / 克洛諾斯', svg: 'key', note: 'Keeper of time rewarding patient effort. / 時間守護者，酬謝每一份堅持。' },
+          angel:  { name: 'Cassiel / 卡西爾', svg: 'gold', note: 'Calm angel steadying long-term goals. / 沉穩天使，支持你完成長遠目標。' },
+          china:  { name: 'Ksitigarbha / 地藏菩薩', svg: 'lotus', note: 'Steadfast vow protecting quiet determination. / 堅定願力，守護你的踏實努力。' },
+          india:  { name: 'Shani / 土星神', svg: 'scale', note: 'Fair guardian bringing earned mastery. / 公正守護，讓堅持迎來厚實收穫。' },
+          japan:  { name: 'Jizo Bosatsu / 地藏菩薩', svg: 'lotus', note: 'Gentle guardian watching over every step. / 溫柔護佑你走過的每一步。' }
         },
         tokens: [
-          { label: 'Hourglass / 沙漏', icon: 'hourglass', tint: '#e6e0d8' },
-          { label: 'Mountain / 山峰', icon: 'mountain', tint: '#dfe5da' },
-          { label: 'Wish Orb / 如意寶珠', icon: 'orb', tint: '#dfd8e6' }
+          { label: 'Emerald / 穩固寶石', icon: 'gem', tint: '#dfe5da' },
+          { label: 'Key / 成就之鑰', icon: 'key', tint: '#f7f1e6' },
+          { label: 'Gold / 恆久金幣', icon: 'gold', tint: '#e6e0d8' }
         ],
-        tokenMeaning: 'Resilience & steady growth / 象徵抗壓、耐心與穩健成長'
+        tokenMeaning: 'Persistence & success / 象徵毅力穩固與長遠成就'
       },
       {
-        id: 'aquarius', name: 'Aquarius', zh: '水瓶座', 
-        element: 'Air / Uranus·Saturn · 風象 / 天王・土星', elementColor: '#7f9eb8',
-        fur: '#f0f5fa', border: '#b6c5d4', patch: '#7f9eb8',
-        whisper: '“Stay brightly independent.” / 「願你保有獨立又閃亮的靈魂。」',
-        coreTitle: 'Insight, Innovation & Truth / 靈感、革新與真理',
-        coreDesc: 'Focuses on fresh ideas, independence, and a wide view of the world. / 強調新點子、獨立思考與宏觀視野。',
+        id: 'aquarius', name: 'Aquarius', zh: '水瓶座', symbol: '♒︎',
+        element: 'Air / Uranus · 風象 / 天王星', elementColor: '#7f9cb0',
+        fur: '#f2f6f9', border: '#b3c2cc', patch: '#4f86a6',
+        whisper: '“Your uniqueness is the magic in the sky.” / 「你的獨一無二，正是這片夜空的魔法。」',
+        coreTitle: 'Innovation & Friendship / 靈感與友誼',
+        coreDesc: 'Focuses on original ideas, kindness to all, and bright vision. / 強調獨立思考、友善連結與未來靈感。',
         guardians: {
-          egypt:  { name: 'Amun-Ra & Mut / 阿蒙拉・姆特', svg: 'bolt', note: 'Wide skies illuminating your worldview. / 廣闊天空與光明，啟發獨特視角。' },
-          greece: { name: 'Uranus & Athena / 烏拉諾斯・雅典娜', svg: 'crystal', note: 'Starry wisdom freeing ideas beyond limits. / 星空與智慧，讓靈感自由展開。' },
-          angel:  { name: 'Uriel / 烏列爾', svg: 'bolt', note: 'Angel of light sparking clear insight. / 智慧之光天使，點亮靈感與判斷。' },
-          china:  { name: 'Akasagarbha / 虛空藏菩薩', svg: 'crystal', note: 'Vast space linking creativity with truth. / 寬廣智慧，連結創意與無限可能。' },
-          india:  { name: 'Shani & Varuna / 沙尼・瓦魯納', svg: 'amphora', note: 'Cosmic order keeping your mind clear. / 宏大秩序，守護獨立而清明的內心。' },
-          japan:  { name: 'Kokuzo Bosatsu / 虛空藏菩薩', svg: 'amphora', note: 'Clear vision helping fresh ideas take shape. / 澄澈智慧，幫助新點子順利實現。' }
+          egypt:  { name: 'Thoth / 托特', svg: 'quill', note: 'God of wisdom inspiring inventive thoughts. / 智慧之神，啟發源源不絕的創意。' },
+          greece: { name: 'Uranus & Athena / 烏拉諾斯・雅典娜', svg: 'star', note: 'Sky insight meeting clever invention. / 星空靈感與智慧結合。' },
+          angel:  { name: 'Uriel / 烏列爾', svg: 'sun', note: 'Angel of illumination sparking sudden clarity. / 光明啟發天使，帶來清晰靈感。' },
+          china:  { name: 'Maitreya / 彌勒菩薩', svg: 'chalice', note: 'Open heart welcoming future joy. / 開闊笑口，迎接充滿希望的未來。' },
+          india:  { name: 'Varuna / 伐樓拿', svg: 'moon', note: 'Cosmic guardian balancing freedom and care. / 宇宙守護者，平衡自由與關懷。' },
+          japan:  { name: 'Miroku Bosatsu / 彌勒菩薩', svg: 'star', note: 'Gentle hope illuminating tomorrow. / 溫柔希望，照亮未來的每一天。' }
         },
         tokens: [
-          { label: 'Lightning / 閃電', icon: 'bolt', tint: '#f7f1e6' },
-          { label: 'Amphora / 水瓶', icon: 'amphora', tint: '#dfe6ec' },
-          { label: 'Crystal / 藍寶石水晶球', icon: 'crystal', tint: '#e0ecec' }
+          { label: 'Star / 靈感之星', icon: 'star', tint: '#dfe6ec' },
+          { label: 'Chalice / 水瓶淨瓶', icon: 'chalice', tint: '#e0ecec' },
+          { label: 'Quill / 創意羽筆', icon: 'quill', tint: '#f7f4ef' }
         ],
-        tokenMeaning: 'Fresh sparks & clarity / 象徵靈感迸發與獨立清醒'
+        tokenMeaning: 'Inspiration & harmony / 象徵靈感湧現與友善連結'
       },
       {
-        id: 'pisces', name: 'Pisces', zh: '雙魚座', 
-        element: 'Water / Neptune·Jupiter · 水象 / 海王・木星', elementColor: '#8aa9c2',
-        fur: '#f3f7fa', border: '#b8c8d4', patch: '#8aa9c2',
-        whisper: '“Trust your gentle intuition.” / 「溫柔的直覺會陪著你往前走。」',
-        coreTitle: 'Love, Dreams & Intuition / 愛、夢境與直覺',
-        coreDesc: 'Focuses on empathy, imagination, and gentle inner peace. / 強調同理心、想像力與溫和平靜。',
+        id: 'pisces', name: 'Pisces', zh: '雙魚座', symbol: '♓︎',
+        element: 'Water / Neptune · 水象 / 海王星', elementColor: '#9894b5',
+        fur: '#f5f4fa', border: '#c2bfd1', patch: '#8a82b5',
+        whisper: '“Rest softly under the pink moon.” / 「在粉紅月光下，安心地做個好夢。」',
+        coreTitle: 'Dreams, Empathy & Peace / 夢想、同理與寧靜',
+        coreDesc: 'Centers on gentle imagination, healing empathy, and serene flow. / 強調溫柔想像力、療癒同理心與內心寧靜。',
         guardians: {
-          egypt:  { name: 'Geb & Osiris / 蓋布・歐西里斯', svg: 'fish', note: 'Deep waters cradling your dreams and feelings. / 深沉生命之水，包覆夢境與感受。' },
-          greece: { name: 'Poseidon / 波賽頓', svg: 'trident', note: 'Sea god calming waves so ideas flow smoothly. / 海神平靜風浪，讓靈感自在流動。' },
-          angel:  { name: 'Sandalphon / 聖德芬', svg: 'aquamarine', note: 'Angel of music and prayer guarding empathy. / 聆聽與音樂天使，守護溫柔同理心。' },
-          china:  { name: 'Manjushri / 文殊菩薩', svg: 'fish', note: 'Clear wisdom illuminating the gentle ocean within. / 清淨智慧，照見溫柔而不迷失。' },
-          india:  { name: 'Vishnu (Matsya) / 毗濕奴 (魚化身)', svg: 'fish', note: 'Protective guide through waves toward hope. / 護持智慧與希望，帶來平靜保護。' },
-          japan:  { name: 'Monju Bosatsu / 文殊菩薩', svg: 'aquamarine', note: 'Soft, lucid guidance nurturing art and intuition. / 澄明智慧，守護直覺與藝術靈感。' }
+          egypt:  { name: 'Hathor / 哈索爾', svg: 'moon', note: 'Music and warmth cradling dreamy hearts. / 音樂與柔光，輕擁愛作夢的心。' },
+          greece: { name: 'Poseidon / 波賽頓', svg: 'pearl', note: 'Calm ocean tides guiding intuition smoothly. / 平靜海潮，溫柔指引直覺。' },
+          angel:  { name: 'Sandalphon / 桑德爾芬', svg: 'feather', note: 'Angel of gentle prayers turning dreams into calm. / 溫柔傾聽心願，化作安心的力量。' },
+          china:  { name: 'Avalokiteshvara / 觀音菩薩', svg: 'lotus', note: 'Soft compassion blessing peaceful sleep. / 溫柔慈悲，守護好夢與平靜。' },
+          india:  { name: 'Matsya / 摩蹉', svg: 'pearl', note: 'Guiding fish navigating life’s gentle waves. / 溫柔引航，穿越生活中的浪花。' },
+          japan:  { name: 'Kannon Bosatsu / 觀音菩薩', svg: 'moon', note: 'Serene moonlight wrapping you in kindness. / 澄澈月光，以溫柔包覆你的心靈。' }
         },
         tokens: [
-          { label: 'Trident / 三叉戟', icon: 'trident', tint: '#dfe6ec' },
-          { label: 'Twin Fish / 雙魚圖騰', icon: 'fish', tint: '#e0ecec' },
-          { label: 'Aquamarine / 海藍寶', icon: 'aquamarine', tint: '#f7f4ef' }
+          { label: 'Pearl / 夢境珍珠', icon: 'pearl', tint: '#dfd8e6' },
+          { label: 'Moon / 粉月', icon: 'moon', tint: '#f7cdd8' },
+          { label: 'Lotus / 靜心蓮花', icon: 'lotus', tint: '#e0ecec' }
         ],
-        tokenMeaning: 'Intuition & calm / 象徵直覺敏銳與內心平靜'
+        tokenMeaning: 'Serenity & sweet dreams / 象徵內心寧靜與好夢相隨'
       }
     ];
 
     /* =====================================================================
-- 3. .cb-susu CSS Cat Head Markup Generator (Black & White Collar)
-- ===================================================================== */
-    function renderSusuCatHTML(z) {
+     * 4. Build Twinkling Stars in the Night Sky
+     * ===================================================================== */
+    function initStars() {
+      const sky = document.getElementById('sky-layer');
+      if (!sky) return;
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const star = document.createElement('span');
+        star.className = 'star absolute rounded-full bg-[#fdfbf7] pointer-events-none';
+        const size = (Math.random() * 2.4 + 1.2).toFixed(1);
+        star.style.width = `${size}px`;
+        star.style.height = `${size}px`;
+        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
+        star.style.top = `${(Math.random() * 72).toFixed(2)}%`;
+        star.style.setProperty('--dur', `${(2.2 + Math.random() * 3.2).toFixed(2)}s`);
+        star.style.setProperty('--delay', `${(-Math.random() * 4).toFixed(2)}s`);
+        sky.appendChild(star);
+      }
+    }
+
+    /* =====================================================================
+     * 5. Build .cb-susu Minimalist Cat Head + Black & White Collar Tag
+     * ===================================================================== */
+    function buildCatMarkup(z) {
       return `
-        <div class="flex flex-col items-center">
-          <div class="cb-susu" style="--cat-fur:${z.fur}; --cat-border:${z.border}; --cat-patch:${z.patch};">
-            <div class="s-ear-border s-ebl"></div>
-            <div class="s-ear-border s-ebr"></div>
-            <div class="s-ear s-el"></div>
-            <div class="s-ear s-er"></div>
-            <div class="s-head">
-              <div class="s-patch"></div>
-              <div class="s-eye s-l"></div>
-              <div class="s-eye s-r"></div>
-              <div class="s-blush s-bl"></div>
-              <div class="s-blush s-br"></div>
-              <div class="s-nose"></div>
-            </div>
+        <div class="cb-susu" style="--cat-fur:${z.fur};--cat-border:${z.border};--cat-patch:${z.patch};">
+          <span class="s-ear-border s-ebl"></span>
+          <span class="s-ear-border s-ebr"></span>
+          <span class="s-ear s-el"></span>
+          <span class="s-ear s-er"></span>
+          <div class="s-head">
+            <span class="s-patch"></span>
+            <span class="s-eye s-l"></span>
+            <span class="s-eye s-r"></span>
+            <span class="s-nose"></span>
+            <span class="s-blush s-bl"></span>
+            <span class="s-blush s-br"></span>
           </div>
-          <div class="s-collar-wrap">
-            <div class="s-collar-band"></div>
-            <div class="s-tag">${z.symbol}</div>
-          </div>
+        </div>
+        <div class="s-collar-wrap">
+          <span class="s-collar-band"></span>
+          <span class="s-tag">${z.symbol}</span>
         </div>
       `;
     }
 
     /* =====================================================================
-     * 4. Hand-Drawn Rounded-Line SVG Generator (Alien Bureau / Hotline / Orbitoo style)
-     *    Strict viewBox="0 0 120 88", fill="none", stroke-linecap="round", stroke-linejoin="round"
+     * 6. Arrange 12 Zodiac Cats Around the Campfire Circle
      * ===================================================================== */
-    function renderLineArtSVG(key) {
-      const shapes = {
-        isis: `
-          <path d="M60 22 L98 46 L60 70 L22 46 Z" fill="#f7f1e6" stroke="#96857b" stroke-width="2.5"/>
-          <path d="M38 38 C44 26, 52 24, 60 30 C68 24, 76 26, 82 38" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2.2"/>
-          <circle cx="60" cy="46" r="9" fill="#fdfbf7" stroke="#96857b" stroke-width="2"/>
-          <circle cx="60" cy="46" r="3" fill="#c9a373"/>
-          <path d="M22 20 h6 M25 17 v6 M92 64 h6 M95 61 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        sword: `
-          <path d="M60 12 L68 26 L65 58 H55 L52 26 Z" fill="#dfe6ec" stroke="#8b9aa6" stroke-width="2.5"/>
-          <path d="M40 58 H80" stroke="#96857b" stroke-width="3.5"/>
-          <rect x="55" y="58" width="10" height="16" rx="4" fill="#e6e0d8" stroke="#96857b" stroke-width="2.2"/>
-          <path d="M56 26 v22" stroke="#fdfbf7" stroke-width="2"/>
-          <path d="M28 28 h6 M31 25 v6 M86 52 h6 M89 49 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        spear: `
-          <line x1="28" y1="74" x2="82" y2="22" stroke="#96857b" stroke-width="3.5"/>
-          <path d="M94 12 L84 32 L72 20 Z" fill="#e6e0d8" stroke="#8f8176" stroke-width="2.5"/>
-          <path d="M24 26 h6 M27 23 v6 M88 62 h6 M91 59 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        flame: `
-          <path d="M60 14 C40 36, 36 52, 44 68 C50 76, 70 76, 76 68 C84 52, 80 36, 60 14 Z" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2.5"/>
-          <path d="M60 36 C50 48, 48 56, 52 66 C56 72, 64 72, 68 66 C72 56, 70 48, 60 36 Z" fill="#f7f1e6" stroke="#b09468" stroke-width="2"/>
-          <path d="M26 26 h6 M29 23 v6 M90 36 h6 M93 33 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        lotus: `
-          <path d="M60 20 C48 38, 48 56, 60 68 C72 56, 72 38, 60 20 Z" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2.4"/>
-          <path d="M60 68 C36 62, 30 46, 34 34 C46 38, 56 50, 60 68 Z" fill="#f7f4ef" stroke="#9c7e77" stroke-width="2.2"/>
-          <path d="M60 68 C84 62, 90 46, 86 34 C74 38, 64 50, 60 68 Z" fill="#f7f4ef" stroke="#9c7e77" stroke-width="2.2"/>
-          <path d="M26 68 H94" stroke="#8f8176" stroke-width="2.5"/>
-          <path d="M26 24 h6 M29 21 v6 M88 24 h6 M91 21 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        gem: `
-          <path d="M60 12 L94 44 L60 76 L26 44 Z" fill="#dfe5da" stroke="#8f8176" stroke-width="2.5"/>
-          <path d="M60 24 L80 44 L60 64 L40 44 Z" fill="#fdfbf7" stroke="#8f9e8c" stroke-width="2"/>
-          <circle cx="60" cy="44" r="5.5" fill="#c9b8a8"/>
-          <path d="M22 24 h6 M25 21 v6 M92 60 h6 M95 57 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        cornucopia: `
-          <circle cx="60" cy="44" r="26" fill="#f7f1e6" stroke="#96857b" stroke-width="2.5"/>
-          <circle cx="60" cy="44" r="18" fill="#fdfbf7" stroke="#c9b8a8" stroke-width="2"/>
-          <text x="60" y="51" text-anchor="middle" font-size="20" font-weight="700" fill="#96857b" font-family="Quicksand, sans-serif">$</text>
-          <path d="M24 22 h6 M27 19 v6 M92 64 h6 M95 61 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        caduceus: `
-          <line x1="60" y1="16" x2="60" y2="74" stroke="#8f8176" stroke-width="3"/>
-          <path d="M36 26 C46 18, 74 18, 84 26" stroke="#8b9aa6" stroke-width="2.5"/>
-          <path d="M44 40 C72 48, 48 56, 60 68" stroke="#88a1a1" stroke-width="2.5"/>
-          <circle cx="60" cy="18" r="5" fill="#dfe6ec" stroke="#8b9aa6" stroke-width="2"/>
-          <path d="M26 52 h6 M29 49 v6 M88 46 h6 M91 43 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        quill: `
-          <path d="M34 70 C40 34, 62 18, 88 16 C82 48, 62 66, 34 70 Z" fill="#dfe6ec" stroke="#8b9aa6" stroke-width="2.4"/>
-          <line x1="28" y1="76" x2="80" y2="24" stroke="#8f8176" stroke-width="2.4"/>
-          <path d="M26 24 h6 M29 21 v6 M86 64 h6 M89 61 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        key: `
-          <circle cx="44" cy="42" r="16" fill="#f7f1e6" stroke="#96857b" stroke-width="2.5"/>
-          <circle cx="44" cy="42" r="6" fill="#fdfbf7" stroke="#96857b" stroke-width="2"/>
-          <line x1="60" y1="42" x2="94" y2="42" stroke="#96857b" stroke-width="3.2"/>
-          <line x1="80" y1="42" x2="80" y2="54" stroke="#96857b" stroke-width="3"/>
-          <line x1="90" y1="42" x2="90" y2="50" stroke="#96857b" stroke-width="3"/>
-          <path d="M28 18 h6 M31 15 v6 M88 22 h6 M91 19 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        moon: `
-          <path d="M68 18 a28 28 0 1 0 18 48 a22 22 0 1 1 -18 -48 z" fill="#dfe6ec" stroke="#8b9aa6" stroke-width="2.5"/>
-          <path d="M30 24 h6 M33 21 v6 M88 28 h6 M91 25 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        pearl: `
-          <circle cx="60" cy="44" r="22" fill="#fdfbf7" stroke="#b0a496" stroke-width="2.5"/>
-          <path d="M46 34 c4-6 12-8 18-6" stroke="#dfe6ec" stroke-width="3"/>
-          <path d="M24 62 h6 M27 59 v6 M88 24 h6 M91 21 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        chalice: `
-          <path d="M38 20 H82 L76 44 C72 56, 48 56, 44 44 Z" fill="#e0ecec" stroke="#88a1a1" stroke-width="2.5"/>
-          <line x1="60" y1="53" x2="60" y2="70" stroke="#88a1a1" stroke-width="3"/>
-          <line x1="44" y1="70" x2="76" y2="70" stroke="#88a1a1" stroke-width="3"/>
-          <path d="M26 26 h6 M29 23 v6 M90 56 h6 M93 53 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        sun: `
-          <circle cx="60" cy="44" r="18" fill="#f7f1e6" stroke="#b09468" stroke-width="2.5"/>
-          <path d="M60 12 v8 M60 68 v8 M28 44 h8 M84 44 h8 M38 22 l5 5 M77 61 l5 5 M82 22 l-5 5 M43 61 l-5 5" stroke="#c9b8a8" stroke-width="2.5"/>
-          <path d="M52 36 c4-4 10-4 14 0" stroke="#fdfbf7" stroke-width="2.5"/>
-        `,
-        gold: `
-          <path d="M34 62 L44 34 H76 L86 62 Z" fill="#f7f1e6" stroke="#96857b" stroke-width="2.5"/>
-          <line x1="44" y1="34" x2="76" y2="34" stroke="#fdfbf7" stroke-width="3"/>
-          <path d="M28 24 h6 M31 21 v6 M88 26 h6 M91 23 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        lion: `
-          <circle cx="60" cy="44" r="26" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2.5"/>
-          <circle cx="60" cy="44" r="16" fill="#fdfbf7" stroke="#9c7e77" stroke-width="2"/>
-          <circle cx="54" cy="42" r="2" fill="#302d29"/>
-          <circle cx="66" cy="42" r="2" fill="#302d29"/>
-          <path d="M56 49 q4 4 8 0" stroke="#9c7e77" stroke-width="2"/>
-        `,
-        wheat: `
-          <line x1="60" y1="72" x2="60" y2="18" stroke="#8f8176" stroke-width="2.5"/>
-          <ellipse cx="48" cy="30" rx="6" ry="10" transform="rotate(-28 48 30)" fill="#f7f1e6" stroke="#96857b" stroke-width="2"/>
-          <ellipse cx="72" cy="30" rx="6" ry="10" transform="rotate(28 72 30)" fill="#f7f1e6" stroke="#96857b" stroke-width="2"/>
-          <ellipse cx="48" cy="48" rx="6" ry="10" transform="rotate(-28 48 48)" fill="#f7f1e6" stroke="#96857b" stroke-width="2"/>
-          <ellipse cx="72" cy="48" rx="6" ry="10" transform="rotate(28 72 48)" fill="#f7f1e6" stroke="#96857b" stroke-width="2"/>
-        `,
-        herb: `
-          <path d="M34 68 C50 48, 66 34, 88 20" stroke="#8f9e8c" stroke-width="2.8"/>
-          <ellipse cx="54" cy="48" rx="6" ry="12" transform="rotate(-38 54 48)" fill="#dfe5da" stroke="#8f9e8c" stroke-width="2"/>
-          <ellipse cx="72" cy="34" rx="6" ry="11" transform="rotate(18 72 34)" fill="#dfe5da" stroke="#8f9e8c" stroke-width="2"/>
-          <path d="M26 26 h6 M29 23 v6 M88 60 h6 M91 57 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        scale: `
-          <line x1="60" y1="18" x2="60" y2="70" stroke="#8f8176" stroke-width="2.8"/>
-          <line x1="28" y1="30" x2="92" y2="30" stroke="#8f8176" stroke-width="2.8"/>
-          <path d="M28 30 L18 54 H38 Z" fill="#e6e0d8" stroke="#8f8176" stroke-width="2"/>
-          <path d="M92 30 L82 54 H102 Z" fill="#e6e0d8" stroke="#8f8176" stroke-width="2"/>
-          <line x1="46" y1="70" x2="74" y2="70" stroke="#8f8176" stroke-width="3"/>
-        `,
-        feather: `
-          <path d="M32 68 C38 30, 60 16, 86 18 C80 50, 58 66, 32 68 Z" fill="#dfd8e6" stroke="#96857b" stroke-width="2.4"/>
-          <line x1="26" y1="74" x2="80" y2="22" stroke="#8f8176" stroke-width="2.2"/>
-          <path d="M26 26 h6 M29 23 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        mirror: `
-          <circle cx="60" cy="36" r="20" fill="#dfe6ec" stroke="#8b9aa6" stroke-width="2.8"/>
-          <line x1="60" y1="56" x2="60" y2="74" stroke="#8f8176" stroke-width="3.5"/>
-          <path d="M48 28 c4-4 10-6 14-4" stroke="#fdfbf7" stroke-width="2.5"/>
-        `,
-        phoenix: `
-          <path d="M60 68 C32 54, 24 34, 30 20 C44 26, 52 38, 60 48 C68 38, 76 26, 90 20 C96 34, 88 54, 60 68 Z" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2.5"/>
-          <circle cx="60" cy="30" r="8" fill="#f7f1e6" stroke="#9c7e77" stroke-width="2"/>
-        `,
-        obsidian: `
-          <path d="M60 14 L86 38 L74 72 H46 L34 38 Z" fill="#dfe6ec" stroke="#6f7a85" stroke-width="2.5"/>
-          <path d="M60 14 L72 40 L60 72" stroke="#8b9aa6" stroke-width="2"/>
-          <path d="M24 24 h6 M27 21 v6 M90 60 h6 M93 57 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        lotus_lamp: `
-          <ellipse cx="60" cy="60" rx="30" ry="10" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2.2"/>
-          <path d="M60 22 C48 36, 48 48, 60 58 C72 48, 72 36, 60 22 Z" fill="#f7f1e6" stroke="#b09468" stroke-width="2.2"/>
-          <path d="M28 28 h6 M31 25 v6 M86 28 h6 M89 25 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        bow: `
-          <path d="M40 16 C82 34, 82 54, 40 72" stroke="#96857b" stroke-width="3"/>
-          <line x1="40" y1="16" x2="40" y2="72" stroke="#c8c0b5" stroke-width="1.8"/>
-          <line x1="22" y1="44" x2="88" y2="44" stroke="#8b9aa6" stroke-width="2.8"/>
-          <path d="M96 44 L84 38 V50 Z" fill="#dfe6ec" stroke="#8b9aa6" stroke-width="2"/>
-        `,
-        bolt: `
-          <path d="M66 14 L38 46 H58 L50 74 L82 40 H62 Z" fill="#f7f1e6" stroke="#96857b" stroke-width="2.5"/>
-          <path d="M26 26 h6 M29 23 v6 M88 60 h6 M91 57 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        compass: `
-          <circle cx="60" cy="44" r="26" fill="#f7f4ef" stroke="#8f8176" stroke-width="2.5"/>
-          <path d="M60 22 L68 44 L60 66 L52 44 Z" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2"/>
-          <circle cx="60" cy="44" r="4" fill="#8f8176"/>
-        `,
-        hourglass: `
-          <path d="M40 18 H80 L64 44 L80 70 H40 L56 44 Z" fill="#e6e0d8" stroke="#8f8176" stroke-width="2.5"/>
-          <line x1="34" y1="18" x2="86" y2="18" stroke="#8f8176" stroke-width="3.2"/>
-          <line x1="34" y1="70" x2="86" y2="70" stroke="#8f8176" stroke-width="3.2"/>
-        `,
-        mountain: `
-          <path d="M22 68 L56 20 L90 68 Z" fill="#dfe5da" stroke="#8f8176" stroke-width="2.5"/>
-          <path d="M46 34 L56 20 L66 34 L60 32 L56 36 L52 32 Z" fill="#fdfbf7" stroke="#8f8176" stroke-width="1.8"/>
-          <path d="M28 24 h6 M31 21 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        orb: `
-          <circle cx="60" cy="44" r="23" fill="#dfd8e6" stroke="#96857b" stroke-width="2.5"/>
-          <path d="M48 34 c4-5 12-7 18-4" stroke="#fdfbf7" stroke-width="2.8"/>
-          <path d="M24 28 h6 M27 25 v6 M90 60 h6 M93 57 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        amphora: `
-          <path d="M46 18 H74 L68 32 C84 42, 82 68, 60 72 C38 68, 36 42, 52 32 Z" fill="#dfe6ec" stroke="#8b9aa6" stroke-width="2.5"/>
-          <path d="M46 44 c6 6 22 6 28 0" stroke="#fdfbf7" stroke-width="2.5"/>
-        `,
-        crystal: `
-          <circle cx="60" cy="40" r="22" fill="#e0ecec" stroke="#88a1a1" stroke-width="2.5"/>
-          <rect x="42" y="64" width="36" height="8" rx="4" fill="#e6e0d8" stroke="#96857b" stroke-width="2"/>
-          <path d="M48 30 c4-4 10-6 14-4" stroke="#fdfbf7" stroke-width="2.5"/>
-        `,
-        trident: `
-          <line x1="60" y1="18" x2="60" y2="74" stroke="#8b9aa6" stroke-width="3.2"/>
-          <path d="M36 24 V42 C36 52, 84 52, 84 42 V24" stroke="#8b9aa6" stroke-width="3"/>
-          <path d="M24 62 h6 M27 59 v6 M90 62 h6 M93 59 v6" stroke="#a7a093" stroke-width="2"/>
-        `,
-        fish: `
-          <ellipse cx="54" cy="44" rx="24" ry="14" fill="#e0ecec" stroke="#88a1a1" stroke-width="2.5"/>
-          <path d="M76 44 L96 30 V58 Z" fill="#dfe6ec" stroke="#8b9aa6" stroke-width="2.4"/>
-          <circle cx="42" cy="41" r="2.5" fill="#302d29"/>
-        `,
-        aquamarine: `
-          <path d="M60 14 L88 38 L78 72 H42 L32 38 Z" fill="#e0ecec" stroke="#88a1a1" stroke-width="2.5"/>
-          <path d="M48 36 L60 26 L72 36" stroke="#fdfbf7" stroke-width="2.5"/>
-          <path d="M24 24 h6 M27 21 v6 M90 60 h6 M93 57 v6" stroke="#a7a093" stroke-width="2"/>
-        `
-      };
-      return `
-        <svg viewBox="0 0 120 88" fill="none" stroke-linecap="round" stroke-linejoin="round" class="w-full h-full">
-          ${shapes[key] || shapes.gem}
-        </svg>
-      `;
-    }
-
-    /* =====================================================================
-     * 5. Render Stars, 12 Cats Circle, and Quick-Select Bar
-     * ===================================================================== */
-    function initStars() {
-      const sky = document.getElementById('sky-layer');
-      for (let i = 0; i < 48; i++) {
-        const dot = document.createElement('div');
-        const size = Math.random() * 3 + 1.5;
-        dot.className = 'star absolute rounded-full bg-[#fdfbf7]';
-        dot.style.width = `${size}px`;
-        dot.style.height = `${size}px`;
-        dot.style.left = `${Math.random() * 98}%`;
-        dot.style.top = `${Math.random() * 68}%`;
-        dot.style.setProperty('--dur', `${2.4 + Math.random() * 3.2}s`);
-        dot.style.setProperty('--delay', `${Math.random() * 3}s`);
-        sky.appendChild(dot);
-      }
-    }
-
-    function initCatsRing() {
+    function renderPlayground() {
       const ring = document.getElementById('cats-ring');
-      const quickBar = document.getElementById('quick-bar');
-      const radiusPct = 40.5;
+      ring.innerHTML = '';
 
       ZODIAC_DATA.forEach((z, idx) => {
-        const angleRad = ((idx * 30 - 90) * Math.PI) / 180;
-        const leftPct = 50 + radiusPct * Math.cos(angleRad);
-        const topPct = 50 + radiusPct * Math.sin(angleRad);
+        // Place evenly in a circle starting at 12 o'clock (-90deg)
+        const angleDeg = idx * 30 - 90;
+        const angleRad = (angleDeg * Math.PI) / 180;
+        const radius = 40; // % of stage
+        const x = 50 + radius * Math.cos(angleRad);
+        const y = 50 + radius * Math.sin(angleRad);
 
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.setAttribute('aria-label', `${z.name} / ${z.zh}`);
-        btn.className = 'cat-node absolute cursor-pointer focus:outline-none group flex flex-col items-center';
-        btn.style.left = `${leftPct}%`;
-        btn.style.top = `${topPct}%`;
-        btn.style.setProperty('--bob-dur', `${3.2 + (idx % 4) * 0.4}s`);
-        btn.style.setProperty('--bob-delay', `${idx * -0.25}s`);
-
+        btn.className = 'cat-node absolute flex flex-col items-center focus:outline-none cursor-pointer group';
+        btn.style.left = `${x.toFixed(2)}%`;
+        btn.style.top = `${y.toFixed(2)}%`;
+        btn.style.setProperty('--bob-dur', `${(3.2 + (idx % 4) * 0.35).toFixed(2)}s`);
+        btn.style.setProperty('--bob-delay', `${(-idx * 0.4).toFixed(2)}s`);
+        btn.setAttribute('aria-label', `${z.name} ${z.zh}`);
         btn.innerHTML = `
-          <div class="cat-inner flex flex-col items-center">
-            ${renderSusuCatHTML(z)}
-            <span class="mt-0.5 px-1.5 sm:px-2 py-0.5 rounded-full bg-[#fdfbf7]/92 text-[#3d405b] text-[9px] sm:text-[10px] font-bold shadow-sm border border-[#dfd7cc] whitespace-nowrap leading-tight text-center">
-              ${z.name} <span class="opacity-80">${z.zh}</span>
-            </span>
-          </div>
+          ${buildCatMarkup(z)}
+          <span class="mt-0.5 px-1.5 py-0.5 rounded-full bg-[#fdfbf7]/85 text-[#4a433d] text-[9px] sm:text-[10px] font-bold shadow-sm border border-[#dfd7cc] whitespace-nowrap opacity-90 group-hover:opacity-100">
+            ${z.zh}
+          </span>
         `;
-
-        btn.addEventListener('click', () => {
-          const inner = btn.querySelector('.cat-inner');
-          inner.classList.remove('bounce-now');
-          void inner.offsetWidth;
-          inner.classList.add('bounce-now');
-          openSummonModal(z.id);
-        });
+        btn.addEventListener('click', () => openSummonModal(z.id));
         ring.appendChild(btn);
-
-        // Quick-select chip
-        const chip = document.createElement('button');
-        chip.type = 'button';
-        chip.className = 'shrink-0 inline-flex items-center gap-1 px-2.5 py-1.5 rounded-xl bg-[#fdfbf7]/85 hover:bg-[#fdfbf7] text-[#3d405b] text-xs font-bold shadow-sm transition cursor-pointer active:scale-95';
-        chip.innerHTML = `<span>${z.symbol}</span><span>${z.name} ${z.zh}</span>`;
-        chip.addEventListener('click', () => openSummonModal(z.id));
-        quickBar.appendChild(chip);
       });
     }
 
     /* =====================================================================
-     * 6. Direct Bonfire Click Interaction (No separate cotton candy buttons)
+     * 6b. Random Night-Sky Fireworks Canvas
      * ===================================================================== */
-    function popPuffs(emojis, count = 6) {
-      const layer = document.getElementById('sparks-layer');
-      for (let i = 0; i < count; i++) {
-        const puff = document.createElement('span');
-        puff.className = 'spark-puff text-lg sm:text-xl';
-        puff.textContent = emojis[Math.floor(Math.random() * emojis.length)];
-        puff.style.setProperty('--dx', `${(Math.random() - 0.5) * 120}px`);
-        puff.style.animationDelay = `${i * 0.05}s`;
-        layer.appendChild(puff);
-        setTimeout(() => puff.remove(), 1450);
+    function initFireworks() {
+      const canvas = document.getElementById('fireworks-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let width = 0;
+      let height = 0;
+      const particles = [];
+      const colors = ['#f7cdd8', '#f3d49b', '#cfe0c8', '#dfe6ec', '#e8a58c', '#dfd8e6', '#ffffff'];
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
       }
+      resize();
+      window.addEventListener('resize', resize);
+
+      function spawnBurst(x, y) {
+        const color = colors[Math.floor(Math.random() * colors.length)];
+        const count = 22 + Math.floor(Math.random() * 14);
+        for (let i = 0; i < count; i++) {
+          const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
+          const speed = 1.2 + Math.random() * 2.4;
+          particles.push({
+            x, y,
+            vx: Math.cos(angle) * speed,
+            vy: Math.sin(angle) * speed,
+            alpha: 1,
+            decay: 0.012 + Math.random() * 0.014,
+            radius: 1.6 + Math.random() * 1.8,
+            color
+          });
+        }
+      }
+
+      // Auto-launch random fireworks in the upper sky
+      function scheduleNext() {
+        const delay = 1400 + Math.random() * 2200;
+        setTimeout(() => {
+          const x = width * (0.12 + Math.random() * 0.76);
+          const y = height * (0.10 + Math.random() * 0.32);
+          spawnBurst(x, y);
+          scheduleNext();
+        }, delay);
+      }
+      // Initial welcome burst
+      setTimeout(() => spawnBurst(width * 0.28, height * 0.20), 600);
+      scheduleNext();
+
+      function animate() {
+        ctx.clearRect(0, 0, width, height);
+        for (let i = particles.length - 1; i >= 0; i--) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.025; // gentle gravity
+          p.alpha -= p.decay;
+          if (p.alpha <= 0) {
+            particles.splice(i, 1);
+            continue;
+          }
+          ctx.save();
+          ctx.globalAlpha = Math.max(0, p.alpha);
+          ctx.fillStyle = p.color;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.restore();
+        }
+        requestAnimationFrame(animate);
+      }
+      animate();
     }
 
-    function initCampfire() {
-      document.getElementById('campfire-btn').addEventListener('click', () => {
-        popPuffs(['✨', '🔥', '☄️','⭐', '💛', '☁️'], 7);
+    /* =====================================================================
+     * 7. Campfire Click Interaction (Floating Puffs + Cat Bounce)
+     * ===================================================================== */
+    function initCampfireInteraction() {
+      const fireBtn = document.getElementById('campfire-btn');
+      const sparksLayer = document.getElementById('sparks-layer');
+      const puffs = ['✨', '🍡', '🔥', '☁️', '💛'];
+
+      fireBtn.addEventListener('click', () => {
+        for (let i = 0; i < 6; i++) {
+          const span = document.createElement('span');
+          span.className = 'spark-puff text-lg sm:text-xl';
+          span.textContent = puffs[Math.floor(Math.random() * puffs.length)];
+          const dx = (Math.random() - 0.5) * 140;
+          span.style.setProperty('--dx', `${dx.toFixed(0)}px`);
+          span.style.animationDelay = `${(i * 0.05).toFixed(2)}s`;
+          sparksLayer.appendChild(span);
+          setTimeout(() => span.remove(), 1450);
+        }
+
+        // Gently bounce all cat heads
+        document.querySelectorAll('.cat-node .cb-susu').forEach((cat, i) => {
+          cat.classList.remove('bounce-now');
+          void cat.offsetWidth;
+          setTimeout(() => {
+            cat.classList.add('bounce-now');
+            setTimeout(() => cat.classList.remove('bounce-now'), 460);
+          }, i * 28);
+        });
       });
     }
 
     /* =====================================================================
-     * 7. Guardian Summoning Modal
+     * 8. Guardian Summoning Modal Logic
      * ===================================================================== */
-    let activeZodiac = null;
+    let activeZodiac = ZODIAC_DATA[0];
     let activeSystemKey = 'egypt';
 
     function openSummonModal(zodiacId) {
-      activeZodiac = ZODIAC_DATA.find(item => item.id === zodiacId);
-      if (!activeZodiac) return;
-      activeSystemKey = 'egypt';
+      const found = ZODIAC_DATA.find(item => item.id === zodiacId);
+      if (!found) return;
+      activeZodiac = found;
 
-      document.getElementById('modal-cat-avatar').innerHTML = renderSusuCatHTML(activeZodiac);
-      document.getElementById('modal-title').textContent = `${activeZodiac.name} · ${activeZodiac.zh} ${activeZodiac.emoji}`;
+      // Populate Header
+      document.getElementById('modal-cat-avatar').innerHTML = `<div class="flex flex-col items-center scale-95">${buildCatMarkup(found)}</div>`;
+      document.getElementById('modal-title').textContent = `${found.symbol} ${found.name} · ${found.zh}`;
       const badge = document.getElementById('modal-element-badge');
-      badge.textContent = activeZodiac.element;
-      badge.style.backgroundColor = activeZodiac.elementColor;
-      document.getElementById('modal-ruler').textContent = `Sign / 符號 ${activeZodiac.symbol} · Susu Campfire Guardian Cat / 營火旁的蘇蘇系守護貓`;
+      badge.textContent = found.element;
+      badge.style.backgroundColor = found.elementColor;
+      document.getElementById('modal-ruler').textContent = `Campfire Guardian / 營火守護貓貓 · ${found.zh}`;
 
-      document.getElementById('modal-core-title').textContent = activeZodiac.coreTitle;
-      document.getElementById('modal-core-desc').textContent = activeZodiac.coreDesc;
-      document.getElementById('modal-cat-whisper').textContent = activeZodiac.whisper;
+      // Populate Blessing Bubble
+      document.getElementById('modal-core-title').textContent = found.coreTitle;
+      document.getElementById('modal-core-desc').textContent = found.coreDesc;
+      document.getElementById('modal-cat-whisper').textContent = found.whisper;
 
+      // Render 6-System Tabs & Active Card
       renderSystemTabs();
-      renderActiveGuardian();
+      renderGuardianCard();
 
-      document.getElementById('modal-token-meaning').textContent = activeZodiac.tokenMeaning;
-      document.getElementById('tokens-grid').innerHTML = activeZodiac.tokens.map(t => `
-        <div class="illus-card flex flex-col items-center">
-          <div class="illus-frame w-full aspect-[120/88]" style="--card-tint:${t.tint};">
-            ${renderLineArtSVG(t.icon)}
+      // Render 3 Protection Tokens
+      document.getElementById('modal-token-meaning').textContent = found.tokenMeaning;
+      const tokensGrid = document.getElementById('tokens-grid');
+      tokensGrid.innerHTML = found.tokens.map(t => `
+        <div class="illus-card flex flex-col items-center text-center">
+          <div class="illus-frame w-full aspect-square max-w-[96px]" style="--card-tint:${t.tint};">
+            ${SVG_ICONS[t.icon] || SVG_ICONS.star}
           </div>
-          <span class="text-[10px] sm:text-xs font-bold text-[#3d405b] text-center mt-2 leading-tight">${t.label}</span>
+          <span class="mt-2 text-[11px] sm:text-xs font-bold text-[#5e5650] leading-tight">${t.label}</span>
         </div>
       `).join('');
 
@@ -1137,62 +1051,66 @@
     }
 
     function renderSystemTabs() {
-      document.getElementById('system-tabs').innerHTML = SYSTEM_KEYS.map(sys => {
+      const container = document.getElementById('system-tabs');
+      container.innerHTML = '';
+      SYSTEM_KEYS.forEach(sys => {
         const isActive = sys.key === activeSystemKey;
-        return `
-          <button
-            type="button"
-            onclick="selectSystem('${sys.key}')"
-            class="px-1.5 py-1.5 rounded-xl text-[10px] sm:text-[11px] font-bold transition cursor-pointer border leading-tight ${
-              isActive
-                ? 'text-[#fdfbf7] shadow-sm border-transparent scale-[1.03]'
-                : 'bg-[#fdfbf7] text-[#6b625b] border-[#dfd7cc] hover:bg-[#efe9e0]'
-            }"
-            style="${isActive ? `background-color:${sys.color};` : ''}"
-          >
-            ${sys.label}
-          </button>
-        `;
-      }).join('');
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `px-2 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer border ${
+          isActive
+            ? 'text-[#fdfbf7] border-transparent shadow-sm'
+            : 'bg-[#fdfbf7] text-[#6b625b] border-[#dfd7cc] hover:bg-[#f0ebe4]'
+        }`;
+        if (isActive) btn.style.backgroundColor = sys.color;
+        btn.textContent = sys.label.split(' / ')[1];
+        btn.title = sys.label;
+        btn.addEventListener('click', () => {
+          activeSystemKey = sys.key;
+          renderSystemTabs();
+          renderGuardianCard();
+        });
+        container.appendChild(btn);
+      });
     }
 
-    function renderActiveGuardian() {
-      const sysMeta = SYSTEM_KEYS.find(s => s.key === activeSystemKey);
-      const g = activeZodiac.guardians[activeSystemKey];
-      const box = document.getElementById('guardian-svg-box');
-      box.style.setProperty('--card-tint', sysMeta.tint);
-      box.innerHTML = renderLineArtSVG(g.svg);
-      const sysLabel = document.getElementById('guardian-system-label');
-      sysLabel.textContent = `${sysMeta.label} System / 體系`;
-      sysLabel.style.backgroundColor = sysMeta.color;
-      document.getElementById('guardian-name').textContent = g.name;
-      document.getElementById('guardian-note').textContent = g.note;
+    function renderGuardianCard() {
+      const sysMeta = SYSTEM_KEYS.find(s => s.key === activeSystemKey) || SYSTEM_KEYS[0];
+      const guardian = activeZodiac.guardians[activeSystemKey];
+      const svgBox = document.getElementById('guardian-svg-box');
+      svgBox.style.setProperty('--card-tint', sysMeta.tint);
+      svgBox.innerHTML = SVG_ICONS[guardian.svg] || SVG_ICONS.star;
+
+      const labelEl = document.getElementById('guardian-system-label');
+      labelEl.textContent = sysMeta.label;
+      labelEl.style.backgroundColor = sysMeta.color;
+
+      document.getElementById('guardian-name').textContent = guardian.name;
+      document.getElementById('guardian-note').textContent = guardian.note;
     }
 
-    window.selectSystem = function(key) {
-      activeSystemKey = key;
-      renderSystemTabs();
-      renderActiveGuardian();
-    };
-
-    function closeModal() {
+    function closeSummonModal() {
       const modal = document.getElementById('summon-modal');
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    document.getElementById('close-modal-btn').addEventListener('click', closeModal);
+    document.getElementById('close-modal-btn').addEventListener('click', closeSummonModal);
     document.getElementById('summon-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'summon-modal') closeModal();
+      if (e.target.id === 'summon-modal') closeSummonModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeModal();
+      if (e.key === 'Escape') closeSummonModal();
     });
 
+    /* =====================================================================
+     * 9. Initialize App
+     * ===================================================================== */
     window.addEventListener('DOMContentLoaded', () => {
       initStars();
-      initCatsRing();
-      initCampfire();
+      initFireworks();
+      renderPlayground();
+      initCampfireInteraction();
     });
   </script>
 </body>
