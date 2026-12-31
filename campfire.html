@@ -506,152 +506,153 @@
      * 2. Complete 12 Zodiac Data (Bilingual EN / 中文)
      * ===================================================================== */
     const ZODIAC_DATA = [
-      {
-        id: 'aries', name: 'Aries', zh: '牡羊座', 
-        element: 'Fire / Mars · 火象 / 火星', elementColor: '#c98a7a',
-        fur: '#fffdf8', border: '#c8c0b5', patch: '#c98a7a',
-        whisper: '“Step forward bravely with the light of dawn!” / 「帶著第一道曙光的勇氣，一起無畏開創吧！」',
-        coreTitle: 'Break Obstacles & Fearless Pioneering / 破除障礙、無畏開創',
-        coreDesc: 'All systems emphasize first-dawn action and courage to protect the weak, helping cut through hesitation. / 所有體系在此皆強調「第一道曙光的行動力」與「保護弱小的勇氣」，幫你斬斷猶豫與外在阻礙。',
-        guardians: {
-          egypt:  { name: 'Isis / 伊西斯', svg: 'isis', note: 'Winged goddess giving gentle yet decisive momentum. / 展開守護雙翼的埃及女神，賦予你溫柔而堅定的行動力量。' },
-          greece: { name: 'Ares / 阿瑞斯', svg: 'sword', note: 'Fearless god of war lighting the path through obstacles. / 勇敢無畏的戰神，為你點燃破除一切障礙的開路火焰。' },
-          angel:  { name: 'Camael & Michael / 沙姆埃爾・米迦勒', svg: 'sword', note: 'Archangels clearing hesitation with the sword of light. / 大天使以光之寶劍斬斷猶豫，守護你每一個勇敢的開始。' },
-          china:  { name: 'Manjushri & Mahasthamaprapta / 文殊・勢至菩薩', svg: 'flame', note: 'Wisdom and light illuminating your trail. / 智慧與光明並行的力量，照亮前行道路、破除迷茫。' },
-          india:  { name: 'Skanda / 室建陀', svg: 'spear', note: 'Protector with a sacred spear warding off negativity. / 手持神聖長矛的勇猛護法，驅散阻礙與負能量。' },
-          japan:  { name: 'Monju & Seishi / 文殊・勢至菩薩', svg: 'flame', note: 'Calm and resolute protection for clear judgment. / 沉著而果決的開路庇佑，讓你的行動充滿清晰判斷力。' }
-        },
-        tokens: [
-          { label: 'Sword / 寶劍', icon: 'sword', tint: '#dfe6ec' },
-          { label: 'Spear / 長矛', icon: 'spear', tint: '#e6e0d8' },
-          { label: 'Flame / 火焰', icon: 'flame', tint: '#ecd5d0' }
-        ],
-        tokenMeaning: 'Decisiveness & warding / 象徵決斷力、開路與驅邪'
-      },
-      {
+   {
+  id: 'aries', name: 'Aries', zh: '牡羊座', 
+  element: 'Fire / Mars · 火象 / 火星', elementColor: '#c98a7a',
+  fur: '#fffdf8', border: '#c8c0b5', patch: '#c98a7a',
+  whisper: '“Step forward with the light of dawn.” / 「帶著曙光的勇氣向前邁進。」',
+  coreTitle: 'Courage & New Beginnings / 勇氣與開創',
+  coreDesc: 'Focuses on bold action, cutting through hesitation, and protecting others. / 強調果敢行動、破除猶豫與守護他人。',
+  guardians: {
+    egypt:  { name: 'Isis / 伊西斯', svg: 'isis', note: 'Winged goddess bringing gentle strength. / 展開雙翼，帶來溫柔而堅定的力量。' },
+    greece: { name: 'Ares / 阿瑞斯', svg: 'sword', note: 'God of war clearing the path ahead. / 勇猛戰神，為你開闢前方道路。' },
+    angel:  { name: 'Camael & Michael / 沙姆埃爾・米迦勒', svg: 'sword', note: 'Archangels cutting away doubt with light. / 以光之劍斬斷猶豫，守護新的開始。' },
+    china:  { name: 'Manjushri & Mahasthamaprapta / 文殊・勢至菩薩', svg: 'flame', note: 'Wisdom and light guiding your way. / 以智慧與光明照亮前路。' },
+    india:  { name: 'Skanda / 室建陀', svg: 'spear', note: 'Protector with a spear blocking negativity. / 手持長矛，驅散阻礙與負能量。' },
+    japan:  { name: 'Monju & Seishi / 文殊・勢至菩薩', svg: 'flame', note: 'Calm protection for clear judgment. / 沉著庇佑，帶來清晰的判斷力。' }
+  },
+  tokens: [
+    { label: 'Sword / 寶劍', icon: 'sword', tint: '#dfe6ec' },
+    { label: 'Spear / 長矛', icon: 'spear', tint: '#e6e0d8' },
+    { label: 'Flame / 火焰', icon: 'flame', tint: '#ecd5d0' }
+  ],
+  tokenMeaning: 'Decisiveness & protection / 象徵決斷與守護'
+},
+  
+     {
         id: 'taurus', name: 'Taurus', zh: '金牛座', 
         element: 'Earth / Venus · 土象 / 金星', elementColor: '#8f9e8c',
         fur: '#f7f3ea', border: '#c4baaa', patch: '#8f9e8c',
-        whisper: '“The earth holds every effort you plant.” / 「大地會穩穩接住你累積的每一份努力。」',
-        coreTitle: 'Abundance, Stability & Beauty / 豐盛滋養、穩定與美感',
-        coreDesc: 'Focuses on tangible rewards from the earth, sensory harmony, and steady wealth. / 跨文化一致聚焦於「大地的實質回報」、感官和諧，以及腳踏實地累積的財富與福報。',
+        whisper: '“The earth holds every effort you plant.” / 「大地會穩穩接住你的每一份努力。」',
+        coreTitle: 'Abundance, Stability & Beauty / 豐盛、穩定與美感',
+        coreDesc: 'Focuses on steady rewards, sensory calm, and lasting wealth. / 強調穩健累積、感官和諧與踏實豐盛。',
         guardians: {
-          egypt:  { name: 'Thoth & Horus / 托特・荷魯斯', svg: 'lotus', note: 'Wisdom and foresight protecting steady growth. / 智慧與鷹眼並存，守護你穩健累積的資源與遠見。' },
-          greece: { name: 'Aphrodite / 阿芙蘿黛蒂', svg: 'lotus', note: 'Goddess of love and beauty bringing graceful abundance. / 愛與美之神，讓你的生活充滿優雅質感與豐沛愛意。' },
-          angel:  { name: 'Haniel / 哈尼爾', svg: 'gem', note: 'Archangel soothing the heart chakra and attracting blessings. / 帶來平和與美感的大天使，安撫心輪並吸引好福報。' },
-          china:  { name: 'Samantabhadra / 普賢菩薩', svg: 'lotus', note: 'Steadfast practice blooming into abundant rewards. / 象徵踏實行願與圓滿豐盛，祝福每一分耕耘都開花結果。' },
-          india:  { name: 'Lakshmi / 拉克什米', svg: 'cornucopia', note: 'Goddess of prosperity blessing wealth and harmony. / 吉祥天女賜予金蓮與豐饒福氣，滋養你的財富與生活。' },
-          japan:  { name: 'Fugen Bosatsu / 普賢菩薩', svg: 'lotus', note: 'Enduring, grounded protection for peace and resources. / 長久而安穩的庇佑之力，守護你的財庫與內心平靜。' }
+          egypt:  { name: 'Thoth & Horus / 托特・荷魯斯', svg: 'lotus', note: 'Wisdom and foresight protecting steady growth. / 智慧與遠見，守護穩健累積。' },
+          greece: { name: 'Aphrodite / 阿芙蘿黛蒂', svg: 'lotus', note: 'Goddess of love and beauty bringing graceful abundance. / 愛與美之神，帶來優雅與豐盛。' },
+          angel:  { name: 'Haniel / 哈尼爾', svg: 'gem', note: 'Archangel bringing calm and gentle blessings. / 帶來平和與美感，吸引好福報。' },
+          china:  { name: 'Samantabhadra / 普賢菩薩', svg: 'lotus', note: 'Steady effort blooming into rich rewards. / 踏實行願，讓努力開花結果。' },
+          india:  { name: 'Lakshmi / 拉克什米', svg: 'cornucopia', note: 'Goddess of prosperity blessing wealth and harmony. / 吉祥天女，賜予豐饒與和諧。' },
+          japan:  { name: 'Fugen Bosatsu / 普賢菩薩', svg: 'lotus', note: 'Grounded protection for peace and resources. / 安穩庇佑，守護財富與平靜。' }
         },
         tokens: [
           { label: 'Lotus / 蓮花', icon: 'lotus', tint: '#ecd5d0' },
           { label: 'Emerald / 翡翠', icon: 'gem', tint: '#dfe5da' },
           { label: 'Cornucopia / 豐饒角', icon: 'cornucopia', tint: '#f7f1e6' }
         ],
-        tokenMeaning: 'Wealth stability & calm heart / 象徵財富穩定、心輪平靜'
+        tokenMeaning: 'Wealth stability & calm heart / 象徵財富穩定與內心平靜'
       },
       {
         id: 'gemini', name: 'Gemini', zh: '雙子座', 
         element: 'Air / Mercury · 風象 / 水星', elementColor: '#8b9aa6',
         fur: '#f2f5f7', border: '#b8c0c7', patch: '#8b9aa6',
-        whisper: '“May your ideas flow like the night breeze.” / 「願你的靈感永遠像晚風一樣自由流動！」',
+        whisper: '“May your ideas flow like the night breeze.” / 「願你的靈感像晚風一樣自由流動。」',
         coreTitle: 'Wisdom, Bridges & Agility / 智慧傳遞、橋樑與靈活',
-        coreDesc: 'All six traditions cast a cross-realm communicator guarding mental clarity and smooth dialogue. / 六大系統皆賦予「跨界溝通者」的角色，守護思維清晰與資訊流動。',
+        coreDesc: 'Highlights clear thinking, smooth communication, and helpful connections. / 強調思維清晰、順暢溝通與跨界連結。',
         guardians: {
-          egypt:  { name: 'Anubis / 阿努比斯', svg: 'key', note: 'Trusted guide showing the right path at every crossroads. / 可靠的引路守護神，幫你在資訊與人生路口找到正確方向。' },
-          greece: { name: 'Hermes / 荷米斯', svg: 'caduceus', note: 'Swift messenger blessing agile speech and safe travels. / 戴著飛羽帽的神使，祝福你表達靈活、旅途平安順利。' },
-          angel:  { name: 'Raphael / 拉斐爾', svg: 'quill', note: 'Healing messenger keeping your mind light and clear. / 治癒與溝通的大天使，讓你的思維保持輕盈與清晰。' },
-          china:  { name: 'Vairocana / 大日如來', svg: 'key', note: 'Radiant wisdom unlocking understanding and empathy. / 遍照一切的智慧之光，開啟理解與包容的心靈鑰匙。' },
-          india:  { name: 'Vishnu / 毗濕奴', svg: 'caduceus', note: 'Preserver connecting worlds in balanced harmony. / 維繫秩序與和諧的守護神，使不同世界之間順利連結。' },
-          japan:  { name: 'Dainichi Nyorai / 大日如來', svg: 'quill', note: 'Mirror-clear insight brightening learning and communication. / 澄明如鏡的智慧庇佑，讓你的學習與交流事半功倍。' }
+          egypt:  { name: 'Anubis / 阿努比斯', svg: 'key', note: 'Trusted guide showing the right path at crossroads. / 可靠引路人，在路口指引方向。' },
+          greece: { name: 'Hermes / 荷米斯', svg: 'caduceus', note: 'Swift messenger blessing clear speech and safe travel. / 敏捷神使，祝福表達流暢與旅途平安。' },
+          angel:  { name: 'Raphael / 拉斐爾', svg: 'quill', note: 'Healing messenger keeping your mind light and clear. / 治癒與溝通天使，讓思緒清晰輕盈。' },
+          china:  { name: 'Vairocana / 大日如來', svg: 'key', note: 'Radiant wisdom unlocking empathy and understanding. / 智慧之光，開啟理解與包容。' },
+          india:  { name: 'Vishnu / 毗濕奴', svg: 'caduceus', note: 'Preserver connecting worlds in balance. / 維繫和諧，連結不同世界。' },
+          japan:  { name: 'Dainichi Nyorai / 大日如來', svg: 'quill', note: 'Clear insight brightening learning and dialogue. / 澄明智慧，助力學習與交流。' }
         },
         tokens: [
           { label: 'Caduceus / 雙蛇杖', icon: 'caduceus', tint: '#dfe6ec' },
           { label: 'Quill / 羽毛筆', icon: 'quill', tint: '#f7f4ef' },
           { label: 'Key / 鑰匙', icon: 'key', tint: '#f7f1e6' }
         ],
-        tokenMeaning: 'Clear mind & safe travel / 象徵智慧開啟、旅途與溝通平安'
+        tokenMeaning: 'Clear mind & safe travel / 象徵思緒清晰與旅途順暢'
       },
       {
         id: 'cancer', name: 'Cancer', zh: '巨蟹座', 
         element: 'Water / Moon · 水象 / 月亮', elementColor: '#88a1a1',
         fur: '#f5f7f6', border: '#b8c4c2', patch: '#88a1a1',
-        whisper: '“No matter the tide, this camp is always your safe harbor.” / 「不管外面潮汐怎麼變化，這裡永遠是最安心的避風港。」',
-        coreTitle: 'Nurturing Shelter & Intuition / 母性庇護、直覺與家園',
-        coreDesc: 'Centers on lunar tides and protective warmth, guarding inner safety and family bonds. / 圍繞「月亮潮汐」與「防禦外殼」，守護內在安全感與家族連結。',
+        whisper: '“This camp is always your safe harbor.” / 「這裡永遠是你安心的避風港。」',
+        coreTitle: 'Shelter, Intuition & Home / 庇護、直覺與家園',
+        coreDesc: 'Centers on gentle care, emotional safety, and family warmth. / 圍繞溫柔守護、安全感與家庭溫暖。',
         guardians: {
-          egypt:  { name: 'Hathor / 賽特・哈索爾', svg: 'moon', note: 'Warm loving light wrapping your heart and home. / 愛與守護的柔光，溫柔包覆你的心與你最珍視的家園。' },
-          greece: { name: 'Artemis / 阿耳忒彌斯', svg: 'moon', note: 'Silver moon goddess guiding your gentle intuition. / 銀月女神守護你的敏銳直覺，在夜晚為你點亮溫柔光芒。' },
-          angel:  { name: 'Gabriel / 加百列', svg: 'chalice', note: 'Gentle messenger soothing emotional waves with peace. / 溫柔傳遞祝福的大天使，療癒情緒波瀾並帶來安心。' },
-          china:  { name: 'Vairocana & Taiyin / 大日如來・太陰星君', svg: 'moon', note: 'Full-moon serenity protecting family harmony. / 如滿月般柔和的庇護之力，護佑家人平安與心境寧靜。' },
-          india:  { name: 'Parvati & Chandra / 帕爾瓦蒂・月神', svg: 'pearl', note: 'Nurturing grace replenishing your inner sanctuary. / 慈愛母性與甘露月華，滋養你的內在力量與情感連結。' },
-          japan:  { name: 'Gakko Bosatsu / 月光菩薩', svg: 'chalice', note: 'Cool moonlight calming the tiredness of the day. / 清涼柔美的月光守護，輕輕撫平白日的疲憊與不安。' }
+          egypt:  { name: 'Hathor / 賽特・哈索爾', svg: 'moon', note: 'Warm loving light wrapping your heart and home. / 溫暖柔光，包覆心靈與家園。' },
+          greece: { name: 'Artemis / 阿耳忒彌斯', svg: 'moon', note: 'Silver moon goddess guiding gentle intuition. / 銀月女神，指引敏銳直覺。' },
+          angel:  { name: 'Gabriel / 加百列', svg: 'chalice', note: 'Gentle messenger soothing emotional waves. / 溫柔天使，安撫情緒波瀾。' },
+          china:  { name: 'Vairocana & Taiyin / 大日如來・太陰星君', svg: 'moon', note: 'Full-moon calm protecting family harmony. / 滿月般的柔和庇佑，護佑家與心。' },
+          india:  { name: 'Parvati & Chandra / 帕爾瓦蒂・月神', svg: 'pearl', note: 'Nurturing grace replenishing inner strength. / 慈愛與月華，滋養內在力量。' },
+          japan:  { name: 'Gakko Bosatsu / 月光菩薩', svg: 'chalice', note: 'Cool moonlight easing the tiredness of the day. / 清涼月光，撫平白日疲憊。' }
         },
         tokens: [
           { label: 'Silver Moon / 銀月', icon: 'moon', tint: '#dfe6ec' },
           { label: 'Pearl / 珍珠', icon: 'pearl', tint: '#fdfbf7' },
           { label: 'Chalice / 聖杯淨瓶', icon: 'chalice', tint: '#e0ecec' }
         ],
-        tokenMeaning: 'Emotional healing & home / 象徵情緒療癒、家庭守護'
+        tokenMeaning: 'Emotional calm & home / 象徵情緒安穩與家庭守護'
       },
       {
         id: 'leo', name: 'Leo', zh: '獅子座', 
         element: 'Fire / Sun · 火象 / 太陽', elementColor: '#c9a373',
         fur: '#fffaf2', border: '#cfbfa6', patch: '#4d4945',
-        whisper: '“You are already a shining little sun—lift your chin and glow!” / 「抬起頭，讓自信的光芒照亮大家！」',
-        coreTitle: 'Radiance, Creation & Leadership / 光明榮耀、創造與領導',
-        coreDesc: 'Dispel darkness and awaken confidence and noble warmth. /代表驅散黑暗、自信發光與王者氣度。',
+        whisper: '“Lift your chin and let your light shine.” / 「抬起頭，讓自信的光芒發亮。」',
+        coreTitle: 'Radiance, Creation & Leadership / 光明、創造與領導',
+        coreDesc: 'Focuses on warm confidence, creative spark, and bright energy. / 強調自信發光、創造力與溫暖氣場。',
         guardians: {
-          egypt:  { name: 'Bastet / 巴斯特', svg: 'lion', note: 'Graceful cat goddess bringing joy and dazzling charm. / 優雅又威嚴的貓女神，帶來喜悅、守護與耀眼的魅力。' },
-          greece: { name: 'Apollo / 阿波羅', svg: 'sun', note: 'God of sun and arts inspiring radiant creativity. / 太陽與藝術之神，賜予你溫暖的創造力與光明氣場。' },
-          angel:  { name: 'Michael / 米迦勒', svg: 'sun', note: 'Protector of light clearing gloom and boosting courage. / 守護光明的大天使，替你驅散陰霾、堅定自信步伐。' },
-          china:  { name: 'Vairocana & Taiyang / 大日如來・太陽星君', svg: 'gold', note: 'Radiant solar energy filling your aura with warmth. / 如烈日般宏大光明的能量，讓正能量環繞你的生活。' },
-          india:  { name: 'Surya / 蘇利耶', svg: 'sun', note: 'Golden sun deity energizing vitality and honor. / 萬丈金光的太陽神，注入源源不絕的活力與榮耀感。' },
-          japan:  { name: 'Nikko Bosatsu / 日光菩薩', svg: 'sun', note: 'Sunrise blessing illuminating your talents and stage. / 旭日東升般的護佑，照亮你的才華與前方舞台。' }
+          egypt:  { name: 'Bastet / 巴斯特', svg: 'lion', note: 'Graceful cat goddess bringing joy and charm. / 優雅貓女神，帶來喜悅與魅力。' },
+          greece: { name: 'Apollo / 阿波羅', svg: 'sun', note: 'God of sun and arts inspiring creativity. / 太陽與藝術之神，激發創造力。' },
+          angel:  { name: 'Michael / 米迦勒', svg: 'sun', note: 'Protector of light clearing gloom and boosting courage. / 光明大天使，驅散陰霾、增添勇氣。' },
+          china:  { name: 'Vairocana & Taiyang / 大日如來・太陽星君', svg: 'gold', note: 'Bright solar warmth filling your aura. / 太陽般的光明能量，帶來正能量。' },
+          india:  { name: 'Surya / 蘇利耶', svg: 'sun', note: 'Golden sun deity energizing vitality. / 金色太陽神，注入活力與光彩。' },
+          japan:  { name: 'Nikko Bosatsu / 日光菩薩', svg: 'sun', note: 'Sunrise blessing illuminating your talents. / 旭日護佑，照亮才華與舞台。' }
         },
         tokens: [
           { label: 'Sun Wheel / 太陽輪', icon: 'sun', tint: '#f7f1e6' },
           { label: 'Gold / 黃金', icon: 'gold', tint: '#e6e0d8' },
           { label: 'Lion / 獅子圖騰', icon: 'lion', tint: '#ecd5d0' }
         ],
-        tokenMeaning: 'Radiant aura & positivity / 象徵正能量氣場、驅散陰霾'
+        tokenMeaning: 'Bright aura & positivity / 象徵正能量氣場與明亮自信'
       },
       {
         id: 'virgo', name: 'Virgo', zh: '處女座', 
         element: 'Earth / Mercury · 土象 / 水星', elementColor: '#8d9e8a',
         fur: '#f6f7f2', border: '#c0c4b7', patch: '#a3b39a',
-        whisper: '“Be gentle with yourself.” / 「別給自己太大壓力，身心平安最重要喔。」',
-        coreTitle: 'Order, Craft & Healing / 秩序淨化、技藝與治癒',
-        coreDesc: 'Grounds Mercury’s clarity into mindful refinement, purification, and skilled craft. / 共通點在於「精準修正錯誤」、「身心淨化」以及對專業技藝的守護。',
+        whisper: '“Be gentle with yourself.” / 「對自己溫柔一點，平安最重要。」',
+        coreTitle: 'Order, Craft & Healing / 秩序、技藝與療癒',
+        coreDesc: 'Focuses on careful craft, mental clarity, and restorative balance. / 強調細膩技藝、思緒清晰與身心平衡。',
         guardians: {
-          egypt:  { name: 'Geb & Mut / 蓋布・姆特', svg: 'wheat', note: 'Earthly order turning details into calm harvest. / 大地與母親的秩序之力，協助你把繁瑣化為安心與豐收。' },
-          greece: { name: 'Athena & Demeter / 雅典娜・狄蜜特', svg: 'wheat', note: 'Goddess of wisdom guarding precision and craft. / 智慧女神守護你的細心與專業技藝，思緒永遠清明。' },
-          angel:  { name: 'Raphael & Hamaliel / 拉斐爾・哈馬利爾', svg: 'herb', note: 'Healing angels refreshing mind and body with herbs. / 療癒天使送上清香藥草，為你淨化疲勞、守護健康。' },
-          china:  { name: 'Acala / 不動明王', svg: 'sword', note: 'Clear wisdom cutting away worry with steady calm. / 以清淨智慧之劍斬除雜念與錯誤，帶來強大定力。' },
-          india:  { name: 'Saraswati / 辯才天女', svg: 'herb', note: 'Goddess of knowledge elevating art and skill. / 智慧與技藝的女神，祝福你的學識與專長越發精湛。' },
-          japan:  { name: 'Fudo Myoo / 不動明王', svg: 'sword', note: 'Steadfast guardian supporting every careful step. / 守護秩序與身心清淨，協助你踏實完成每個細節。' }
+          egypt:  { name: 'Geb & Mut / 蓋布・姆特', svg: 'wheat', note: 'Earthly order turning details into calm harvest. / 大地秩序，把細節化為安心收穫。' },
+          greece: { name: 'Athena & Demeter / 雅典娜・狄蜜特', svg: 'wheat', note: 'Goddess of wisdom guarding precision and craft. / 智慧女神，守護細心與專業技藝。' },
+          angel:  { name: 'Raphael & Hamaliel / 拉斐爾・哈馬利爾', svg: 'herb', note: 'Healing angels refreshing mind and body. / 療癒天使，淨化疲勞、守護健康。' },
+          china:  { name: 'Acala / 不動明王', svg: 'sword', note: 'Clear wisdom cutting through worry calmly. / 清淨智慧，斬除雜念、帶來定力。' },
+          india:  { name: 'Saraswati / 辯才天女', svg: 'herb', note: 'Goddess of knowledge elevating art and skill. / 智慧與技藝女神，提升學識與專長。' },
+          japan:  { name: 'Fudo Myoo / 不動明王', svg: 'sword', note: 'Steadfast guardian supporting careful steps. / 堅定守護，協助踏實完成細節。' }
         },
         tokens: [
           { label: 'Wheat / 麥穗', icon: 'wheat', tint: '#f7f1e6' },
           { label: 'Wisdom Sword / 智劍', icon: 'sword', tint: '#dfe6ec' },
           { label: 'Herbs / 藥草橄欖枝', icon: 'herb', tint: '#dfe5da' }
         ],
-        tokenMeaning: 'Clear thoughts & wellness / 象徵思緒清明、身心健康'
+        tokenMeaning: 'Clear thoughts & wellness / 象徵思緒清明與身心健康'
       },
       {
         id: 'libra', name: 'Libra', zh: '天秤座', 
         element: 'Air / Venus · 風象 / 金星', elementColor: '#a89ab5',
         fur: '#f7f3f7', border: '#c4bcc9', patch: '#a89ab5',
-        whisper: '“May your heart stay balanced.” / 「願你的人際與內心永遠平衡溫柔。」',
-        coreTitle: 'Balance, Harmony & Art / 公平因果、和諧與藝術',
-        coreDesc: 'East and West reflect truth, fair judgment, and graceful inner equilibrium. / 東西方皆在此展現「審判與平衡」，追求人際與內心的對等和諧。',
+        whisper: '“May your heart stay balanced.” / 「願你的人際與內心保持平衡溫柔。」',
+        coreTitle: 'Balance, Harmony & Art / 平衡、和諧與藝術',
+        coreDesc: 'Focuses on fairness, inner calm, and graceful relationships. / 強調公平、內心平靜與和諧關係。',
         guardians: {
-          egypt:  { name: 'Ma\'at / 瑪特', svg: 'scale', note: 'Goddess of truth weighing harmony light as a feather. / 真理與正義女神，以羽毛般的輕盈替你衡量公平與和諧。' },
-          greece: { name: 'Aphrodite & Hephaestus / 阿芙蘿黛蒂・赫淮斯托斯', svg: 'mirror', note: 'Grace and craft uniting into elegant balance. / 美感與工藝的結合，讓你的生活處處充滿優雅平衡。' },
-          angel:  { name: 'Jophiel / 約菲爾', svg: 'feather', note: 'Archangel of beauty inspiring kindness and joy. / 美麗與光輝的大天使，為你帶來好人緣與愉悅心境。' },
-          china:  { name: 'Amitabha / 阿彌陀佛', svg: 'mirror', note: 'Peaceful grace sustaining gentle, fair boundaries. / 清淨安樂的庇佑，助你在關係中保持溫柔而公正的界線。' },
-          india:  { name: 'Lakshmi & Indra / 拉克什米・因陀羅', svg: 'scale', note: 'Harmony and goodwill blessing your connections. / 和諧與福氣並存，守護你內在的平靜與外在的美好緣分。' },
-          japan:  { name: 'Amida Nyorai / 阿彌陀如來', svg: 'feather', note: 'Mirror-like compassion reflecting mutual respect. / 如澄澈明鏡般的守護，照見彼此的善意與對等尊重。' }
+          egypt:  { name: 'Ma\'at / 瑪特', svg: 'scale', note: 'Goddess of truth weighing harmony gently. / 真理與正義女神，衡量公平與和諧。' },
+          greece: { name: 'Aphrodite & Hephaestus / 阿芙蘿黛蒂・赫淮斯托斯', svg: 'mirror', note: 'Grace and craft uniting in elegant balance. / 美感與工藝結合，帶來優雅平衡。' },
+          angel:  { name: 'Jophiel / 約菲爾', svg: 'feather', note: 'Archangel of beauty inspiring kindness and joy. / 美麗天使，帶來好人緣與愉悅心境。' },
+          china:  { name: 'Amitabha / 阿彌陀佛', svg: 'mirror', note: 'Peaceful grace supporting fair boundaries. / 清淨庇佑，維持溫柔而公正的界線。' },
+          india:  { name: 'Lakshmi & Indra / 拉克什米・因陀羅', svg: 'scale', note: 'Harmony and goodwill blessing connections. / 和諧與福氣，守護平靜與好緣分。' },
+          japan:  { name: 'Amida Nyorai / 阿彌陀如來', svg: 'feather', note: 'Clear compassion reflecting mutual respect. / 澄明慈悲，照見善意與互相尊重。' }
         },
         tokens: [
           { label: 'Scales / 天秤', icon: 'scale', tint: '#e6e0d8' },
@@ -665,116 +666,116 @@
         element: 'Water / Pluto·Mars · 水象 / 冥王・火星', elementColor: '#8d8ca8',
         fur: '#f2f1f5', border: '#b8b6c4', patch: '#4d4945',
         whisper: '“Every rebirth makes you glow.” / 「每次蛻變都會讓你更閃亮。」',
-        coreTitle: 'Rebirth, Insight & Transformation / 蛻變重生、洞察與靈魂渡化',
-        coreDesc: 'All six guardians guide souls safely through darkness into bright renewal. / 全都是「穿越黑暗、浴火重生」的守護者。',
+        coreTitle: 'Rebirth, Insight & Renewal / 蛻變、洞察與重生',
+        coreDesc: 'Focuses on moving through change, deep insight, and fresh renewal. / 強調穿越低谷、深度洞察與迎來新生。',
         guardians: {
-          egypt:  { name: 'Osiris / 歐西里斯', svg: 'phoenix', note: 'Lord of rebirth guiding you into richer renewal. / 重生之神守護你穿越低谷，迎來更豐盛的新生。' },
-          greece: { name: 'Hades / 黑帝斯', svg: 'obsidian', note: 'Quiet strength shielding you and revealing truth. / 深邃而可靠的守護力量，幫你隔絕紛擾、看清真相。' },
-          angel:  { name: 'Jeremiel & Azrael / 耶利米爾・愛瑟瑞爾', svg: 'obsidian', note: 'Gentle angels easing transition toward peace. / 溫柔引渡與轉化的大天使，陪你放下過去、輕盈向前。' },
-          china:  { name: 'Amitabha / 阿彌陀佛', svg: 'lotus_lamp', note: 'A lotus lantern glowing peacefully in the dark. / 在黑暗中點亮慈悲蓮燈，守護你靈魂的平靜與安定。' },
-          india:  { name: 'Kali & Shiva / 迦梨女神・濕婆', svg: 'phoenix', note: 'Transformative power turning crisis into breakthrough. / 破舊立新的強大能量，助你將危機轉化為蛻變契機。' },
-          japan:  { name: 'Amida Nyorai / 阿彌陀如來', svg: 'lotus_lamp', note: 'Deep compassion clarifying your intuition. / 深邃的渡化與庇佑之力，讓你的直覺與洞察更加清明。' }
+          egypt:  { name: 'Osiris / 歐西里斯', svg: 'phoenix', note: 'Lord of rebirth guiding you toward renewal. / 重生之神，引導走向更豐盛的新生。' },
+          greece: { name: 'Hades / 黑帝斯', svg: 'obsidian', note: 'Quiet strength shielding you and revealing truth. / 深邃守護，隔絕紛擾、看清真相。' },
+          angel:  { name: 'Jeremiel & Azrael / 耶利米爾・愛瑟瑞爾', svg: 'obsidian', note: 'Gentle angels easing transition toward peace. / 溫柔天使，陪伴放下過去、輕盈前行。' },
+          china:  { name: 'Amitabha / 阿彌陀佛', svg: 'lotus_lamp', note: 'A lotus lantern glowing peacefully in the dark. / 慈悲蓮燈在黑暗中發光，帶來安定。' },
+          india:  { name: 'Kali & Shiva / 迦梨女神・濕婆', svg: 'phoenix', note: 'Transformative power turning change into growth. / 轉化力量，把挑戰化為蛻變契機。' },
+          japan:  { name: 'Amida Nyorai / 阿彌陀如來', svg: 'lotus_lamp', note: 'Deep compassion clarifying your intuition. / 深邃庇佑，讓直覺與洞察更清明。' }
         },
         tokens: [
           { label: 'Phoenix / 鳳凰', icon: 'phoenix', tint: '#ecd5d0' },
           { label: 'Obsidian / 黑曜石', icon: 'obsidian', tint: '#dfe6ec' },
           { label: 'Lotus Lamp / 蓮花燈', icon: 'lotus_lamp', tint: '#f7f1e6' }
         ],
-        tokenMeaning: 'Renewal & deep insight / 象徵危機轉化、防小人與深層洞察'
+        tokenMeaning: 'Renewal & deep insight / 象徵蛻變重生與深層洞察'
       },
       {
         id: 'sagittarius', name: 'Sagittarius', zh: '射手座', 
         element: 'Fire / Jupiter · 火象 / 木星', elementColor: '#b58d84',
         fur: '#faf5f0', border: '#c9bdb3', patch: '#b58d84',
-        whisper: '“Good fortune always travels with you!” / 「好運會一直陪你遠行的！」',
-        coreTitle: 'Expansion, Luck & Kind Journeys / 擴張視野、幸運與慈悲遠行',
-        coreDesc: 'Jupiter brings boundless goodwill, far-seeing vision, and safe adventures. / 木星帶來「無限延伸的善意與幸運」，代表高瞻遠矚與跨越疆界的庇佑。',
+        whisper: '“Good fortune travels with you.” / 「好運會一直陪你遠行。」',
+        coreTitle: 'Expansion, Luck & Journeys / 擴張、好運與遠行',
+        coreDesc: 'Focuses on wider horizons, optimism, and safe journeys. / 強調開闊視野、樂觀好運與旅途平安。',
         guardians: {
-          egypt:  { name: 'Osiris & Horus / 歐西里斯・荷魯斯', svg: 'compass', note: 'Far-seeing gaze pointing toward wider horizons. / 鷹眼般高瞻遠矚的視野，指引你走向更遼闊的天地。' },
-          greece: { name: 'Zeus / 宙斯', svg: 'bolt', note: 'King of gods blessing generous luck and safe travel. / 眾神之王帶來慷慨好運與豁達格局，守護遠行平安。' },
-          angel:  { name: 'Raguel / 拉貴爾', svg: 'bow', note: 'Archangel of harmony filling journeys with kindness. / 守護和諧與好緣分的大天使，讓你的旅程充滿善意。' },
-          china:  { name: 'Thousand-Armed Guanyin / 千手觀音', svg: 'compass', note: 'Boundless compassion guiding every path you take. / 無限延伸的慈悲庇佑，無論走到哪裡都有貴人相助。' },
-          india:  { name: 'Brihaspati / 祈禱主 (木星神)', svg: 'bolt', note: 'Wise teacher expanding fortune and clarity. / 智慧與吉祥的導師能量，擴張你的視野與幸運。' },
-          japan:  { name: 'Senju Kannon / 千手觀音', svg: 'compass', note: 'Warm protection blessing every journey home. / 跨越疆界的溫柔護佑，祝福你每一次出發都滿載而歸。' }
+          egypt:  { name: 'Osiris & Horus / 歐西里斯・荷魯斯', svg: 'compass', note: 'Far-seeing gaze pointing toward wider horizons. / 開闊視野，指引走向更遼闊的天地。' },
+          greece: { name: 'Zeus / 宙斯', svg: 'bolt', note: 'King of gods blessing luck and safe travel. / 眾神之王，祝福好運與遠行平安。' },
+          angel:  { name: 'Raguel / 拉貴爾', svg: 'bow', note: 'Archangel of harmony filling trips with kindness. / 和諧天使，讓旅程充滿善意與好緣分。' },
+          china:  { name: 'Thousand-Armed Guanyin / 千手觀音', svg: 'compass', note: 'Boundless compassion guiding every path. / 慈悲庇佑，陪伴走過每一段路。' },
+          india:  { name: 'Brihaspati / 祈禱主 (木星神)', svg: 'bolt', note: 'Wise teacher expanding fortune and clarity. / 智慧導師，擴張好運與清晰視野。' },
+          japan:  { name: 'Senju Kannon / 千手觀音', svg: 'compass', note: 'Warm protection blessing every journey home. / 溫柔護佑，祝福每次出發與平安歸來。' }
         },
         tokens: [
           { label: 'Bow / 弓箭', icon: 'bow', tint: '#e6e0d8' },
           { label: 'Lightning / 雷電', icon: 'bolt', tint: '#f7f1e6' },
           { label: 'Compass / 轉經輪羅盤', icon: 'compass', tint: '#dfe6ec' }
         ],
-        tokenMeaning: 'Good luck & safe travel / 象徵好運擴張、遠行平安'
+        tokenMeaning: 'Good luck & safe travel / 象徵好運擴張與遠行平安'
       },
       {
         id: 'capricorn', name: 'Capricorn', zh: '摩羯座', 
         element: 'Earth / Saturn · 土象 / 土星', elementColor: '#8d9b8e',
         fur: '#f5f4f0', border: '#c2bfb8', patch: '#7d7873',
-        whisper: '“Time is preparing quiet rewards for you.” / 「時間一定會替你的毅力準備驚喜。」',
-        coreTitle: 'Time, Discipline & Foundations / 時間淬鍊、業力承擔與底蘊',
-        coreDesc: 'Saturn honors steady perseverance, ripening effort into lasting achievement. / 共同守護「大器晚成」的毅力與穩固累積。',
+        whisper: '“Time prepares quiet rewards for you.” / 「時間會替你的毅力準備驚喜。」',
+        coreTitle: 'Time, Discipline & Foundations / 時間、毅力與根基',
+        coreDesc: 'Focuses on patience, steady effort, and lasting foundations. / 強調耐心、穩健累積與長遠根基。',
         guardians: {
-          egypt:  { name: 'Isis & Hapi / 伊西斯・哈皮', svg: 'mountain', note: 'Steady nourishment supporting every foundation you build. / 穩定而滋養的力量，守護你一步一腳印建立的基礎。' },
-          greece: { name: 'Cronus & Pan / 克洛諾斯・潘', svg: 'hourglass', note: 'Time honors patience and deepens your roots. / 時間之神見證你的累積，將每一次努力化為厚實底蘊。' },
-          angel:  { name: 'Azrael & Haniel / 愛瑟瑞爾・漢尼爾', svg: 'mountain', note: 'Quiet comfort bringing resilience under pressure. / 沉靜而溫柔的陪伴，給你抗壓的力量與穩健步伐。' },
-          china:  { name: 'Akasagarbha / 虛空藏菩薩', svg: 'orb', note: 'Endless treasury blessing steady mastery over time. / 象徵無盡寶藏與智慧，守護你「大器晚成」的成就。' },
-          india:  { name: 'Shani / 沙尼 (土星神)', svg: 'hourglass', note: 'Guardian of discipline strengthening your career path. / 鍛鍊紀律與耐心的守護者，讓你的事業越走越穩固。' },
-          japan:  { name: 'Kokuzo Bosatsu / 虛空藏菩薩', svg: 'orb', note: 'Deep wisdom guiding your climb to the next summit. / 厚實福德與長遠智慧，陪伴你安穩登上下一座高峰。' }
+          egypt:  { name: 'Isis & Hapi / 伊西斯・哈皮', svg: 'mountain', note: 'Steady nourishment supporting your foundations. / 滋養力量，守護一步一腳印的基礎。' },
+          greece: { name: 'Cronus & Pan / 克洛諾斯・潘', svg: 'hourglass', note: 'Time honors patience and deepens your roots. / 時間見證累積，化努力為厚實底蘊。' },
+          angel:  { name: 'Azrael & Haniel / 愛瑟瑞爾・漢尼爾', svg: 'mountain', note: 'Quiet comfort bringing resilience under pressure. / 沉靜陪伴，帶來抗壓與穩健步伐。' },
+          china:  { name: 'Akasagarbha / 虛空藏菩薩', svg: 'orb', note: 'Endless treasury blessing steady mastery. / 無盡智慧與寶藏，守護穩步成就。' },
+          india:  { name: 'Shani / 沙尼 (土星神)', svg: 'hourglass', note: 'Guardian of discipline strengthening your path. / 鍛鍊紀律與耐心，讓步伐更穩固。' },
+          japan:  { name: 'Kokuzo Bosatsu / 虛空藏菩薩', svg: 'orb', note: 'Deep wisdom guiding your climb upward. / 厚實智慧，陪伴安穩登上下一座高峰。' }
         },
         tokens: [
           { label: 'Hourglass / 沙漏', icon: 'hourglass', tint: '#e6e0d8' },
           { label: 'Mountain / 山峰', icon: 'mountain', tint: '#dfe5da' },
           { label: 'Wish Orb / 如意寶珠', icon: 'orb', tint: '#dfd8e6' }
         ],
-        tokenMeaning: 'Resilience & steady growth / 象徵事業穩固、抗壓與累積'
+        tokenMeaning: 'Resilience & steady growth / 象徵抗壓、耐心與穩健成長'
       },
       {
         id: 'aquarius', name: 'Aquarius', zh: '水瓶座', 
         element: 'Air / Uranus·Saturn · 風象 / 天王・土星', elementColor: '#7f9eb8',
         fur: '#f0f5fa', border: '#b6c5d4', patch: '#7f9eb8',
-        whisper: '“Sparked—stay brightly independent!” / 「願你永遠保有獨立又閃亮的靈魂！」',
-        coreTitle: 'Insight, Innovation & Truth / 靈感頓悟、革新與普世真理',
-        coreDesc: 'Lightning flashes of inspiration breaking old frames for the greater good. / 共通點是「打破舊框架的閃電靈感」與對全人類的宏觀視角。',
+        whisper: '“Stay brightly independent.” / 「願你保有獨立又閃亮的靈魂。」',
+        coreTitle: 'Insight, Innovation & Truth / 靈感、革新與真理',
+        coreDesc: 'Focuses on fresh ideas, independence, and a wide view of the world. / 強調新點子、獨立思考與宏觀視野。',
         guardians: {
-          egypt:  { name: 'Amun-Ra & Mut / 阿蒙拉・姆特', svg: 'bolt', note: 'Wide skies illuminating your unique worldview. / 廣闊天空與光明智慧，啟發你獨一無二的宏觀視角。' },
-          greece: { name: 'Uranus & Athena / 烏拉諾斯・雅典娜', svg: 'crystal', note: 'Starry wisdom freeing ideas beyond boundaries. / 星空與智慧的結合，祝福你的靈感自由翱翔、不受框架束縛。' },
-          angel:  { name: 'Uriel / 烏列爾', svg: 'bolt', note: 'Angel of light sparking clear flashes of insight. / 智慧之光大天使，點亮你的閃電靈感與清醒判斷。' },
-          china:  { name: 'Akasagarbha / 虛空藏菩薩', svg: 'crystal', note: 'Vast open space linking creativity with truth. / 如虛空般包容廣大，讓你的創意與真理連結無限可能。' },
-          india:  { name: 'Shani & Varuna / 沙尼・瓦魯納', svg: 'amphora', note: 'Cosmic order keeping your independent mind clear. / 秩序與天空海洋的宏大能量，守護你獨立而清明的內心。' },
-          japan:  { name: 'Kokuzo Bosatsu / 虛空藏菩薩', svg: 'amphora', note: 'Clear macro-vision helping fresh ideas take shape. / 澄澈宏觀的智慧庇佑，讓你的革新點子順利實現。' }
+          egypt:  { name: 'Amun-Ra & Mut / 阿蒙拉・姆特', svg: 'bolt', note: 'Wide skies illuminating your worldview. / 廣闊天空與光明，啟發獨特視角。' },
+          greece: { name: 'Uranus & Athena / 烏拉諾斯・雅典娜', svg: 'crystal', note: 'Starry wisdom freeing ideas beyond limits. / 星空與智慧，讓靈感自由展開。' },
+          angel:  { name: 'Uriel / 烏列爾', svg: 'bolt', note: 'Angel of light sparking clear insight. / 智慧之光天使，點亮靈感與判斷。' },
+          china:  { name: 'Akasagarbha / 虛空藏菩薩', svg: 'crystal', note: 'Vast space linking creativity with truth. / 寬廣智慧，連結創意與無限可能。' },
+          india:  { name: 'Shani & Varuna / 沙尼・瓦魯納', svg: 'amphora', note: 'Cosmic order keeping your mind clear. / 宏大秩序，守護獨立而清明的內心。' },
+          japan:  { name: 'Kokuzo Bosatsu / 虛空藏菩薩', svg: 'amphora', note: 'Clear vision helping fresh ideas take shape. / 澄澈智慧，幫助新點子順利實現。' }
         },
         tokens: [
           { label: 'Lightning / 閃電', icon: 'bolt', tint: '#f7f1e6' },
           { label: 'Amphora / 水瓶', icon: 'amphora', tint: '#dfe6ec' },
           { label: 'Crystal / 藍寶石水晶球', icon: 'crystal', tint: '#e0ecec' }
         ],
-        tokenMeaning: 'Fresh sparks & clarity / 象徵靈感迸發、獨立清醒'
+        tokenMeaning: 'Fresh sparks & clarity / 象徵靈感迸發與獨立清醒'
       },
       {
         id: 'pisces', name: 'Pisces', zh: '雙魚座', 
         element: 'Water / Neptune·Jupiter · 水象 / 海王・木星', elementColor: '#8aa9c2',
         fur: '#f3f7fa', border: '#b8c8d4', patch: '#8aa9c2',
-        whisper: '“Trust your gentle intuition.” / 「溫柔的直覺會一直牽著你的手往前走。」',
-        coreTitle: 'Unconditional Love & Dreams / 無條件的愛、夢境與靈性合一',
-        coreDesc: 'Where ocean meets wisdom—protecting empathy, artistry, and peaceful intuition. / 大海與智慧的交會，守護藝術靈感、同理心，並避免在混亂情緒中迷失。',
+        whisper: '“Trust your gentle intuition.” / 「溫柔的直覺會陪著你往前走。」',
+        coreTitle: 'Love, Dreams & Intuition / 愛、夢境與直覺',
+        coreDesc: 'Focuses on empathy, imagination, and gentle inner peace. / 強調同理心、想像力與溫和平靜。',
         guardians: {
-          egypt:  { name: 'Geb & Osiris / 蓋布・歐西里斯', svg: 'fish', note: 'Deep waters cradling your dreams and feelings. / 深沉而慈悲的生命之水，溫柔包覆你的夢境與感受。' },
-          greece: { name: 'Poseidon / 波賽頓', svg: 'trident', note: 'Sea god calming waves so creativity flows smoothly. / 湛藍海神為你平靜風浪，讓靈感與情感自在流動。' },
-          angel:  { name: 'Sandalphon / 聖德芬', svg: 'aquamarine', note: 'Angel of music and prayer guarding your empathy. / 聆聽祈禱與音樂的大天使，守護你柔軟而強大的同理心。' },
-          china:  { name: 'Manjushri / 文殊菩薩', svg: 'fish', note: 'Clear wisdom illuminating the gentle ocean within. / 以清淨智慧照見海洋，讓你在溫柔中也不會迷失方向。' },
-          india:  { name: 'Vishnu (Matsya) / 毗濕奴 (魚化身)', svg: 'fish', note: 'Protective guide through waves toward calm hope. / 在萬象浪潮中護持智慧與希望，帶來靈性平靜與保護。' },
-          japan:  { name: 'Monju Bosatsu / 文殊菩薩', svg: 'aquamarine', note: 'Soft, lucid guidance nurturing art and intuition. / 澄明而溫潤的智慧庇佑，守護你的直覺與藝術靈感。' }
+          egypt:  { name: 'Geb & Osiris / 蓋布・歐西里斯', svg: 'fish', note: 'Deep waters cradling your dreams and feelings. / 深沉生命之水，包覆夢境與感受。' },
+          greece: { name: 'Poseidon / 波賽頓', svg: 'trident', note: 'Sea god calming waves so ideas flow smoothly. / 海神平靜風浪，讓靈感自在流動。' },
+          angel:  { name: 'Sandalphon / 聖德芬', svg: 'aquamarine', note: 'Angel of music and prayer guarding empathy. / 聆聽與音樂天使，守護溫柔同理心。' },
+          china:  { name: 'Manjushri / 文殊菩薩', svg: 'fish', note: 'Clear wisdom illuminating the gentle ocean within. / 清淨智慧，照見溫柔而不迷失。' },
+          india:  { name: 'Vishnu (Matsya) / 毗濕奴 (魚化身)', svg: 'fish', note: 'Protective guide through waves toward hope. / 護持智慧與希望，帶來平靜保護。' },
+          japan:  { name: 'Monju Bosatsu / 文殊菩薩', svg: 'aquamarine', note: 'Soft, lucid guidance nurturing art and intuition. / 澄明智慧，守護直覺與藝術靈感。' }
         },
         tokens: [
           { label: 'Trident / 三叉戟', icon: 'trident', tint: '#dfe6ec' },
           { label: 'Twin Fish / 雙魚圖騰', icon: 'fish', tint: '#e0ecec' },
           { label: 'Aquamarine / 海藍寶', icon: 'aquamarine', tint: '#f7f4ef' }
         ],
-        tokenMeaning: 'Intuition & spiritual calm / 象徵直覺敏銳、靈性保護與平靜'
+        tokenMeaning: 'Intuition & calm / 象徵直覺敏銳與內心平靜'
       }
     ];
 
     /* =====================================================================
-     * 3. .cb-susu CSS Cat Head Markup Generator (Black & White Collar)
-     * ===================================================================== */
+- 3. .cb-susu CSS Cat Head Markup Generator (Black & White Collar)
+- ===================================================================== */
     function renderSusuCatHTML(z) {
       return `
         <div class="flex flex-col items-center">
