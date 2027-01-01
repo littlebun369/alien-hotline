@@ -57,8 +57,8 @@
     }
 
     /* ================================================================
-     * EXACT .cb-susu (蘇蘇) Minimalist CSS Cat Head Design
-     * ================================================================ */
+       EXACT .cb-susu (蘇蘇) Minimalist CSS Cat Head Design
+    ================================================================ */
     .cb-susu {
       position: relative;
       width: 56px;
@@ -182,10 +182,24 @@
 
     /* Gentle bob animation for cats */
     @keyframes catBob {
-      0%, 100% { transform: translate(-50%, -50%) translateY(0px); }
-      50% { transform: translate(-50%, -50%) translateY(-5px); }
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
     }
     .cat-node {
+      position: absolute;
+      left: 0;
+      top: 0;
+      will-change: transform;
+      cursor: pointer;
+      z-index: 25;
+      background: transparent;
+      border: 0;
+      padding: 0;
+    }
+    .cat-bob {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
       animation: catBob var(--bob-dur, 3.6s) ease-in-out infinite;
       animation-delay: var(--bob-delay, 0s);
     }
@@ -298,7 +312,6 @@
           </radialGradient>
         </defs>
         <circle cx="50" cy="50" r="42" fill="url(#pinkMoonGrad)" stroke="#f2b6c6" stroke-width="1.5"/>
-        <!-- Subtle soft pink craters -->
         <circle cx="34" cy="38" r="7" fill="#e69bb1" opacity="0.32"/>
         <circle cx="62" cy="32" r="5" fill="#e69bb1" opacity="0.26"/>
         <circle cx="56" cy="60" r="9" fill="#e69bb1" opacity="0.24"/>
@@ -331,7 +344,7 @@
       <span class="block text-lg sm:text-xl md:text-2xl font-medium opacity-95 mt-0.5">營火晚會</span>
     </h1>
     <p class="text-xs sm:text-sm text-[#dce6f7] mt-1">
-      BBQ Playground · 點擊營火烤棉花糖，召喚守護神 
+      BBQ Playground · 點擊營火烤棉花糖，貓咪會在營火圈內漫步聚會
     </p>
   </header>
 
@@ -340,17 +353,17 @@
     <div id="playground-stage" class="relative w-full max-w-[680px] aspect-square max-h-[680px] mx-auto">
 
       <!-- Cozy warm clearing ground ellipse -->
-      <div class="absolute inset-[13%] rounded-full bg-[radial-gradient(circle,rgba(240,206,162,0.36)_0%,rgba(143,177,176,0.16)_52%,rgba(45,74,138,0)_74%)] pointer-events-none"></div>
+      <div class="absolute inset-[11%] rounded-full bg-[radial-gradient(circle,rgba(240,206,162,0.36)_0%,rgba(143,177,176,0.16)_52%,rgba(45,74,138,0)_74%)] pointer-events-none"></div>
 
-      <!-- Subtle dashed seating ring -->
-      <svg class="absolute inset-[10%] w-[80%] h-[80%] pointer-events-none opacity-35" viewBox="0 0 200 200">
-        <circle cx="100" cy="100" r="88" fill="none" stroke="#fdfbf7" stroke-width="0.9" stroke-dasharray="4 6" />
+      <!-- Fixed circular camp boundary ring (cats wander inside this circle) -->
+      <svg class="absolute inset-[8%] w-[84%] h-[84%] pointer-events-none opacity-40" viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="#fdfbf7" stroke-width="1" stroke-dasharray="4 6" />
       </svg>
 
       <!-- Decorative Floating Cotton Candy Skewer (Left of Campfire) -->
       <div
         aria-hidden="true"
-        class="skewer-sway absolute left-[28%] top-[52%] w-10 h-14 sm:w-12 sm:h-16 z-10 pointer-events-none"
+        class="skewer-sway absolute left-[31%] top-[53%] w-9 h-12 sm:w-11 sm:h-14 z-10 pointer-events-none"
       >
         <svg viewBox="0 0 60 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
           <line x1="30" y1="84" x2="30" y2="42" stroke="#b09c88" stroke-width="3.5"/>
@@ -362,7 +375,7 @@
       <!-- Decorative Floating Marshmallow Skewer (Right of Campfire) -->
       <div
         aria-hidden="true"
-        class="skewer-sway absolute left-[72%] top-[50%] w-10 h-14 sm:w-12 sm:h-16 z-10 pointer-events-none"
+        class="skewer-sway absolute left-[69%] top-[51%] w-9 h-12 sm:w-11 sm:h-14 z-10 pointer-events-none"
         style="animation-delay: -1.6s;"
       >
         <svg viewBox="0 0 60 90" fill="none" stroke-linecap="round" stroke-linejoin="round">
@@ -377,13 +390,11 @@
         id="campfire-btn"
         type="button"
         aria-label="Click the bonfire / 點擊營火"
-        class="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[30%] max-w-[178px] aspect-square flex items-center justify-center focus:outline-none cursor-pointer z-20"
+        class="group absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[24%] max-w-[146px] aspect-square flex items-center justify-center focus:outline-none cursor-pointer z-20"
       >
         <div class="campfire-glow absolute inset-[-22%] rounded-full bg-[radial-gradient(circle,rgba(244,192,132,0.72)_0%,rgba(220,148,112,0.28)_42%,rgba(220,148,112,0)_72%)] pointer-events-none"></div>
 
-        <!-- Hand-drawn rounded line campfire -->
         <svg class="relative w-full h-full drop-shadow-[0_6px_14px_rgba(30,25,35,0.28)] transition-transform duration-200 group-hover:scale-105 group-active:scale-95" viewBox="0 0 180 180" fill="none" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Stones -->
           <ellipse cx="90" cy="138" rx="52" ry="18" fill="#a89e92" opacity="0.32" />
           <circle cx="48" cy="136" r="8" fill="#e6e0d8" stroke="#96857b" stroke-width="2.2"/>
           <circle cx="66" cy="146" r="9" fill="#dfe5da" stroke="#8f8176" stroke-width="2.2"/>
@@ -391,11 +402,9 @@
           <circle cx="114" cy="146" r="9" fill="#e6e0d8" stroke="#96857b" stroke-width="2.2"/>
           <circle cx="132" cy="136" r="8" fill="#ecd5d0" stroke="#9c7e77" stroke-width="2.2"/>
 
-          <!-- Wooden Logs -->
           <rect x="52" y="122" width="76" height="14" rx="7" fill="#c9b49f" stroke="#8f8176" stroke-width="2.2" transform="rotate(-14 90 129)" />
           <rect x="52" y="122" width="76" height="14" rx="7" fill="#b89f8a" stroke="#8f8176" stroke-width="2.2" transform="rotate(14 90 129)" />
 
-          <!-- Soft Flames -->
           <g class="flame-outer">
             <path d="M90 50 C70 76, 62 96, 68 118 C74 130, 106 130, 112 118 C118 96, 110 76, 90 50 Z" fill="#e8a58c" stroke="#9c7e77" stroke-width="2.2"/>
           </g>
@@ -404,12 +413,10 @@
           </g>
           <ellipse cx="90" cy="116" rx="9" ry="6" fill="#fdfbf7" />
 
-          <!-- Simple BBQ Grill Rack -->
           <line x1="42" y1="88" x2="138" y2="88" stroke="#8f8176" stroke-width="3" />
           <line x1="52" y1="88" x2="46" y2="128" stroke="#8f8176" stroke-width="2.5" />
           <line x1="128" y1="88" x2="134" y2="128" stroke="#8f8176" stroke-width="2.5" />
 
-          <!-- Marshmallows on Grill -->
           <g transform="rotate(-12 68 82)">
             <line x1="48" y1="82" x2="90" y2="82" stroke="#b09c88" stroke-width="2.2" />
             <rect x="60" y="74" width="14" height="16" rx="5" fill="#fdfbf7" stroke="#96857b" stroke-width="1.8" />
@@ -421,7 +428,7 @@
         </svg>
 
         <span class="absolute -bottom-3 sm:-bottom-4 px-2.5 py-0.5 rounded-full bg-[#fdfbf7]/92 text-[#6b5e54] text-[10px] sm:text-xs font-bold shadow border border-[#dfd7cc] whitespace-nowrap pointer-events-none">
-          🔥 Click the bonfire / 點擊營火
+          🔥 點擊營火
         </span>
       </button>
 
@@ -436,14 +443,13 @@
   <!-- Minimal Clean Footer -->
   <footer class="relative z-10 pb-5 px-3">
     <p class="text-center text-[11px] sm:text-xs text-[#dce6f7]/85">
-      Guardian Systems / 守護神 · Click any cat around the campfire to view
+      Guardian Systems / 守護神 · Click any cat wandering in the camp circle to view
     </p>
   </footer>
 
   <!-- Guardian Summoning Modal -->
   <div id="summon-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-5 bg-[#1e325c]/55 backdrop-blur-sm">
     <div class="modal-pop relative w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-3xl p-4 sm:p-6 bg-[#f7f4ef] border-2 border-[#dfd7cc] shadow-[0_20px_50px_rgba(24,38,72,0.34)]">
-      <!-- Close Button -->
       <button
         id="close-modal-btn"
         type="button"
@@ -453,7 +459,6 @@
         ✕
       </button>
 
-      <!-- Header -->
       <div class="flex items-center gap-4 pr-10">
         <div id="modal-cat-avatar" class="w-20 h-20 rounded-2xl bg-[#fdfbf7] border-2 border-[#e0d8ce] flex items-center justify-center shrink-0"></div>
         <div>
@@ -465,7 +470,6 @@
         </div>
       </div>
 
-      <!-- Blessing Speech Bubble -->
       <div class="relative mt-4 bg-[#fdfbf7] border-2 border-[#dfd7cc] rounded-2xl p-3.5 sm:p-4">
         <div class="absolute -top-2.5 left-7 w-4 h-4 bg-[#fdfbf7] border-l-2 border-t-2 border-[#dfd7cc] rotate-45"></div>
         <div class="flex flex-wrap items-center gap-2 mb-1">
@@ -476,7 +480,6 @@
         <p id="modal-cat-whisper" class="text-xs text-[#8f8176] italic mt-2 pt-2 border-t border-dashed border-[#dfd7cc]"></p>
       </div>
 
-      <!-- 6 Systems Tabs & Guardian Card -->
       <div class="mt-4">
         <div class="flex items-center justify-between mb-2">
           <h3 class="text-sm font-bold text-[#5e5650]">🕊️ 6-System Guardians / 守護神</h3>
@@ -494,7 +497,6 @@
         </div>
       </div>
 
-      <!-- 3 Protection Tokens -->
       <div class="mt-4">
         <div class="flex flex-wrap items-center justify-between gap-1 mb-2">
           <h3 class="text-sm font-bold text-[#5e5650]">Protection Tokens / 護身信物</h3>
@@ -507,8 +509,8 @@
 
   <script>
     /* =====================================================================
-     * 1. Six Systems Metadata (Bilingual EN / 中文)
-     * ===================================================================== */
+       1. Six Systems Metadata (Bilingual EN / 中文)
+    ===================================================================== */
     const SYSTEM_KEYS = [
       { key: 'egypt',  label: 'Egypt / 埃及',  color: '#c8a57a', tint: '#f7f1e6' },
       { key: 'greece', label: 'Greece / 希臘', color: '#8b9aa6', tint: '#dfe6ec' },
@@ -519,8 +521,8 @@
     ];
 
     /* =====================================================================
-     * 2. Hand-Drawn SVG Icons for Guardians & Protection Tokens
-     * ===================================================================== */
+       2. Hand-Drawn SVG Icons for Guardians & Protection Tokens
+    ===================================================================== */
     const SVG_ICONS = {
       isis: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#8f8176" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 40 C22 22, 34 24, 40 36 C46 24, 58 22, 68 40 C56 46, 46 44, 40 38 C34 44, 24 46, 12 40 Z" fill="#f3d49b"/><circle cx="40" cy="24" r="6" fill="#e8a58c"/><path d="M40 38 L40 62"/></svg>`,
       sword: `<svg viewBox="0 0 80 80" class="w-16 h-16" fill="none" stroke="#6b625b" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M40 12 L46 44 L40 50 L34 44 Z" fill="#dfe6ec"/><line x1="26" y1="48" x2="54" y2="48" stroke="#c8a57a" stroke-width="4"/><line x1="40" y1="48" x2="40" y2="66" stroke="#8f8176" stroke-width="4"/><circle cx="40" cy="68" r="3" fill="#c8a57a"/></svg>`,
@@ -547,8 +549,8 @@
     };
 
     /* =====================================================================
-     * 3. Complete 12 Zodiac Data (Distinct Head Mark Colors + B&W Symbols)
-     * ===================================================================== */
+       3. Complete 12 Zodiac Data (Distinct Head Mark Colors + B&W Symbols)
+    ===================================================================== */
     const ZODIAC_DATA = [
       {
         id: 'aries', name: 'Aries', zh: '牡羊座', symbol: '♈︎',
@@ -581,536 +583,771 @@
         coreDesc: 'Focuses on steady rewards, sensory calm, and lasting wealth. / 強調穩健累積、感官和諧與踏實豐盛。',
         guardians: {
           egypt:  { name: 'Thoth & Horus / 托特・荷魯斯', svg: 'lotus', note: 'Wisdom and foresight protecting steady growth. / 智慧與遠見，守護穩健累積。' },
-          greece: { name: 'Aphrodite / 阿芙蘿黛蒂', svg: 'lotus', note: 'Goddess of love and beauty bringing graceful abundance. / 愛與美之神，帶來優雅與豐盛。' },
-          angel:  { name: 'Haniel / 哈尼爾', svg: 'gem', note: 'Archangel bringing calm and gentle blessings. / 帶來平和與美感，吸引好福報。' },
-          china:  { name: 'Samantabhadra / 普賢菩薩', svg: 'lotus', note: 'Steady effort blooming into rich rewards. / 踏實行願，讓努力開花結果。' },
-          india:  { name: 'Lakshmi / 拉克什米', svg: 'cornucopia', note: 'Goddess of prosperity blessing wealth and harmony. / 吉祥天女，賜予豐饒與和諧。' },
-          japan:  { name: 'Fugen Bosatsu / 普賢菩薩', svg: 'lotus', note: 'Grounded protection for peace and resources. / 安穩庇佑，守護財富與平靜。' }
+          greece: { name: 'Aphrodite / 阿芙蘿黛蒂', svg: 'gem', note: 'Goddess of harmony and beauty. / 美與和諧女神，滋養生活質感。' },
+          angel:  { name: 'Hamiel & Asmodel / 哈米爾・阿斯莫德', svg: 'gem', note: 'Gentle grace attracting lasting blessings. / 溫柔恩典，吸引長久福氣。' },
+          china:  { name: 'Samantabhadra & Akasagarbha / 普賢・虛空藏菩薩', svg: 'cornucopia', note: 'Vast merit and steady harvest. / 廣大願力與穩固收穫。' },
+          india:  { name: 'Lakshmi / 吉祥天女', svg: 'lotus', note: 'Lotus blessing for prosperity and peace. / 蓮花庇佑，帶來富足與安穩。' },
+          japan:  { name: 'Fugen & Kokuzo / 普賢・虛空藏菩薩', svg: 'cornucopia', note: 'Quiet endurance and inner richness. / 沉靜耐力與內在豐盛。' }
         },
         tokens: [
           { label: 'Lotus / 蓮花', icon: 'lotus', tint: '#ecd5d0' },
-          { label: 'Emerald / 翡翠', icon: 'gem', tint: '#dfe5da' },
+          { label: 'Gem / 寶石', icon: 'gem', tint: '#dfe5da' },
           { label: 'Cornucopia / 豐饒角', icon: 'cornucopia', tint: '#f7f1e6' }
         ],
-        tokenMeaning: 'Wealth stability & calm heart / 象徵財富穩定與內心平靜'
+        tokenMeaning: 'Harvest & harmony / 象徵收穫與和諧'
       },
       {
         id: 'gemini', name: 'Gemini', zh: '雙子座', symbol: '♊︎',
         element: 'Air / Mercury · 風象 / 水星', elementColor: '#8b9aa6',
-        fur: '#f2f5f7', border: '#b8c0c7', patch: '#6c98b5',
-        whisper: '“May your ideas flow like the night breeze.” / 「願你的靈感像晚風一樣自由流動。」',
-        coreTitle: 'Wisdom, Bridges & Agility / 智慧傳遞、橋樑與靈活',
-        coreDesc: 'Highlights clear thinking, smooth communication, and helpful connections. / 強調思維清晰、順暢溝通與跨界連結。',
+        fur: '#f6f8fa', border: '#b8c2cc', patch: '#6d8ba6',
+        whisper: '“Every spark of curiosity opens a new door.” / 「每一個好奇的念頭，都在推開新門。」',
+        coreTitle: 'Wit, Connections & Clarity / 機智、連結與清晰',
+        coreDesc: 'Focuses on sharp communication, adaptability, and timely messages. / 強調靈活溝通、適應力與及時訊息。',
         guardians: {
-          egypt:  { name: 'Anubis / 阿努比斯', svg: 'key', note: 'Trusted guide showing the right path at crossroads. / 可靠引路人，在路口指引方向。' },
-          greece: { name: 'Hermes / 荷米斯', svg: 'caduceus', note: 'Swift messenger blessing clear speech and safe travel. / 敏捷神使，祝福表達流暢與旅途平安。' },
-          angel:  { name: 'Raphael / 拉斐爾', svg: 'quill', note: 'Healing messenger keeping your mind light and clear. / 治癒與溝通天使，讓思緒清晰輕盈。' },
-          china:  { name: 'Vairocana / 大日如來', svg: 'key', note: 'Radiant wisdom unlocking empathy and understanding. / 智慧之光，開啟理解與包容。' },
-          india:  { name: 'Vishnu / 毗濕奴', svg: 'caduceus', note: 'Preserver connecting worlds in balance. / 維繫和諧，連結不同世界。' },
-          japan:  { name: 'Dainichi Nyorai / 大日如來', svg: 'quill', note: 'Clear insight brightening learning and dialogue. / 澄明智慧，助力學習與交流。' }
+          egypt:  { name: 'Hathor / 哈索爾', svg: 'feather', note: 'Joyful guidance and social warmth. / 歡愉引領與人際溫度。' },
+          greece: { name: 'Apollo / 阿波羅', svg: 'sun', note: 'Clarity, music, and inspired insight. / 清晰洞察與靈感光芒。' },
+          angel:  { name: 'Raphael & Ambriel / 拉斐爾・安布里爾', svg: 'caduceus', note: 'Healing words and clear discernment. / 療癒之語與敏銳分辨。' },
+          china:  { name: 'Akasagarbha / 虛空藏菩薩', svg: 'quill', note: 'Broad memory and nimble wisdom. / 廣博記憶與靈活智慧。' },
+          india:  { name: 'Saraswati / 辯才天女', svg: 'quill', note: 'Graceful expression and creativity. / 流暢表達與創作靈感。' },
+          japan:  { name: 'Kokuzo / 虛空藏菩薩', svg: 'key', note: 'Opening doors of learning and craft. / 開啟學習與技藝之門。' }
         },
         tokens: [
+          { label: 'Key / 鑰匙', icon: 'key', tint: '#f7f1e6' },
           { label: 'Caduceus / 雙蛇杖', icon: 'caduceus', tint: '#dfe6ec' },
-          { label: 'Quill / 羽毛筆', icon: 'quill', tint: '#f7f4ef' },
-          { label: 'Key / 鑰匙', icon: 'key', tint: '#f7f1e6' }
+          { label: 'Quill / 羽毛筆', icon: 'quill', tint: '#e0ecec' }
         ],
-        tokenMeaning: 'Clear mind & safe travel / 象徵思緒清晰與旅途順暢'
+        tokenMeaning: 'Insight & communication / 象徵洞察與溝通'
       },
       {
         id: 'cancer', name: 'Cancer', zh: '巨蟹座', symbol: '♋︎',
         element: 'Water / Moon · 水象 / 月亮', elementColor: '#88a1a1',
-        fur: '#f5f7f6', border: '#b8c4c2', patch: '#5f9ea0',
-        whisper: '“This camp is always your safe harbor.” / 「這裡永遠是你安心的避風港。」',
-        coreTitle: 'Shelter, Intuition & Home / 庇護、直覺與家園',
-        coreDesc: 'Centers on gentle care, emotional safety, and family warmth. / 圍繞溫柔守護、安全感與家庭溫暖。',
+        fur: '#f5f8f8', border: '#b5c4c4', patch: '#6b9496',
+        whisper: '“Home is wherever your heart feels safe.” / 「心安之處，就是最溫暖的家。」',
+        coreTitle: 'Sanctuary, Intuition & Care / 庇護、直覺與照護',
+        coreDesc: 'Focuses on emotional safety, family warmth, and inner intuition. / 強調情緒安全、家人溫暖與內在直覺。',
         guardians: {
-          egypt:  { name: 'Hathor / 賽特・哈索爾', svg: 'moon', note: 'Warm loving light wrapping your heart and home. / 溫暖柔光，包覆心靈與家園。' },
-          greece: { name: 'Artemis / 阿耳忒彌斯', svg: 'moon', note: 'Silver moon goddess guiding gentle intuition. / 銀月女神，指引敏銳直覺。' },
-          angel:  { name: 'Gabriel / 加百列', svg: 'chalice', note: 'Gentle messenger soothing emotional waves. / 溫柔天使，安撫情緒波瀾。' },
-          china:  { name: 'Vairocana & Taiyin / 大日如來・太陰星君', svg: 'moon', note: 'Full-moon calm protecting family harmony. / 滿月般的柔和庇佑，護佑家與心。' },
-          india:  { name: 'Parvati & Chandra / 帕爾瓦蒂・月神', svg: 'pearl', note: 'Nurturing grace replenishing inner strength. / 慈愛與月華，滋養內在力量。' },
-          japan:  { name: 'Gakko Bosatsu / 月光菩薩', svg: 'chalice', note: 'Cool moonlight easing the tiredness of the day. / 清涼月光，撫平白日疲憊。' }
+          egypt:  { name: 'Khonsu / 孔蘇', svg: 'moon', note: 'Night moon guiding travelers home. / 夜月引路，守護歸途。' },
+          greece: { name: 'Artemis / 阿耳忒彌斯', svg: 'moon', note: 'Wilderness guardian of the vulnerable. / 守護純真與界線的月神。' },
+          angel:  { name: 'Gabriel & Muriel / 加百列・繆里爾', svg: 'chalice', note: 'Tender comfort and dream protection. / 溫柔撫慰與夢境庇護。' },
+          china:  { name: 'Avalokiteshvara / 觀音菩薩', svg: 'lotus', note: 'Compassion answering every call. / 大慈大悲，傾聽心聲。' },
+          india:  { name: 'Chandra / 月神', svg: 'moon', note: 'Cooling tides and emotional balance. / 撫平潮汐，平衡情緒。' },
+          japan:  { name: 'Kannon / 觀音菩薩', svg: 'pearl', note: 'Serene mercy and gentle refuge. / 靜謐慈悲與安心港灣。' }
         },
         tokens: [
-          { label: 'Silver Moon / 銀月', icon: 'moon', tint: '#dfe6ec' },
-          { label: 'Pearl / 珍珠', icon: 'pearl', tint: '#fdfbf7' },
-          { label: 'Chalice / 聖杯淨瓶', icon: 'chalice', tint: '#e0ecec' }
+          { label: 'Moon / 新月', icon: 'moon', tint: '#dfe6ec' },
+          { label: 'Chalice / 聖杯', icon: 'chalice', tint: '#e0ecec' },
+          { label: 'Pearl / 珍珠', icon: 'pearl', tint: '#fdfbf7' }
         ],
-        tokenMeaning: 'Emotional calm & home / 象徵情緒安穩與家庭守護'
+        tokenMeaning: 'Warmth & sanctuary / 象徵溫暖與庇護'
       },
       {
         id: 'leo', name: 'Leo', zh: '獅子座', symbol: '♌︎',
         element: 'Fire / Sun · 火象 / 太陽', elementColor: '#c9a373',
-        fur: '#fffaf2', border: '#cfbfa6', patch: '#d9a441',
-        whisper: '“Lift your chin and let your light shine.” / 「抬起頭，讓自信的光芒發亮。」',
-        coreTitle: 'Radiance, Creation & Leadership / 光明、創造與領導',
-        coreDesc: 'Focuses on warm confidence, creative spark, and bright energy. / 強調自信發光、創造力與溫暖氣場。',
+        fur: '#fffaf0', border: '#cfc2ab', patch: '#d69c4f',
+        whisper: '“Shine without apology; your warmth inspires.” / 「自在發光吧，你的溫度會照亮他人。」',
+        coreTitle: 'Radiance, Honor & Leadership / 光芒、榮耀與領導',
+        coreDesc: 'Focuses on confidence, creative pride, and generous authority. / 強調自信、創造力與慷慨風範。',
         guardians: {
-          egypt:  { name: 'Bastet / 巴斯特', svg: 'lion', note: 'Graceful cat goddess bringing joy and charm. / 優雅貓女神，帶來喜悅與魅力。' },
-          greece: { name: 'Apollo / 阿波羅', svg: 'sun', note: 'God of sun and arts inspiring creativity. / 太陽與藝術之神，激發創造力。' },
-          angel:  { name: 'Michael / 米迦勒', svg: 'sun', note: 'Protector of light clearing gloom and boosting courage. / 光明大天使，驅散陰霾、增添勇氣。' },
-          china:  { name: 'Vairocana & Taiyang / 大日如來・太陽星君', svg: 'gold', note: 'Bright solar warmth filling your aura. / 太陽般的光明能量，帶來正能量。' },
-          india:  { name: 'Surya / 蘇利耶', svg: 'sun', note: 'Golden sun deity energizing vitality. / 金色太陽神，注入活力與光彩。' },
-          japan:  { name: 'Nikko Bosatsu / 日光菩薩', svg: 'sun', note: 'Sunrise blessing illuminating your talents. / 旭日護佑，照亮才華與舞台。' }
+          egypt:  { name: 'Sekhmet / 塞赫美特', svg: 'lion', note: 'Solar lioness turning fear into strength. / 日輪獅神，化恐懼為力量。' },
+          greece: { name: 'Zeus / 宙斯', svg: 'sun', note: 'Sovereign thunder and noble order. / 尊貴秩序與王者氣度。' },
+          angel:  { name: 'Michael & Verchiel / 米迦勒・維基爾', svg: 'sun', note: 'Golden shield of courage and truth. / 勇氣與真理的金色護盾。' },
+          china:  { name: 'Ksitigarbha / 地藏菩薩', svg: 'gold', note: 'Unshakeable vows and bright resolve. / 堅定宏願與熾熱守護。' },
+          india:  { name: 'Surya / 太陽神', svg: 'sun', note: 'Vitality dispelling every shadow. / 生命之光，驅散陰霾。' },
+          japan:  { name: 'Jizo / 地藏菩薩', svg: 'gold', note: 'Steady kindness for children and paths. / 穩重慈愛，護佑行旅。' }
         },
         tokens: [
-          { label: 'Sun Wheel / 太陽輪', icon: 'sun', tint: '#f7f1e6' },
-          { label: 'Gold / 黃金', icon: 'gold', tint: '#e6e0d8' },
-          { label: 'Lion / 獅子圖騰', icon: 'lion', tint: '#ecd5d0' }
+          { label: 'Sun / 太陽', icon: 'sun', tint: '#f7f1e6' },
+          { label: 'Gold / 金塊', icon: 'gold', tint: '#fae6b8' },
+          { label: 'Lion / 獅子', icon: 'lion', tint: '#ecd5d0' }
         ],
-        tokenMeaning: 'Bright aura & positivity / 象徵正能量氣場與明亮自信'
+        tokenMeaning: 'Radiance & nobility / 象徵光芒與尊貴'
       },
       {
         id: 'virgo', name: 'Virgo', zh: '處女座', symbol: '♍︎',
-        element: 'Earth / Mercury · 土象 / 水星', elementColor: '#8d9e8a',
-        fur: '#f6f7f2', border: '#c0c4b7', patch: '#9eb078',
-        whisper: '“Be gentle with yourself.” / 「對自己溫柔一點，平安最重要。」',
-        coreTitle: 'Order, Craft & Healing / 秩序、技藝與療癒',
-        coreDesc: 'Focuses on careful craft, mental clarity, and restorative balance. / 強調細膩技藝、思緒清晰與身心平衡。',
+        element: 'Earth / Mercury · 土象 / 水星', elementColor: '#8f9e8c',
+        fur: '#f6f7f4', border: '#bcc4b8', patch: '#7b8f7a',
+        whisper: '“Small rituals polish a quiet masterpiece.” / 「細微的日常儀式，正在雕琢傑作。」',
+        coreTitle: 'Craft, Purity & Discernment / 匠心、純淨與辨析',
+        coreDesc: 'Focuses on precision, wellness, and thoughtful service. / 強調精準、健康調養與細膩服務。',
         guardians: {
-          egypt:  { name: 'Geb & Mut / 蓋布・姆特', svg: 'wheat', note: 'Earthly order turning details into calm harvest. / 大地秩序，把細節化為安心收穫。' },
-          greece: { name: 'Athena & Demeter / 雅典娜・狄蜜特', svg: 'wheat', note: 'Goddess of wisdom guarding precision and craft. / 智慧女神，守護細心與專業技藝。' },
-          angel:  { name: 'Raphael & Hamaliel / 拉斐爾・哈馬利爾', svg: 'herb', note: 'Healing angels refreshing mind and body. / 療癒天使，淨化疲勞、守護健康。' },
-          china:  { name: 'Acala / 不動明王', svg: 'sword', note: 'Clear wisdom cutting through worry calmly. / 清淨智慧，斬除雜念、帶來定力。' },
-          india:  { name: 'Saraswati / 辯才天女', svg: 'herb', note: 'Goddess of knowledge elevating art and skill. / 智慧與技藝女神，提升學識與專長。' },
-          japan:  { name: 'Fudo Myoo / 不動明王', svg: 'sword', note: 'Steadfast guardian supporting careful steps. / 堅定守護，協助踏實完成細節。' }
+          egypt:  { name: 'Nephthys / 奈芙蒂斯', svg: 'herb', note: 'Quiet restoration behind the scenes. / 幕後修補與安穩療癒。' },
+          greece: { name: 'Demeter / 狄蜜特', svg: 'wheat', note: 'Patient cultivation and true sustenance. / 細心耕耘與真實滋養。' },
+          angel:  { name: 'Raphael & Hamaliel / 拉斐爾・哈馬利爾', svg: 'herb', note: 'Healing clarity for body and mind. / 身心清朗的療癒之光。' },
+          china:  { name: 'Manjushri / 文殊菩薩', svg: 'quill', note: 'Sharp wisdom cutting through clutter. / 銳利智慧，理清繁雜。' },
+          india:  { name: 'Vishnu / 毗濕奴', svg: 'wheat', note: 'Preserving order and balance. / 維持秩序與平衡。' },
+          japan:  { name: 'Monju / 文殊菩薩', svg: 'herb', note: 'Focused craft and calm devotion. / 專注匠心與沉靜守護。' }
         },
         tokens: [
           { label: 'Wheat / 麥穗', icon: 'wheat', tint: '#f7f1e6' },
-          { label: 'Wisdom Sword / 智劍', icon: 'sword', tint: '#dfe6ec' },
-          { label: 'Herbs / 藥草橄欖枝', icon: 'herb', tint: '#dfe5da' }
+          { label: 'Herb / 草藥', icon: 'herb', tint: '#dfe5da' },
+          { label: 'Scale / 天平', icon: 'scale', tint: '#dfe6ec' }
         ],
-        tokenMeaning: 'Clear thoughts & wellness / 象徵思緒清明與身心健康'
+        tokenMeaning: 'Order & healing / 象徵秩序與療癒'
       },
       {
         id: 'libra', name: 'Libra', zh: '天秤座', symbol: '♎︎',
         element: 'Air / Venus · 風象 / 金星', elementColor: '#a89ab5',
-        fur: '#f7f3f7', border: '#c4bcc9', patch: '#b48ead',
-        whisper: '“May your heart stay balanced.” / 「願你的人際與內心保持平衡溫柔。」',
-        coreTitle: 'Balance, Harmony & Art / 平衡、和諧與藝術',
-        coreDesc: 'Focuses on fairness, inner calm, and graceful relationships. / 強調公平、內心平靜與和諧關係。',
+        fur: '#faf8fc', border: '#c7bfd1', patch: '#967ea8',
+        whisper: '“Grace finds balance even in motion.” / 「在流動之中，優雅自會找到平衡。」',
+        coreTitle: 'Balance, Grace & Partnership / 平衡、優雅與夥伴',
+        coreDesc: 'Focuses on fairness, aesthetic poise, and mutual trust. / 強調公正、審美氣質與互信合作。',
         guardians: {
-          egypt:  { name: 'Ma\'at / 瑪特', svg: 'scale', note: 'Goddess of truth weighing harmony gently. / 真理與正義女神，衡量公平與和諧。' },
-          greece: { name: 'Aphrodite & Hephaestus / 阿芙蘿黛蒂・赫淮斯托斯', svg: 'mirror', note: 'Grace and craft uniting in elegant balance. / 美感與工藝結合，帶來優雅平衡。' },
-          angel:  { name: 'Jophiel / 約菲爾', svg: 'feather', note: 'Archangel of beauty inspiring kindness and joy. / 美麗天使，帶來好人緣與愉悅心境。' },
-          china:  { name: 'Amitabha / 阿彌陀佛', svg: 'mirror', note: 'Peaceful grace supporting fair boundaries. / 清淨庇佑，維持溫柔而公正的界線。' },
-          india:  { name: 'Lakshmi & Indra / 拉克什米・因陀羅', svg: 'scale', note: 'Harmony and goodwill blessing connections. / 和諧與福氣，守護平靜與好緣分。' },
-          japan:  { name: 'Amida Nyorai / 阿彌陀如來', svg: 'feather', note: 'Clear compassion reflecting mutual respect. / 澄明慈悲，照見善意與互相尊重。' }
+          egypt:  { name: 'Ma’at / 瑪特', svg: 'scale', note: 'Truth and cosmic equilibrium. / 真理與宇宙平衡。' },
+          greece: { name: 'Themis / 忒彌斯', svg: 'scale', note: 'Clear justice and steady counsel. / 明晰正義與穩健指引。' },
+          angel:  { name: 'Anael & Zaphkiel / 亞納爾・薩基爾', svg: 'feather', note: 'Harmony in relationships and choices. / 人際與抉擇中的和諧。' },
+          china:  { name: 'Samantabhadra / 普賢菩薩', svg: 'lotus', note: 'Gentle conduct uniting all sides. / 圓融行止，連結各方。' },
+          india:  { name: 'Saraswati / 辯才天女', svg: 'mirror', note: 'Refined accord and diplomacy. / 優雅協調與美好默契。' },
+          japan:  { name: 'Fugen / 普賢菩薩', svg: 'feather', note: 'Peaceful poise and quiet grace. / 平和氣度與溫雅庇佑。' }
         },
         tokens: [
-          { label: 'Scale / 天秤', icon: 'scale', tint: '#dfd8e6' },
-          { label: 'Mirror / 明鏡', icon: 'mirror', tint: '#dfe6ec' },
+          { label: 'Scale / 天平', icon: 'scale', tint: '#dfd8e6' },
+          { label: 'Mirror / 鏡子', icon: 'mirror', tint: '#dfe6ec' },
           { label: 'Feather / 羽毛', icon: 'feather', tint: '#f7f4ef' }
         ],
-        tokenMeaning: 'Harmony & fairness / 象徵平衡和諧與好人緣'
+        tokenMeaning: 'Balance & grace / 象徵平衡與優雅'
       },
       {
         id: 'scorpio', name: 'Scorpio', zh: '天蠍座', symbol: '♏︎',
-        element: 'Water / Pluto · 水象 / 冥王星', elementColor: '#8d7a8a',
-        fur: '#f5f2f5', border: '#bfb6bf', patch: '#7a5c75',
-        whisper: '“Your quiet strength shines deepest at night.” / 「你安靜的韌性，在夜裡最為閃耀。」',
-        coreTitle: 'Transformation & Insight / 蛻變與洞察',
-        coreDesc: 'Centers on deep resilience, inner truth, and protective intuition. / 強調深層韌性、洞察力與自我蛻變。',
+        element: 'Water / Pluto · 水象 / 冥王星', elementColor: '#7a6d62',
+        fur: '#f4f2f4', border: '#b8b0ba', patch: '#6e5c73',
+        whisper: '“From deep roots rise the rarest blooms.” / 「深埋的根系，會開出最稀有的花。」',
+        coreTitle: 'Alchemy, Depth & Rebirth / 蛻變、深度與重生',
+        coreDesc: 'Focuses on resilience, penetrating insight, and renewal. / 強調韌性、深刻洞察與煥然新生。',
         guardians: {
-          egypt:  { name: 'Anubis & Isis / 阿努比斯・伊西斯', svg: 'key', note: 'Guardians guiding safe renewal and insight. / 守護靈魂蛻變，帶來清晰直覺。' },
-          greece: { name: 'Hades & Persephone / 黑帝斯・泊瑟芬', svg: 'gem', note: 'Depth and rebirth turning trials into strength. / 走過深處，迎來更堅韌的重生。' },
-          angel:  { name: 'Azrael / 阿茲拉爾', svg: 'feather', note: 'Gentle transition angel bringing calm closure. / 溫柔陪伴轉換，撫平內心起伏。' },
-          china:  { name: 'Avalokiteshvara / 觀音菩薩', svg: 'chalice', note: 'Deep compassion soothing unspoken worries. / 慈悲聆聽，化解深層不安。' },
-          india:  { name: 'Shiva / 濕婆', svg: 'flame', note: 'Transforming energy clearing old burdens. / 淨化舊有煩惱，迎來新生力量。' },
-          japan:  { name: 'Kannon Bosatsu / 觀音菩薩', svg: 'lotus', note: 'Quiet protection keeping your heart steady. / 沉靜庇佑，守護內心平靜與力量。' }
+          egypt:  { name: 'Anubis / 阿努比斯', svg: 'key', note: 'Guide through thresholds and shadows. / 穿越門檻與暗影的引路人。' },
+          greece: { name: 'Hades / 黑帝斯', svg: 'gem', note: 'Guardian of hidden treasures below. / 守護深處珍寶與底氣。' },
+          angel:  { name: 'Azrael & Jeremiel / 亞茲拉爾・耶利米爾', svg: 'flame', note: 'Releasing what no longer serves. / 釋放舊執，迎向重生。' },
+          china:  { name: 'Ksitigarbha / 地藏菩薩', svg: 'chalice', note: 'Deep vows illuminating dark corners. / 深沉願力照亮幽微。' },
+          india:  { name: 'Shiva / 濕婆', svg: 'flame', note: 'Transformative stillness and renewal. / 轉化與重生的靜定之力。' },
+          japan:  { name: 'Jizo / 地藏菩薩', svg: 'key', note: 'Quiet endurance through trials. / 歷經試煉仍穩如磐石。' }
         },
         tokens: [
-          { label: 'Chalice / 淨瓶', icon: 'chalice', tint: '#dfd8e6' },
-          { label: 'Obsidian / 黑曜石', icon: 'gem', tint: '#e6e0d8' },
-          { label: 'Flame / 蛻變之火', icon: 'flame', tint: '#ecd5d0' }
+          { label: 'Key / 鑰匙', icon: 'key', tint: '#dfd8e6' },
+          { label: 'Chalice / 聖杯', icon: 'chalice', tint: '#dfe6ec' },
+          { label: 'Flame / 火焰', icon: 'flame', tint: '#ecd5d0' }
         ],
-        tokenMeaning: 'Protection & renewal / 象徵守護直覺與蛻變重生'
+        tokenMeaning: 'Depth & rebirth / 象徵深度與重生'
       },
       {
         id: 'sagittarius', name: 'Sagittarius', zh: '射手座', symbol: '♐︎',
-        element: 'Fire / Jupiter · 火象 / 木星', elementColor: '#b58d7a',
-        fur: '#fffaf5', border: '#cfbfb2', patch: '#c97c5d',
-        whisper: '“Aim for the brightest star and enjoy the ride.” / 「朝著最亮的星星出發，享受這趟旅程。」',
-        coreTitle: 'Freedom, Vision & Joy / 自由、遠見與樂觀',
-        coreDesc: 'Focuses on curiosity, expansion, and joyful discovery. / 強調好奇探索、開闊視野與樂觀行動。',
+        element: 'Fire / Jupiter · 火象 / 木星', elementColor: '#b58d84',
+        fur: '#fffaf5', border: '#cfc0b5', patch: '#b87d6b',
+        whisper: '“Aim for the horizon; the wind is with you.” / 「瞄準地平線吧，風正與你同行。」',
+        coreTitle: 'Horizon, Truth & Expansion / 遠方、真理與擴展',
+        coreDesc: 'Focuses on adventure, optimism, and higher perspective. / 強調冒險、樂觀與宏觀視野。',
         guardians: {
-          egypt:  { name: 'Horus / 荷魯斯', svg: 'sun', note: 'High-flying falcon broadening your horizon. / 翱翔天際的鷹眼，帶來寬廣視野。' },
-          greece: { name: 'Zeus / 宙斯', svg: 'star', note: 'Sky king blessing luck and grand journeys. / 祝福幸運與壯闊旅程。' },
-          angel:  { name: 'Zadkiel / 薩德基爾', svg: 'feather', note: 'Angel of freedom uplifting hope and learning. / 自由與希望天使，啟發探索精神。' },
-          china:  { name: 'Manjushri / 文殊菩薩', svg: 'quill', note: 'Wisdom lighting up distant paths. / 智慧指引，照亮遠方的道路。' },
-          india:  { name: 'Brihaspati / 木星神', svg: 'gold', note: 'Teacher of fortune blessing growth. / 幸運導師，帶來成長與遠見。' },
-          japan:  { name: 'Monju Bosatsu / 文殊菩薩', svg: 'star', note: 'Bright insight guiding bold dreams. / 明亮智慧，守護每一場勇敢的冒險。' }
+          egypt:  { name: 'Horus / 荷魯斯', svg: 'sun', note: 'Skyward vision spotting distant opportunities. / 翱翔天際，看見遠方契機。' },
+          greece: { name: 'Zeus & Athena / 宙斯・雅典娜', svg: 'spear', note: 'Bold quest guided by wisdom. / 智慧引領的壯闊征途。' },
+          angel:  { name: 'Sachiel & Zadkiel / 薩基爾・薩德基爾', svg: 'star', note: 'Expanding luck and generous horizons. / 拓展好運與寬廣視野。' },
+          china:  { name: 'Amitabha / 阿彌陀佛', svg: 'lotus', note: 'Boundless light and peaceful direction. / 無量光明與安穩方向。' },
+          india:  { name: 'Brihaspati / 木星師', svg: 'star', note: 'Counsel, faith, and higher learning. / 指引、信念與高遠智慧。' },
+          japan:  { name: 'Amida / 阿彌陀如來', svg: 'sun', note: 'Warm beacon across distant seas. / 跨越遠洋的溫暖燈塔。' }
         },
         tokens: [
-          { label: 'Star / 北極星', icon: 'star', tint: '#f7f1e6' },
-          { label: 'Quill / 旅程羽筆', icon: 'quill', tint: '#dfe6ec' },
-          { label: 'Feather / 自由之羽', icon: 'feather', tint: '#ecd5d0' }
+          { label: 'Spear / 長矛', icon: 'spear', tint: '#f7f1e6' },
+          { label: 'Star / 星辰', icon: 'star', tint: '#fae6b8' },
+          { label: 'Sun / 太陽', icon: 'sun', tint: '#ecd5d0' }
         ],
-        tokenMeaning: 'Safe journeys & luck / 象徵旅途平安與開闊好運'
+        tokenMeaning: 'Vision & luck / 象徵視野與好運'
       },
       {
-        id: 'capricorn', name: 'Capricorn', zh: '摩羯座', symbol: '♑︎',
-        element: 'Earth / Saturn · 土象 / 土星', elementColor: '#848f82',
-        fur: '#f5f4f0', border: '#b8b5ab', patch: '#5c6b5a',
-        whisper: '“One steady step reaches any summit.” / 「一步一腳印，總會抵達屬於你的山頂。」',
-        coreTitle: 'Endurance & Mastery / 毅力與成就',
-        coreDesc: 'Highlights discipline, patient building, and lasting trust. / 強調耐心築夢、穩健累積與可靠力量。',
+        id: 'capricorn', name: 'Capricorn', zh: '魔羯座', symbol: '♑︎',
+        element: 'Earth / Saturn · 土象 / 土星', elementColor: '#7a6d62',
+        fur: '#f5f4f2', border: '#b8b2a8', patch: '#756c63',
+        whisper: '“Every summit began with one quiet step.” / 「每一座高峰，都始於安靜的一步。」',
+        coreTitle: 'Mastery, Legacy & Grit / 淬鍊、傳承與韌性',
+        coreDesc: 'Focuses on long-term structure, integrity, and earned respect. / 強調長遠規劃、誠信與實力贏得的敬重。',
         guardians: {
-          egypt:  { name: 'Ptah / 卜塔', svg: 'gem', note: 'Master builder shaping visions into reality. / 工藝與創造之神，將藍圖化為現實。' },
-          greece: { name: 'Chronos / 克洛諾斯', svg: 'key', note: 'Keeper of time rewarding patient effort. / 時間守護者，酬謝每一份堅持。' },
-          angel:  { name: 'Cassiel / 卡西爾', svg: 'gold', note: 'Calm angel steadying long-term goals. / 沉穩天使，支持你完成長遠目標。' },
-          china:  { name: 'Ksitigarbha / 地藏菩薩', svg: 'lotus', note: 'Steadfast vow protecting quiet determination. / 堅定願力，守護你的踏實努力。' },
-          india:  { name: 'Shani / 土星神', svg: 'scale', note: 'Fair guardian bringing earned mastery. / 公正守護，讓堅持迎來厚實收穫。' },
-          japan:  { name: 'Jizo Bosatsu / 地藏菩薩', svg: 'lotus', note: 'Gentle guardian watching over every step. / 溫柔護佑你走過的每一步。' }
+          egypt:  { name: 'Ptah / 卜塔', svg: 'gold', note: 'Master builder of enduring forms. / 塑造恆久結構的工匠之神。' },
+          greece: { name: 'Cronus & Athena / 克洛諾斯・雅典娜', svg: 'scale', note: 'Time-tested strategy and discipline. / 經得起時間考驗的紀律。' },
+          angel:  { name: 'Cassiel & Haniel / 卡西爾・哈尼爾', svg: 'moon', note: 'Solitude turned into inner mastery. / 將獨處淬鍊為內在底氣。' },
+          china:  { name: 'Avalokiteshvara / 觀音菩薩', svg: 'cornucopia', note: 'Steady grace supporting heavy duties. / 穩健慈悲，承擔重責。' },
+          india:  { name: 'Shani / 土星神', svg: 'scale', note: 'Karma balanced by honest effort. / 以誠實努力換來公正回報。' },
+          japan:  { name: 'Kannon / 觀音菩薩', svg: 'gem', note: 'Enduring calm on steep climbs. / 攀登路上的沉靜守護。' }
         },
         tokens: [
-          { label: 'Emerald / 穩固寶石', icon: 'gem', tint: '#dfe5da' },
-          { label: 'Key / 成就之鑰', icon: 'key', tint: '#f7f1e6' },
-          { label: 'Gold / 恆久金幣', icon: 'gold', tint: '#e6e0d8' }
+          { label: 'Gold / 金塊', icon: 'gold', tint: '#f7f1e6' },
+          { label: 'Scale / 天平', icon: 'scale', tint: '#dfe6ec' },
+          { label: 'Gem / 寶石', icon: 'gem', tint: '#dfe5da' }
         ],
-        tokenMeaning: 'Persistence & success / 象徵毅力穩固與長遠成就'
+        tokenMeaning: 'Mastery & legacy / 象徵淬鍊與傳承'
       },
       {
         id: 'aquarius', name: 'Aquarius', zh: '水瓶座', symbol: '♒︎',
-        element: 'Air / Uranus · 風象 / 天王星', elementColor: '#7f9cb0',
-        fur: '#f2f6f9', border: '#b3c2cc', patch: '#4f86a6',
-        whisper: '“Your uniqueness is the magic in the sky.” / 「你的獨一無二，正是這片夜空的魔法。」',
-        coreTitle: 'Innovation & Friendship / 靈感與友誼',
-        coreDesc: 'Focuses on original ideas, kindness to all, and bright vision. / 強調獨立思考、友善連結與未來靈感。',
+        element: 'Air / Uranus · 風象 / 天王星', elementColor: '#6d8ba6',
+        fur: '#f4f8fb', border: '#b3c4d4', patch: '#5f86a8',
+        whisper: '“Original minds redraw the map gently.” / 「獨特的靈魂，會溫柔地改寫地圖。」',
+        coreTitle: 'Innovation, Freedom & Vision / 革新、自由與遠見',
+        coreDesc: 'Focuses on breakthroughs, friendship, and future ideals. / 強調突破、友誼與未來理想。',
         guardians: {
-          egypt:  { name: 'Thoth / 托特', svg: 'quill', note: 'God of wisdom inspiring inventive thoughts. / 智慧之神，啟發源源不絕的創意。' },
-          greece: { name: 'Uranus & Athena / 烏拉諾斯・雅典娜', svg: 'star', note: 'Sky insight meeting clever invention. / 星空靈感與智慧結合。' },
-          angel:  { name: 'Uriel / 烏列爾', svg: 'sun', note: 'Angel of illumination sparking sudden clarity. / 光明啟發天使，帶來清晰靈感。' },
-          china:  { name: 'Maitreya / 彌勒菩薩', svg: 'chalice', note: 'Open heart welcoming future joy. / 開闊笑口，迎接充滿希望的未來。' },
-          india:  { name: 'Varuna / 伐樓拿', svg: 'moon', note: 'Cosmic guardian balancing freedom and care. / 宇宙守護者，平衡自由與關懷。' },
-          japan:  { name: 'Miroku Bosatsu / 彌勒菩薩', svg: 'star', note: 'Gentle hope illuminating tomorrow. / 溫柔希望，照亮未來的每一天。' }
+          egypt:  { name: 'Nut / 努特', svg: 'star', note: 'Starry sky arching over every dreamer. / 覆蓋追夢者的浩瀚星穹。' },
+          greece: { name: 'Prometheus & Uranus / 普羅米修斯・烏拉諾斯', svg: 'flame', note: 'Bringing fresh sparks of invention. / 帶來嶄新靈感與火種。' },
+          angel:  { name: 'Uriel & Gabriel / 烏列爾・加百列', svg: 'star', note: 'Sudden flashes of awakening. / 喚醒靈感的星光啟示。' },
+          china:  { name: 'Mahasthamaprapta / 勢至菩薩', svg: 'feather', note: 'Clear light reaching across crowds. / 清明之光照見群體。' },
+          india:  { name: 'Vayu / 風神', svg: 'feather', note: 'Unbound currents of change. / 自由流動的變革之風。' },
+          japan:  { name: 'Seishi / 勢至菩薩', svg: 'star', note: 'Bright insight for tomorrow. / 照亮明日的清醒智慧。' }
         },
         tokens: [
-          { label: 'Star / 靈感之星', icon: 'star', tint: '#dfe6ec' },
-          { label: 'Chalice / 水瓶淨瓶', icon: 'chalice', tint: '#e0ecec' },
-          { label: 'Quill / 創意羽筆', icon: 'quill', tint: '#f7f4ef' }
+          { label: 'Star / 星辰', icon: 'star', tint: '#dfe6ec' },
+          { label: 'Feather / 羽毛', icon: 'feather', tint: '#e0ecec' },
+          { label: 'Flame / 火焰', icon: 'flame', tint: '#dfd8e6' }
         ],
-        tokenMeaning: 'Inspiration & harmony / 象徵靈感湧現與友善連結'
+        tokenMeaning: 'Vision & freedom / 象徵遠見與自由'
       },
       {
         id: 'pisces', name: 'Pisces', zh: '雙魚座', symbol: '♓︎',
-        element: 'Water / Neptune · 水象 / 海王星', elementColor: '#9894b5',
-        fur: '#f5f4fa', border: '#c2bfd1', patch: '#8a82b5',
-        whisper: '“Rest softly under the pink moon.” / 「在粉紅月光下，安心地做個好夢。」',
-        coreTitle: 'Dreams, Empathy & Peace / 夢想、同理與寧靜',
-        coreDesc: 'Centers on gentle imagination, healing empathy, and serene flow. / 強調溫柔想像力、療癒同理心與內心寧靜。',
+        element: 'Water / Neptune · 水象 / 海王星', elementColor: '#88a1a1',
+        fur: '#f5f9fa', border: '#b6c7cc', patch: '#6d99a3',
+        whisper: '“Softness is a tide that shapes stone.” / 「柔軟是一種能雕琢石頭的潮汐。」',
+        coreTitle: 'Empathy, Dreams & Grace / 共情、夢境與恩典',
+        coreDesc: 'Focuses on imagination, spiritual healing, and quiet flow. / 強調想像力、心靈療癒與順流而行。',
         guardians: {
-          egypt:  { name: 'Hathor / 哈索爾', svg: 'moon', note: 'Music and warmth cradling dreamy hearts. / 音樂與柔光，輕擁愛作夢的心。' },
-          greece: { name: 'Poseidon / 波賽頓', svg: 'pearl', note: 'Calm ocean tides guiding intuition smoothly. / 平靜海潮，溫柔指引直覺。' },
-          angel:  { name: 'Sandalphon / 桑德爾芬', svg: 'feather', note: 'Angel of gentle prayers turning dreams into calm. / 溫柔傾聽心願，化作安心的力量。' },
-          china:  { name: 'Avalokiteshvara / 觀音菩薩', svg: 'lotus', note: 'Soft compassion blessing peaceful sleep. / 溫柔慈悲，守護好夢與平靜。' },
-          india:  { name: 'Matsya / 摩蹉', svg: 'pearl', note: 'Guiding fish navigating life’s gentle waves. / 溫柔引航，穿越生活中的浪花。' },
-          japan:  { name: 'Kannon Bosatsu / 觀音菩薩', svg: 'moon', note: 'Serene moonlight wrapping you in kindness. / 澄澈月光，以溫柔包覆你的心靈。' }
+          egypt:  { name: 'Osiris / 歐西里斯', svg: 'chalice', note: 'Renewal across tides and seasons. / 跨越潮汐與四季的更新。' },
+          greece: { name: 'Poseidon / 波賽頓', svg: 'pearl', note: 'Deep currents and oceanic strength. / 深海韻律與浩瀚底蘊。' },
+          angel:  { name: 'Sandalphon & Zadkiel / 聖德芬・薩德基爾', svg: 'moon', note: 'Carrying prayers into gentle light. / 將祈願化為溫柔光芒。' },
+          china:  { name: 'Avalokiteshvara / 觀音菩薩', svg: 'lotus', note: 'Boundless mercy and soothing calm. / 無邊慈悲與撫慰之力。' },
+          india:  { name: 'Varuna / 伐樓拿', svg: 'chalice', note: 'Sacred waters of purity. / 純淨神聖的滋養之水。' },
+          japan:  { name: 'Kannon / 觀音菩薩', svg: 'pearl', note: 'Tender tide washing away fatigue. / 溫柔潮汐洗去疲憊。' }
         },
         tokens: [
-          { label: 'Pearl / 夢境珍珠', icon: 'pearl', tint: '#dfd8e6' },
-          { label: 'Moon / 粉月', icon: 'moon', tint: '#f7cdd8' },
-          { label: 'Lotus / 靜心蓮花', icon: 'lotus', tint: '#e0ecec' }
+          { label: 'Pearl / 珍珠', icon: 'pearl', tint: '#e0ecec' },
+          { label: 'Moon / 新月', icon: 'moon', tint: '#dfe6ec' },
+          { label: 'Chalice / 聖杯', icon: 'chalice', tint: '#dfd8e6' }
         ],
-        tokenMeaning: 'Serenity & sweet dreams / 象徵內心寧靜與好夢相隨'
+        tokenMeaning: 'Grace & intuition / 象徵恩典與直覺'
       }
     ];
 
     /* =====================================================================
-     * 4. Build Twinkling Stars in the Night Sky
-     * ===================================================================== */
-    function initStars() {
+       4. Starfield Generator
+    ===================================================================== */
+    (function createStars() {
       const sky = document.getElementById('sky-layer');
-      if (!sky) return;
-      const count = 42;
+      const count = 46;
       for (let i = 0; i < count; i++) {
-        const star = document.createElement('span');
-        star.className = 'star absolute rounded-full bg-[#fdfbf7] pointer-events-none';
-        const size = (Math.random() * 2.4 + 1.2).toFixed(1);
+        const star = document.createElement('div');
+        const size = (Math.random() * 2.6 + 1.4).toFixed(1);
+        star.className = 'star rounded-full bg-[#fdfbf7]';
+        star.style.position = 'absolute';
         star.style.width = `${size}px`;
         star.style.height = `${size}px`;
-        star.style.left = `${(Math.random() * 100).toFixed(2)}%`;
-        star.style.top = `${(Math.random() * 72).toFixed(2)}%`;
-        star.style.setProperty('--dur', `${(2.2 + Math.random() * 3.2).toFixed(2)}s`);
-        star.style.setProperty('--delay', `${(-Math.random() * 4).toFixed(2)}s`);
+        star.style.left = `${(Math.random() * 96 + 2).toFixed(1)}%`;
+        star.style.top = `${(Math.random() * 68 + 2).toFixed(1)}%`;
+        star.style.setProperty('--dur', `${(Math.random() * 3.5 + 2.2).toFixed(1)}s`);
+        star.style.setProperty('--delay', `${(Math.random() * 4).toFixed(1)}s`);
+        star.style.boxShadow = '0 0 6px rgba(253, 251, 247, 0.75)';
         sky.appendChild(star);
       }
-    }
+    })();
 
     /* =====================================================================
-     * 5. Build .cb-susu Minimalist Cat Head + Black & White Collar Tag
-     * ===================================================================== */
-    function buildCatMarkup(z) {
-      return `
-        <div class="cb-susu" style="--cat-fur:${z.fur};--cat-border:${z.border};--cat-patch:${z.patch};">
-          <span class="s-ear-border s-ebl"></span>
-          <span class="s-ear-border s-ebr"></span>
-          <span class="s-ear s-el"></span>
-          <span class="s-ear s-er"></span>
-          <div class="s-head">
-            <span class="s-patch"></span>
-            <span class="s-eye s-l"></span>
-            <span class="s-eye s-r"></span>
-            <span class="s-nose"></span>
-            <span class="s-blush s-bl"></span>
-            <span class="s-blush s-br"></span>
-          </div>
-        </div>
-        <div class="s-collar-wrap">
-          <span class="s-collar-band"></span>
-          <span class="s-tag">${z.symbol}</span>
-        </div>
-      `;
-    }
-
-    /* =====================================================================
-     * 6. Arrange 12 Zodiac Cats Around the Campfire Circle
-     * ===================================================================== */
-    function renderPlayground() {
-      const ring = document.getElementById('cats-ring');
-      ring.innerHTML = '';
-
-      ZODIAC_DATA.forEach((z, idx) => {
-        // Place evenly in a circle starting at 12 o'clock (-90deg)
-        const angleDeg = idx * 30 - 90;
-        const angleRad = (angleDeg * Math.PI) / 180;
-        const radius = 40; // % of stage
-        const x = 50 + radius * Math.cos(angleRad);
-        const y = 50 + radius * Math.sin(angleRad);
-
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'cat-node absolute flex flex-col items-center focus:outline-none cursor-pointer group';
-        btn.style.left = `${x.toFixed(2)}%`;
-        btn.style.top = `${y.toFixed(2)}%`;
-        btn.style.setProperty('--bob-dur', `${(3.2 + (idx % 4) * 0.35).toFixed(2)}s`);
-        btn.style.setProperty('--bob-delay', `${(-idx * 0.4).toFixed(2)}s`);
-        btn.setAttribute('aria-label', `${z.name} ${z.zh}`);
-        btn.innerHTML = `
-          ${buildCatMarkup(z)}
-          <span class="mt-0.5 px-1.5 py-0.5 rounded-full bg-[#fdfbf7]/85 text-[#4a433d] text-[9px] sm:text-[10px] font-bold shadow-sm border border-[#dfd7cc] whitespace-nowrap opacity-90 group-hover:opacity-100">
-            ${z.zh}
-          </span>
-        `;
-        btn.addEventListener('click', () => openSummonModal(z.id));
-        ring.appendChild(btn);
-      });
-    }
-
-    /* =====================================================================
-     * 6b. Random Night-Sky Fireworks Canvas
-     * ===================================================================== */
-    function initFireworks() {
+       5. Random Fireworks Canvas Animation
+    ===================================================================== */
+    (function initFireworks() {
       const canvas = document.getElementById('fireworks-canvas');
       if (!canvas) return;
       const ctx = canvas.getContext('2d');
-      let width = 0;
-      let height = 0;
+      let width = 0, height = 0;
+      const rockets = [];
       const particles = [];
-      const colors = ['#f7cdd8', '#f3d49b', '#cfe0c8', '#dfe6ec', '#e8a58c', '#dfd8e6', '#ffffff'];
+      const palette = ['#f7cdd8', '#f3d49b', '#e8a58c', '#dfe6ec', '#cfe0c8', '#dfd8e6', '#fdfbf7'];
 
       function resize() {
-        width = canvas.width = window.innerWidth;
-        height = canvas.height = window.innerHeight;
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        width = canvas.clientWidth || window.innerWidth;
+        height = canvas.clientHeight || window.innerHeight;
+        canvas.width = Math.floor(width * dpr);
+        canvas.height = Math.floor(height * dpr);
+        ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       }
       resize();
       window.addEventListener('resize', resize);
 
-      function spawnBurst(x, y) {
-        const color = colors[Math.floor(Math.random() * colors.length)];
-        const count = 22 + Math.floor(Math.random() * 14);
+      function spawnRocket(customX, customTargetY) {
+        const x = customX ?? (width * (0.12 + Math.random() * 0.76));
+        const targetY = customTargetY ?? (height * (0.12 + Math.random() * 0.34));
+        rockets.push({
+          x,
+          y: height + 10,
+          targetY,
+          vx: (Math.random() - 0.5) * 1.1,
+          vy: -(5.2 + Math.random() * 2.6),
+          color: palette[Math.floor(Math.random() * palette.length)],
+          trail: []
+        });
+      }
+
+      function burst(x, y, color) {
+        const count = 26 + Math.floor(Math.random() * 18);
         for (let i = 0; i < count; i++) {
           const angle = (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.25;
-          const speed = 1.2 + Math.random() * 2.4;
+          const speed = 1.4 + Math.random() * 3.4;
           particles.push({
             x, y,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
             alpha: 1,
-            decay: 0.012 + Math.random() * 0.014,
-            radius: 1.6 + Math.random() * 1.8,
-            color
+            decay: 0.014 + Math.random() * 0.014,
+            radius: 1.6 + Math.random() * 2.1,
+            color: Math.random() < 0.25 ? '#fdfbf7' : color
           });
         }
       }
 
-      // Auto-launch random fireworks in the upper sky
-      function scheduleNext() {
-        const delay = 1400 + Math.random() * 2200;
-        setTimeout(() => {
-          const x = width * (0.12 + Math.random() * 0.76);
-          const y = height * (0.10 + Math.random() * 0.32);
-          spawnBurst(x, y);
-          scheduleNext();
-        }, delay);
-      }
-      // Initial welcome burst
-      setTimeout(() => spawnBurst(width * 0.28, height * 0.20), 600);
-      scheduleNext();
+      window.triggerCampFirework = function () {
+        const rect = document.getElementById('campfire-btn')?.getBoundingClientRect();
+        const cx = rect ? rect.left + rect.width / 2 : width * 0.5;
+        const cy = rect ? rect.top + rect.height * 0.35 : height * 0.45;
+        spawnRocket(cx + (Math.random() - 0.5) * 90, Math.max(70, cy - (140 + Math.random() * 110)));
+      };
 
-      function animate() {
+      let nextLaunch = 600;
+      let lastTime = performance.now();
+
+      function loop(now) {
+        const dt = Math.min(40, now - lastTime);
+        lastTime = now;
+
         ctx.clearRect(0, 0, width, height);
+
+        nextLaunch -= dt;
+        if (nextLaunch <= 0) {
+          spawnRocket();
+          if (Math.random() < 0.32) {
+            setTimeout(() => spawnRocket(), 260 + Math.random() * 320);
+          }
+          nextLaunch = 1500 + Math.random() * 2200;
+        }
+
+        for (let i = rockets.length - 1; i >= 0; i--) {
+          const r = rockets[i];
+          r.trail.push({ x: r.x, y: r.y });
+          if (r.trail.length > 6) r.trail.shift();
+          r.x += r.vx;
+          r.y += r.vy;
+          r.vy += 0.055;
+
+          ctx.beginPath();
+          for (let t = 0; t < r.trail.length; t++) {
+            const pt = r.trail[t];
+            if (t === 0) ctx.moveTo(pt.x, pt.y);
+            else ctx.lineTo(pt.x, pt.y);
+          }
+          ctx.strokeStyle = r.color;
+          ctx.lineWidth = 2;
+          ctx.globalAlpha = 0.65;
+          ctx.stroke();
+
+          ctx.beginPath();
+          ctx.arc(r.x, r.y, 2.4, 0, Math.PI * 2);
+          ctx.fillStyle = '#fdfbf7';
+          ctx.globalAlpha = 0.95;
+          ctx.fill();
+
+          if (r.y <= r.targetY || r.vy >= 0) {
+            burst(r.x, r.y, r.color);
+            rockets.splice(i, 1);
+          }
+        }
+
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx;
           p.y += p.vy;
-          p.vy += 0.025; // gentle gravity
+          p.vx *= 0.982;
+          p.vy = p.vy * 0.982 + 0.045;
           p.alpha -= p.decay;
+
           if (p.alpha <= 0) {
             particles.splice(i, 1);
             continue;
           }
+
           ctx.save();
           ctx.globalAlpha = Math.max(0, p.alpha);
-          ctx.fillStyle = p.color;
           ctx.beginPath();
           ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = p.color;
           ctx.fill();
           ctx.restore();
         }
-        requestAnimationFrame(animate);
+
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(loop);
       }
-      animate();
+
+      requestAnimationFrame(loop);
+    })();
+
+    /* =====================================================================
+       6. Helper to Render .cb-susu Cat Head + Collar & Symbol Tag
+    ===================================================================== */
+    function buildSusuMarkup(cat, extraClasses = '') {
+      return `
+        <div class="cb-susu ${extraClasses}" style="--cat-fur:${cat.fur};--cat-border:${cat.border};--cat-patch:${cat.patch};">
+          <div class="s-ear-border s-ebl"></div>
+          <div class="s-ear-border s-ebr"></div>
+          <div class="s-ear s-el"></div>
+          <div class="s-ear s-er"></div>
+          <div class="s-head">
+            <div class="s-patch"></div>
+            <div class="s-eye s-l"></div>
+            <div class="s-eye s-r"></div>
+            <div class="s-blush s-bl"></div>
+            <div class="s-blush s-br"></div>
+            <div class="s-nose"></div>
+          </div>
+        </div>
+        <div class="s-collar-wrap">
+          <div class="s-collar-band"></div>
+          <div class="s-tag">${cat.symbol}</div>
+        </div>
+      `;
     }
 
     /* =====================================================================
-     * 7. Campfire Click Interaction (Floating Puffs + Cat Bounce)
-     * ===================================================================== */
-    function initCampfireInteraction() {
-      const fireBtn = document.getElementById('campfire-btn');
-      const sparksLayer = document.getElementById('sparks-layer');
-      const puffs = ['✨', '☄️', '🔥', '☁️', '💛'];
+       7. Wandering Campfire Circle Engine (Pairs, Groups, & Solo Cats)
+    ===================================================================== */
+    const catsRing = document.getElementById('cats-ring');
+    const stageEl = document.getElementById('playground-stage');
+    const catAgents = [];
 
-      fireBtn.addEventListener('click', () => {
-        for (let i = 0; i < 6; i++) {
-          const span = document.createElement('span');
-          span.className = 'spark-puff text-lg sm:text-xl';
-          span.textContent = puffs[Math.floor(Math.random() * puffs.length)];
-          const dx = (Math.random() - 0.5) * 140;
-          span.style.setProperty('--dx', `${dx.toFixed(0)}px`);
-          span.style.animationDelay = `${(i * 0.05).toFixed(2)}s`;
-          sparksLayer.appendChild(span);
-          setTimeout(() => span.remove(), 1450);
+    // Re-arranged initial cluster groups inside the camp circle:
+    // Pair A: Aries & Taurus | Group B: Gemini, Cancer, Leo | Solo: Virgo
+    // Pair C: Libra & Scorpio | Group D: Sagittarius, Capricorn, Aquarius | Solo: Pisces
+    const CLUSTER_ANCHORS = [
+      { angleDeg: -158, dist: 0.72 }, // Pair A
+      { angleDeg: -102, dist: 0.75 }, // Group B
+      { angleDeg:  -38, dist: 0.68 }, // Solo 1
+      { angleDeg:   24, dist: 0.74 }, // Pair C
+      { angleDeg:   96, dist: 0.76 }, // Group D
+      { angleDeg:  156, dist: 0.69 }  // Solo 2
+    ];
+
+    const CAT_CLUSTER_MAP = [
+      { cluster: 0, ox: -22, oy: -12 }, // Aries (Pair A)
+      { cluster: 0, ox:  26, oy:  10 }, // Taurus (Pair A)
+      { cluster: 1, ox: -34, oy:   4 }, // Gemini (Group B)
+      { cluster: 1, ox:   4, oy: -20 }, // Cancer (Group B)
+      { cluster: 1, ox:  34, oy:  12 }, // Leo (Group B)
+      { cluster: 2, ox:   0, oy:   0 }, // Virgo (Solo)
+      { cluster: 3, ox: -24, oy: -10 }, // Libra (Pair C)
+      { cluster: 3, ox:  24, oy:  14 }, // Scorpio (Pair C)
+      { cluster: 4, ox: -34, oy:  -4 }, // Sagittarius (Group D)
+      { cluster: 4, ox:   0, oy:  18 }, // Capricorn (Group D)
+      { cluster: 4, ox:  34, oy:  -8 }, // Aquarius (Group D)
+      { cluster: 5, ox:   0, oy:   0 }  // Pisces (Solo)
+    ];
+
+    function getCampGeometry() {
+      const size = stageEl.clientWidth || 680;
+      const cx = size * 0.5;
+      const cy = size * 0.5;
+      const outerRadius = size * 0.405; // Fixed circular camp boundary
+      const campfireRadius = size * 0.165; // Keep out of center bonfire & skewers
+      return { size, cx, cy, outerRadius, campfireRadius };
+    }
+
+    function clampToCampCircle(x, y, geom) {
+      let dx = x - geom.cx;
+      let dy = y - geom.cy;
+      let dist = Math.hypot(dx, dy) || 0.001;
+
+      if (dist > geom.outerRadius) {
+        const s = geom.outerRadius / dist;
+        dx *= s;
+        dy *= s;
+        dist = geom.outerRadius;
+      }
+      if (dist < geom.campfireRadius) {
+        const s = geom.campfireRadius / dist;
+        dx *= s;
+        dy *= s;
+      }
+      return { x: geom.cx + dx, y: geom.cy + dy };
+    }
+
+    function pickWanderTarget(agent, geom) {
+      const scale = geom.size / 680;
+      const modeRoll = Math.random();
+
+      // 45%: stay near current pair/group mate, 30%: drift to another camp cluster, 25%: solo stroll
+      if (modeRoll < 0.45) {
+        const mate = catAgents[(agent.index + (Math.random() < 0.5 ? 1 : 11)) % catAgents.length];
+        const angle = Math.random() * Math.PI * 2;
+        const r = (26 + Math.random() * 34) * scale;
+        const pt = clampToCampCircle(mate.x + Math.cos(angle) * r, mate.y + Math.sin(angle) * r, geom);
+        agent.targetX = pt.x;
+        agent.targetY = pt.y;
+      } else if (modeRoll < 0.75) {
+        const anchor = CLUSTER_ANCHORS[Math.floor(Math.random() * CLUSTER_ANCHORS.length)];
+        const rad = (anchor.angleDeg + (Math.random() - 0.5) * 26) * (Math.PI / 180);
+        const r = geom.outerRadius * (anchor.dist + (Math.random() - 0.5) * 0.14);
+        const jitterX = (Math.random() - 0.5) * 44 * scale;
+        const jitterY = (Math.random() - 0.5) * 44 * scale;
+        const pt = clampToCampCircle(
+          geom.cx + Math.cos(rad) * r + jitterX,
+          geom.cy + Math.sin(rad) * r + jitterY,
+          geom
+        );
+        agent.targetX = pt.x;
+        agent.targetY = pt.y;
+      } else {
+        const angle = Math.random() * Math.PI * 2;
+        const r = geom.campfireRadius + Math.random() * (geom.outerRadius - geom.campfireRadius);
+        const pt = clampToCampCircle(
+          geom.cx + Math.cos(angle) * r,
+          geom.cy + Math.sin(angle) * r,
+          geom
+        );
+        agent.targetX = pt.x;
+        agent.targetY = pt.y;
+      }
+
+      agent.pauseTimer = 0.6 + Math.random() * 1.9;
+    }
+
+    ZODIAC_DATA.forEach((cat, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cat-node group focus:outline-none';
+      btn.setAttribute('aria-label', `${cat.name} ${cat.zh}`);
+      btn.title = `${cat.symbol} ${cat.name} · ${cat.zh}`;
+      btn.innerHTML = `
+        <div class="cat-bob" style="--bob-dur:${(3.2 + (idx % 4) * 0.45).toFixed(1)}s;--bob-delay:${(idx * 0.28).toFixed(2)}s;">
+          ${buildSusuMarkup(cat)}
+        </div>
+      `;
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const head = btn.querySelector('.cb-susu');
+        head.classList.remove('bounce-now');
+        void head.offsetWidth;
+        head.classList.add('bounce-now');
+        spawnCatPuffs(btn, cat.patch);
+        openModal(cat, 0);
+      });
+
+      catsRing.appendChild(btn);
+
+      const geom = getCampGeometry();
+      const scale = geom.size / 680;
+      const cfg = CAT_CLUSTER_MAP[idx];
+      const anchor = CLUSTER_ANCHORS[cfg.cluster];
+      const rad = anchor.angleDeg * (Math.PI / 180);
+      const baseX = geom.cx + Math.cos(rad) * geom.outerRadius * anchor.dist + cfg.ox * scale;
+      const baseY = geom.cy + Math.sin(rad) * geom.outerRadius * anchor.dist + cfg.oy * scale;
+      const startPt = clampToCampCircle(baseX, baseY, geom);
+
+      catAgents.push({
+        index: idx,
+        el: btn,
+        x: startPt.x,
+        y: startPt.y,
+        vx: 0,
+        vy: 0,
+        targetX: startPt.x,
+        targetY: startPt.y,
+        pauseTimer: 0.4 + Math.random() * 1.6,
+        speed: 22 + Math.random() * 18
+      });
+    });
+
+    function tickWanderingCats() {
+      const dt = 1 / 60;
+      const geom = getCampGeometry();
+      const minSep = Math.max(48, geom.size * 0.082);
+
+      for (let i = 0; i < catAgents.length; i++) {
+        const a = catAgents[i];
+        const dx = a.targetX - a.x;
+        const dy = a.targetY - a.y;
+        const dist = Math.hypot(dx, dy);
+
+        if (dist < 10) {
+          a.pauseTimer -= dt;
+          if (a.pauseTimer <= 0) {
+            pickWanderTarget(a, geom);
+          }
+          a.vx *= 0.85;
+          a.vy *= 0.85;
+        } else {
+          const desiredVx = (dx / dist) * a.speed;
+          const desiredVy = (dy / dist) * a.speed;
+          a.vx += (desiredVx - a.vx) * 0.045;
+          a.vy += (desiredVy - a.vy) * 0.045;
         }
 
-        // Gently bounce all cat heads
-        document.querySelectorAll('.cat-node .cb-susu').forEach((cat, i) => {
-          cat.classList.remove('bounce-now');
-          void cat.offsetWidth;
-          setTimeout(() => {
-            cat.classList.add('bounce-now');
-            setTimeout(() => cat.classList.remove('bounce-now'), 460);
-          }, i * 28);
-        });
-      });
+        // Soft separation so cats huddle in pairs/groups without overlapping heads
+        for (let j = 0; j < catAgents.length; j++) {
+          if (i === j) continue;
+          const b = catAgents[j];
+          const sx = a.x - b.x;
+          const sy = a.y - b.y;
+          const sd = Math.hypot(sx, sy);
+          if (sd > 0.001 && sd < minSep) {
+            const push = ((minSep - sd) / minSep) * 28;
+            a.vx += (sx / sd) * push * dt * 10;
+            a.vy += (sy / sd) * push * dt * 10;
+          }
+        }
+
+        a.x += a.vx * dt;
+        a.y += a.vy * dt;
+
+        const clamped = clampToCampCircle(a.x, a.y, geom);
+        a.x = clamped.x;
+        a.y = clamped.y;
+
+        a.el.style.transform = `translate3d(${(a.x - 28).toFixed(1)}px, ${(a.y - 30).toFixed(1)}px, 0)`;
+      }
+
+      requestAnimationFrame(tickWanderingCats);
     }
+    requestAnimationFrame(tickWanderingCats);
 
     /* =====================================================================
-     * 8. Guardian Summoning Modal Logic
-     * ===================================================================== */
-    let activeZodiac = ZODIAC_DATA[0];
+       8. Campfire Direct Click -> Toast Marshmallow Puffs + Firework
+    ===================================================================== */
+    const campfireBtn = document.getElementById('campfire-btn');
+    const sparksLayer = document.getElementById('sparks-layer');
+
+    function spawnCampfirePuffs() {
+      const puffs = ['🍡', '☁️', '✨', '🤍', '🌸'];
+      for (let i = 0; i < 7; i++) {
+        const el = document.createElement('div');
+        el.className = 'spark-puff text-base sm:text-lg';
+        el.textContent = puffs[i % puffs.length];
+        el.style.setProperty('--dx', `${(Math.random() - 0.5) * 120}px`);
+        el.style.animationDelay = `${i * 0.06}s`;
+        sparksLayer.appendChild(el);
+        setTimeout(() => el.remove(), 1450);
+      }
+    }
+
+    function spawnCatPuffs(node, color) {
+      for (let i = 0; i < 5; i++) {
+        const dot = document.createElement('span');
+        dot.className = 'spark-puff w-2.5 h-2.5 rounded-full';
+        dot.style.background = i % 2 === 0 ? color : '#fffdf8';
+        dot.style.setProperty('--dx', `${(Math.random() - 0.5) * 70}px`);
+        node.appendChild(dot);
+        setTimeout(() => dot.remove(), 1200);
+      }
+    }
+
+    campfireBtn.addEventListener('click', () => {
+      spawnCampfirePuffs();
+      if (typeof window.triggerCampFirework === 'function') {
+        window.triggerCampFirework();
+      }
+    });
+
+    /* =====================================================================
+       9. Guardian Summoning Modal Logic
+    ===================================================================== */
+    const modal = document.getElementById('summon-modal');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    let activeCat = null;
     let activeSystemKey = 'egypt';
 
-    function openSummonModal(zodiacId) {
-      const found = ZODIAC_DATA.find(item => item.id === zodiacId);
-      if (!found) return;
-      activeZodiac = found;
+    function openModal(cat, defaultSystemIndex = 0) {
+      activeCat = cat;
+      activeSystemKey = SYSTEM_KEYS[defaultSystemIndex].key;
 
-      // Populate Header
-      document.getElementById('modal-cat-avatar').innerHTML = `<div class="flex flex-col items-center scale-95">${buildCatMarkup(found)}</div>`;
-      document.getElementById('modal-title').textContent = `${found.symbol} ${found.name} · ${found.zh}`;
+      document.getElementById('modal-cat-avatar').innerHTML = `
+        <div class="scale-[0.82] origin-center flex flex-col items-center">
+          ${buildSusuMarkup(cat)}
+        </div>
+      `;
+      document.getElementById('modal-title').textContent = `${cat.symbol} ${cat.name} · ${cat.zh}`;
       const badge = document.getElementById('modal-element-badge');
-      badge.textContent = found.element;
-      badge.style.backgroundColor = found.elementColor;
-      document.getElementById('modal-ruler').textContent = `Guardian / 守護貓 · ${found.zh}`;
+      badge.textContent = cat.element;
+      badge.style.backgroundColor = cat.elementColor;
 
-      // Populate Blessing Bubble
-      document.getElementById('modal-core-title').textContent = found.coreTitle;
-      document.getElementById('modal-core-desc').textContent = found.coreDesc;
-      document.getElementById('modal-cat-whisper').textContent = found.whisper;
+      document.getElementById('modal-ruler').textContent = `Zodiac Guardian · 星座守護神`;
+      document.getElementById('modal-core-title').textContent = cat.coreTitle;
+      document.getElementById('modal-core-desc').textContent = cat.coreDesc;
+      document.getElementById('modal-cat-whisper').textContent = cat.whisper;
+      document.getElementById('modal-token-meaning').textContent = cat.tokenMeaning;
 
-      // Render 6-System Tabs & Active Card
-      renderSystemTabs();
-      renderGuardianCard();
-
-      // Render 3 Protection Tokens
-      document.getElementById('modal-token-meaning').textContent = found.tokenMeaning;
       const tokensGrid = document.getElementById('tokens-grid');
-      tokensGrid.innerHTML = found.tokens.map(t => `
-        <div class="illus-card flex flex-col items-center text-center">
-          <div class="illus-frame w-full aspect-square max-w-[96px]" style="--card-tint:${t.tint};">
-            ${SVG_ICONS[t.icon] || SVG_ICONS.star}
+      tokensGrid.innerHTML = cat.tokens.map(tok => `
+        <div class="illus-card text-center">
+          <div class="illus-frame h-20 sm:h-24 mb-2" style="--card-tint:${tok.tint};">
+            ${SVG_ICONS[tok.icon] || SVG_ICONS.star}
           </div>
-          <span class="mt-2 text-[11px] sm:text-xs font-bold text-[#5e5650] leading-tight">${t.label}</span>
+          <div class="text-xs sm:text-sm font-bold text-[#4a443f]">${tok.label}</div>
         </div>
       `).join('');
 
-      const modal = document.getElementById('summon-modal');
+      renderSystemTabs();
+      renderGuardianDetail();
+
       modal.classList.remove('hidden');
       modal.classList.add('flex');
     }
 
     function renderSystemTabs() {
-      const container = document.getElementById('system-tabs');
-      container.innerHTML = '';
-      SYSTEM_KEYS.forEach(sys => {
+      const tabsEl = document.getElementById('system-tabs');
+      tabsEl.innerHTML = SYSTEM_KEYS.map(sys => {
         const isActive = sys.key === activeSystemKey;
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = `px-2 py-1.5 rounded-xl text-[11px] font-bold transition cursor-pointer border ${
-          isActive
-            ? 'text-[#fdfbf7] border-transparent shadow-sm'
-            : 'bg-[#fdfbf7] text-[#6b625b] border-[#dfd7cc] hover:bg-[#f0ebe4]'
-        }`;
-        if (isActive) btn.style.backgroundColor = sys.color;
-        btn.textContent = sys.label.split(' / ')[1];
-        btn.title = sys.label;
+        return `
+          <button
+            type="button"
+            data-sys="${sys.key}"
+            class="px-2 py-2 rounded-xl text-[11px] sm:text-xs font-bold border-2 transition cursor-pointer ${
+              isActive
+                ? 'text-[#fdfbf7] shadow-sm scale-[1.02]'
+                : 'bg-[#fdfbf7] text-[#6b625b] border-[#dfd7cc] hover:bg-[#f0ebe3]'
+            }"
+            style="${isActive ? `background:${sys.color};border-color:${sys.color};` : ''}"
+          >
+            ${sys.label}
+          </button>
+        `;
+      }).join('');
+
+      tabsEl.querySelectorAll('button').forEach(btn => {
         btn.addEventListener('click', () => {
-          activeSystemKey = sys.key;
+          activeSystemKey = btn.dataset.sys;
           renderSystemTabs();
-          renderGuardianCard();
+          renderGuardianDetail();
         });
-        container.appendChild(btn);
       });
     }
 
-    function renderGuardianCard() {
+    function renderGuardianDetail() {
+      if (!activeCat) return;
       const sysMeta = SYSTEM_KEYS.find(s => s.key === activeSystemKey) || SYSTEM_KEYS[0];
-      const guardian = activeZodiac.guardians[activeSystemKey];
-      const svgBox = document.getElementById('guardian-svg-box');
-      svgBox.style.setProperty('--card-tint', sysMeta.tint);
-      svgBox.innerHTML = SVG_ICONS[guardian.svg] || SVG_ICONS.star;
+      const g = activeCat.guardians[activeSystemKey];
 
-      const labelEl = document.getElementById('guardian-system-label');
-      labelEl.textContent = sysMeta.label;
-      labelEl.style.backgroundColor = sysMeta.color;
+      const frame = document.getElementById('guardian-svg-box');
+      frame.style.setProperty('--card-tint', sysMeta.tint);
+      frame.innerHTML = SVG_ICONS[g.svg] || SVG_ICONS.star;
 
-      document.getElementById('guardian-name').textContent = guardian.name;
-      document.getElementById('guardian-note').textContent = guardian.note;
+      const sysLabel = document.getElementById('guardian-system-label');
+      sysLabel.textContent = sysMeta.label;
+      sysLabel.style.backgroundColor = sysMeta.color;
+
+      document.getElementById('guardian-name').textContent = g.name;
+      document.getElementById('guardian-note').textContent = g.note;
     }
 
-    function closeSummonModal() {
-      const modal = document.getElementById('summon-modal');
+    function closeModal() {
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     }
 
-    document.getElementById('close-modal-btn').addEventListener('click', closeSummonModal);
-    document.getElementById('summon-modal').addEventListener('click', (e) => {
-      if (e.target.id === 'summon-modal') closeSummonModal();
+    closeModalBtn.addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) closeModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') closeSummonModal();
-    });
-
-    /* =====================================================================
-     * 9. Initialize App
-     * ===================================================================== */
-    window.addEventListener('DOMContentLoaded', () => {
-      initStars();
-      initFireworks();
-      renderPlayground();
-      initCampfireInteraction();
+      if (e.key === 'Escape') closeModal();
     });
   </script>
 </body>
